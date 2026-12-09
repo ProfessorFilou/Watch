@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Embed Search & Speed Player</title>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --surface: #1e1e1e;
+      --surface-hover: #2a2a2a;
+      --primary: #ff0033;
+      --accent: #3b82f6;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 1.3rem;
+      margin: 0;
+    }
+
+    .badge {
+      background: var(--accent);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+
+    /* Search Bar */
+    .search-bar {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    button {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid #3f3f46;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    button:hover {
+      background: var(--surface-hover);
+    }
+
+    button.primary-btn {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    button.primary-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Responsive 16:9 YouTube Embed Container */
+    .player-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .player-wrapper iframe,
+    #yt-player {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Speed Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .presets button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .slider-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    /* Search Results Grid */
+    .status {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .video-card {
+      background: var(--surface);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-card:hover {
+      transform: translateY(-3px);
+      background: var(--surface-hover);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      background: #000;
+    }
+
+    .thumb-wrap img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .duration {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(0, 0, 0, 0.85);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    .card-info {
+      padding: 0.75rem;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 0 0 0.4rem 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-channel {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>YouTube Search & Embed Speed Player</h1>
+      <span class="badge" id="speedBadge">1.00x</span>
+    </header>
+
+    <!-- Search Input (Supports keywords OR direct YouTube links/IDs) -->
+    <form class="search-bar" id="searchForm">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search YouTube videos or paste a YouTube URL / Video ID..."
+        required
+      />
+      <button type="submit" class="primary-btn">Search / Load</button>
+    </form>
+
+    <!-- Embedded YouTube IFrame Player -->
+    <div class="player-wrapper">
+      <div id="yt-player"></div>
+    </div>
+
+    <!-- Speed Controller -->
+    <div class="controls">
+      <div class="presets">
+        <button data-speed="0.25">0.25x</button>
+        <button data-speed="0.5">0.5x</button>
+        <button data-speed="0.75">0.75x</button>
+        <button data-speed="1" class="active">1.0x</button>
+        <button data-speed="1.25">1.25x</button>
+        <button data-speed="1.5">1.5x</button>
+        <button data-speed="1.75">1.75x</button>
+        <button data-speed="2">2.0x</button>
+      </div>
+
+      <div class="slider-group">
+        <label for="speedSlider">Speed:</label>
+        <input type="range" id="speedSlider" min="0.25" max="2" step="0.05" value="1" />
+      </div>
+    </div>
+
+    <div class="status" id="statusText">Search for a video above or click a result to embed and play.</div>
+    <div class="results-grid" id="resultsGrid"></div>
+  </div>
+
+  <!-- Load Official YouTube IFrame Player API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <script>
+    let ytPlayer = null;
+    let currentVideoId = 'dQw4w9WgXcQ'; // Default starter video
+    let targetSpeed = 1.0;
+
+    const speedBadge = document.getElementById('speedBadge');
+    const speedSlider = document.getElementById('speedSlider');
+    const presetButtons = document.querySelectorAll('.presets button');
+    const searchForm = document.getElementById('searchForm');
+    const searchInput = document.getElementById('searchInput');
+    const resultsGrid = document.getElementById('resultsGrid');
+    const statusText = document.getElementById('statusText');
+
+    // Public API endpoints to search YouTube without needing a private API key on GitHub Pages
+    const SEARCH_APIS = [
+      'https://pipedapi.kavin.rocks/search?q=',
+      'https://pipedapi.tokhmi.xyz/search?q=',
+      'https://api.piped.private.coffee/search?q='
+    ];
+
+    // 1. Initialize YouTube IFrame Player API
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player('yt-player', {
+        videoId: currentVideoId,
+        playerVars: {
+          autoplay: 0,
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1
+        },
+        events: {
+          onReady: () => applySpeed(targetSpeed),
+          onStateChange: (event) => {
+            // Re-enforce target speed whenever video starts playing or buffers
+            if (event.data === YT.PlayerState.PLAYING) {
+              applySpeed(targetSpeed);
+            }
+          }
+        }
+      });
+    }
+
+    // 2. Apply Playback Speed via YouTube Embed API
+    function applySpeed(speed) {
+      targetSpeed = parseFloat(speed);
+      speedBadge.textContent = targetSpeed.toFixed(2) + 'x';
+      speedSlider.value = targetSpeed;
+
+      presetButtons.forEach((btn) => {
+        btn.classList.toggle('active', parseFloat(btn.dataset.speed) === targetSpeed);
+      });
+
+      if (ytPlayer && typeof ytPlayer.setPlaybackRate === 'function') {
+        ytPlayer.setPlaybackRate(targetSpeed);
+      }
+    }
+
+    // Load a specific video ID into the embedded iframe
+    function loadVideoById(videoId) {
+      currentVideoId = videoId;
+      if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+        ytPlayer.loadVideoById(videoId);
+        setTimeout(() => applySpeed(targetSpeed), 300);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // Extract Video ID if user pastes a YouTube link directly
+    function extractYouTubeId(input) {
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const match = input.match(regExp);
+      if (match) return match[1];
+      if (/^[a-zA-Z0-9_-]{11}$/.test(input.trim())) return input.trim();
+      return null;
+    }
+
+    // Format seconds into MM:SS
+    function formatDuration(seconds) {
+      if (!seconds || seconds < 0) return 'LIVE';
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    // 3. Search YouTube via Public CORS-enabled Search Endpoints
+    async function searchYouTube(query) {
+      const directId = extractYouTubeId(query);
+      if (directId) {
+        statusText.textContent = `Loaded video ID: ${directId}`;
+        loadVideoById(directId);
+        return;
+      }
+
+      statusText.textContent = `Searching for "${query}"...`;
+      resultsGrid.innerHTML = '';
+
+      for (const endpoint of SEARCH_APIS) {
+        try {
+          const response = await fetch(`${endpoint}${encodeURIComponent(query)}&filter=videos`);
+          if (!response.ok) continue;
+
+          const data = await response.json();
+          const items = (data.items || []).filter((item) => item.url && item.url.includes('/watch?v='));
+
+          if (items.length > 0) {
+            renderResults(items);
+            statusText.textContent = `Showing ${items.length} results for "${query}"`;
+            return;
+          }
+        } catch (err) {
+          // Try next fallback server
+        }
+      }
+
+      statusText.textContent =
+        'Search servers are temporarily busy. You can still paste any YouTube URL or 11-character Video ID directly into the box above!';
+    }
+
+    function renderResults(items) {
+      resultsGrid.innerHTML = '';
+      items.forEach((item) => {
+        const videoId = item.url.split('v=')[1]?.split('&')[0];
+        if (!videoId) return;
+
+        const card = document.createElement('div');
+        card.className = 'video-card';
+        card.innerHTML = `
+          <div class="thumb-wrap">
+            <img src="https://i.ytimg.com/vi/${videoId}/mqdefault.jpg" alt="" loading="lazy" />
+            <span class="duration">${formatDuration(item.duration)}</span>
+          </div>
+          <div class="card-info">
+            <p class="card-title">${item.title}</p>
+            <p class="card-channel">${item.uploaderName || ''}</p>
+          </div>
+        `;
+
+        card.addEventListener('click', () => loadVideoById(videoId));
+        resultsGrid.appendChild(card);
+      });
+    }
+
+    // Event Listeners
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const query = searchInput.value.trim();
+      if (query) searchYouTube(query);
+    });
+
+    speedSlider.addEventListener('input', (e) => applySpeed(e.target.value));
+
+    presetButtons.forEach((btn) => {
+      btn.addEventListener('click', () => applySpeed(btn.dataset.speed));
+    });
+  </script>
+</body>
+</html>
