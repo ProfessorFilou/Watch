@@ -3,382 +3,261 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NoCookie Embed Speed Studio</title>
+  <title>NoCookieTube — Speed & Embed Player</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-base: #06080d;
-      --bg-elevated: rgba(16, 20, 31, 0.72);
-      --bg-card: rgba(20, 26, 40, 0.65);
-      --bg-card-hover: rgba(28, 36, 56, 0.85);
-      --border-subtle: rgba(255, 255, 255, 0.07);
-      --border-bright: rgba(56, 189, 248, 0.45);
-      --accent-cyan: #38bdf8;
-      --accent-indigo: #818cf8;
-      --accent-fuchsia: #c084fc;
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-dim: #64748b;
-      --glow-cyan: rgba(56, 189, 248, 0.25);
-      --glow-indigo: rgba(129, 140, 248, 0.22);
-      --radius-xl: 22px;
-      --radius-lg: 16px;
-      --radius-md: 12px;
+      --yt-bg: #0f0f0f;
+      --yt-bg-elevated: #181818;
+      --yt-bg-chip: rgba(255, 255, 255, 0.1);
+      --yt-bg-chip-hover: rgba(255, 255, 255, 0.2);
+      --yt-bg-search: #121212;
+      --yt-bg-search-btn: #222222;
+      --yt-border: rgba(255, 255, 255, 0.14);
+      --yt-border-search: #303030;
+      --yt-red: #ff0000;
+      --yt-blue: #3ea6ff;
+      --yt-text: #f1f1f1;
+      --yt-text-secondary: #aaaaaa;
+      --yt-hover: rgba(255, 255, 255, 0.1);
     }
 
     * {
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       margin: 0;
-      min-height: 100vh;
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-base);
-      color: var(--text-primary);
+      font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--yt-bg);
+      color: var(--yt-text);
       overflow-x: hidden;
-      position: relative;
-      padding: 1.5rem 1.25rem 3.5rem;
     }
 
-    /* Ambient Mesh Background */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.55;
-      animation: floatOrb 18s ease-in-out infinite alternate;
-    }
-
-    .orb-1 {
-      width: 520px;
-      height: 520px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.35), transparent 70%);
-      top: -140px;
-      left: -100px;
-    }
-
-    .orb-2 {
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(129, 140, 248, 0.3), transparent 70%);
-      top: -80px;
-      right: -160px;
-      animation-delay: -6s;
-    }
-
-    .orb-3 {
-      width: 480px;
-      height: 480px;
-      background: radial-gradient(circle, rgba(192, 132, 252, 0.18), transparent 70%);
-      bottom: -160px;
-      left: 35%;
-      animation-delay: -12s;
-    }
-
-    .grid-overlay {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(ellipse at 50% 25%, black 35%, transparent 80%);
-    }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(35px, 28px) scale(1.08); }
-    }
-
-    .shell {
-      max-width: 1140px;
-      margin: 0 auto;
-    }
-
-    /* Floating Navigation Bar */
-    .navbar {
+    /* YouTube Top Masthead */
+    .yt-masthead {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 56px;
+      padding: 0 16px;
+      background: rgba(15, 15, 15, 0.95);
+      backdrop-filter: blur(12px);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      padding: 0.9rem 1.35rem;
-      margin-bottom: 1.5rem;
-      background: var(--bg-elevated);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-xl);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .brand {
+    .masthead-left {
       display: flex;
       align-items: center;
-      gap: 0.9rem;
+      gap: 14px;
+      flex-shrink: 0;
     }
 
-    .logo-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+    .yt-logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--yt-text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .yt-play-badge {
+      width: 30px;
+      height: 21px;
+      background: var(--yt-red);
+      border-radius: 6px;
       display: grid;
       place-items: center;
-      box-shadow: 0 6px 20px var(--glow-cyan);
-      flex-shrink: 0;
     }
 
-    .logo-mark svg {
-      width: 20px;
-      height: 20px;
-      fill: #050914;
+    .yt-play-badge svg {
+      width: 12px;
+      height: 12px;
+      fill: #ffffff;
     }
 
-    .brand-title {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #ffffff, #cbd5e1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .brand-sub {
-      margin: 0.15rem 0 0;
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .domain-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #34d399;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      padding: 0.12rem 0.5rem;
-      border-radius: 999px;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-    }
-
-    .live-speed-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.42rem 0.9rem;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.16));
-      border: 1px solid var(--border-bright);
-      color: var(--accent-cyan);
-      font-weight: 800;
-      font-size: 0.92rem;
-      font-variant-numeric: tabular-nums;
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.18);
-    }
-
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-cyan);
-      box-shadow: 0 0 10px var(--accent-cyan);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.82); }
-    }
-
-    /* Segmented Language Switcher */
-    .lang-pill {
-      position: relative;
-      display: inline-grid;
-      grid-template-columns: 1fr 1fr;
-      background: rgba(9, 12, 20, 0.85);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 3px;
-    }
-
-    .lang-btn {
-      position: relative;
-      z-index: 1;
-      border: 0;
-      background: transparent;
-      color: var(--text-secondary);
-      padding: 0.4rem 0.85rem;
-      border-radius: 9px;
-      font-size: 0.8rem;
+    .yt-wordmark {
+      font-size: 19px;
       font-weight: 700;
-      letter-spacing: 0.03em;
-      cursor: pointer;
-      transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      letter-spacing: -0.6px;
     }
 
-    .lang-btn:hover:not(.active) {
-      color: var(--text-primary);
+    .yt-sup {
+      font-size: 10px;
+      color: var(--yt-text-secondary);
+      margin-left: 2px;
+      align-self: flex-start;
+      margin-top: 2px;
+      font-weight: 500;
     }
 
-    .lang-btn.active {
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
-      color: #050914;
-      box-shadow: 0 4px 14px var(--glow-cyan);
-    }
-
-    /* Spotlight Search Bar */
-    .search-shell {
-      position: relative;
-      margin-bottom: 1.5rem;
-    }
-
-    .search-form {
+    /* Center Search Bar (Authentic Pill Style) */
+    .masthead-center {
+      flex: 1;
+      max-width: 640px;
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      background: var(--bg-elevated);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-xl);
-      padding: 0.45rem 0.45rem 0.45rem 1.15rem;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      margin: 0 8px;
     }
 
-    .search-form:focus-within {
-      border-color: var(--border-bright);
-      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(56, 189, 248, 0.12);
+    .yt-search-form {
+      display: flex;
+      width: 100%;
+      height: 40px;
     }
 
-    .search-icon {
-      width: 20px;
-      height: 20px;
-      color: var(--text-secondary);
-      flex-shrink: 0;
+    .yt-search-input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: var(--yt-bg-search);
+      border: 1px solid var(--yt-border-search);
+      border-right: none;
+      border-radius: 40px 0 0 40px;
+      padding: 0 12px 0 16px;
+      transition: border-color 0.15s;
     }
 
-    .search-input {
+    .yt-search-input-wrap:focus-within {
+      border-color: #1c62b9;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+
+    .yt-search-input {
       flex: 1;
       min-width: 0;
       background: transparent;
-      border: 0;
-      color: var(--text-primary);
+      border: none;
+      color: var(--yt-text);
       font-family: inherit;
-      font-size: 0.98rem;
-      padding: 0.65rem 0.25rem;
-    }
-
-    .search-input::placeholder {
-      color: var(--text-dim);
-    }
-
-    .search-input:focus {
+      font-size: 16px;
       outline: none;
     }
 
-    .clear-btn {
+    .yt-search-input::placeholder {
+      color: #888888;
+    }
+
+    .yt-clear-btn {
       display: none;
-      background: rgba(255, 255, 255, 0.06);
-      border: 0;
-      color: var(--text-secondary);
       width: 28px;
       height: 28px;
       border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--yt-text-secondary);
       cursor: pointer;
       place-items: center;
-      font-size: 0.9rem;
-      transition: background 0.15s, color 0.15s;
+      font-size: 16px;
     }
 
-    .clear-btn.visible {
+    .yt-clear-btn.visible {
       display: grid;
     }
 
-    .clear-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
+    .yt-clear-btn:hover {
+      background: var(--yt-hover);
+      color: var(--yt-text);
     }
 
-    .search-submit {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
-      color: #050914;
-      border: 0;
-      padding: 0.8rem 1.45rem;
-      border-radius: 16px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.92rem;
+    .yt-search-submit {
+      width: 64px;
+      background: var(--yt-bg-search-btn);
+      border: 1px solid var(--yt-border-search);
+      border-radius: 0 40px 40px 0;
+      color: var(--yt-text);
       cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 6px 22px var(--glow-cyan);
-      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s;
     }
 
-    .search-submit:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
-      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.38);
+    .yt-search-submit:hover {
+      background: #2c2c2c;
     }
 
-    .search-submit:active {
-      transform: translateY(0);
+    /* Masthead Right Controls */
+    .masthead-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
-    /* Cinema Stage Card */
-    .cinema-card {
-      position: relative;
-      background: var(--bg-elevated);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-xl);
-      overflow: hidden;
-      margin-bottom: 1.75rem;
-      box-shadow:
-        0 30px 70px rgba(0, 0, 0, 0.65),
-        0 0 60px rgba(56, 189, 248, 0.06),
-        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    .speed-chip-header {
+      background: rgba(62, 166, 255, 0.16);
+      color: var(--yt-blue);
+      border: 1px solid rgba(62, 166, 255, 0.35);
+      border-radius: 18px;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
 
-    .video-viewport {
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--yt-bg-chip);
+      border-radius: 18px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--yt-text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .lang-btn.active {
+      background: #f1f1f1;
+      color: #0f0f0f;
+    }
+
+    /* YouTube Two-Column Watch Layout */
+    .watch-layout {
+      max-width: 1700px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 410px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .watch-layout.theater {
+      grid-template-columns: 1fr;
+    }
+
+    /* Primary Column: Video Player & Metadata */
+    .primary-col {
+      min-width: 0;
+    }
+
+    .player-container {
       position: relative;
       width: 100%;
       padding-bottom: 56.25%;
-      background: #030508;
+      background: #000000;
+      border-radius: 12px;
+      overflow: hidden;
     }
 
-    .video-viewport iframe {
+    .player-container iframe {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -386,517 +265,794 @@
       border: 0;
     }
 
-    /* Studio Control Deck */
-    .control-deck {
+    /* Video Title & Action Row (Like Real YouTube) */
+    .video-meta-block {
+      margin-top: 12px;
+    }
+
+    .now-playing-title {
+      margin: 0 0 10px;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--yt-text);
+    }
+
+    .meta-actions-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1.1rem;
-      padding: 1.1rem 1.35rem;
-      background: linear-gradient(180deg, rgba(15, 19, 30, 0.85), rgba(10, 13, 22, 0.95));
-      border-top: 1px solid var(--border-subtle);
+      gap: 12px;
     }
 
-    .deck-left {
+    .channel-pill-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .channel-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #272727, #3f3f3f);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .channel-text-stack {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .now-playing-channel {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--yt-text);
+    }
+
+    .privacy-sub {
+      font-size: 12px;
+      color: var(--yt-text-secondary);
+    }
+
+    .yt-action-buttons {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.65rem;
+      gap: 8px;
     }
 
-    .deck-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-dim);
-      margin-right: 0.25rem;
+    .yt-pill-btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 18px;
+      border: none;
+      background: var(--yt-bg-chip);
+      color: var(--yt-text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
     }
 
-    .preset-pills {
+    .yt-pill-btn:hover {
+      background: var(--yt-bg-chip-hover);
+    }
+
+    .yt-pill-btn.active {
+      background: #f1f1f1;
+      color: #0f0f0f;
+    }
+
+    .yt-pill-btn.liked {
+      color: var(--yt-blue);
+      background: rgba(62, 166, 255, 0.16);
+    }
+
+    /* Speed Controller Box (Styled like YouTube Description Box) */
+    .speed-box {
+      margin-top: 12px;
+      background: var(--yt-bg-chip);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .speed-box-header {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
-    .preset-btn {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-subtle);
-      padding: 0.45rem 0.78rem;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.83rem;
+    .speed-box-title {
+      font-size: 13px;
       font-weight: 700;
+      color: var(--yt-text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kbd-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--yt-text-secondary);
+    }
+
+    kbd {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: inherit;
+      color: var(--yt-text);
+    }
+
+    .speed-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .speed-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .speed-chip {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--yt-text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
       font-variant-numeric: tabular-nums;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: background 0.15s;
     }
 
-    .preset-btn:hover {
-      color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(255, 255, 255, 0.18);
-      transform: translateY(-1px);
+    .speed-chip:hover {
+      background: rgba(255, 255, 255, 0.2);
     }
 
-    .preset-btn.active {
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
-      color: #050914;
-      border-color: transparent;
-      box-shadow: 0 4px 16px var(--glow-cyan);
+    .speed-chip.active {
+      background: #f1f1f1;
+      color: #0f0f0f;
+      font-weight: 700;
     }
 
-    .deck-right {
+    .speed-slider-group {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 10px;
+      min-width: 210px;
       flex: 1;
-      min-width: 230px;
-      max-width: 340px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
-      padding: 0.5rem 0.9rem;
-      border-radius: 12px;
+      max-width: 300px;
     }
 
-    .slider-title {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-secondary);
+    .speed-slider-group label {
+      font-size: 13px;
+      color: var(--yt-text-secondary);
       white-space: nowrap;
     }
 
     input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
       flex: 1;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      outline: none;
+      accent-color: var(--yt-red);
       cursor: pointer;
     }
 
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
-      box-shadow: 0 0 12px var(--accent-cyan);
-      border: 2px solid #06080d;
-      cursor: pointer;
-      transition: transform 0.15s ease;
+    /* Secondary Column: Up Next / Search Feed (Like Real YouTube Sidebar) */
+    .secondary-col {
+      min-width: 0;
     }
 
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.18);
-    }
-
-    input[type="range"]::-moz-range-thumb {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
-      box-shadow: 0 0 12px var(--accent-cyan);
-      border: 2px solid #06080d;
-      cursor: pointer;
-    }
-
-    /* Section Header & Status */
-    .results-header {
+    /* Filter Chips Bar */
+    .chips-bar {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-      padding: 0 0.25rem;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
     }
 
-    .status-text {
-      font-size: 0.9rem;
+    .chips-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .yt-filter-chip {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: none;
+      background: var(--yt-bg-chip);
+      color: var(--yt-text);
+      font-family: inherit;
+      font-size: 13px;
       font-weight: 500;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    /* Video Results Grid */
-    .results-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 1.15rem;
-    }
-
-    .video-card {
-      position: relative;
-      background: var(--bg-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
+      white-space: nowrap;
       cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .yt-filter-chip:hover {
+      background: var(--yt-bg-chip-hover);
+    }
+
+    .yt-filter-chip.active {
+      background: #f1f1f1;
+      color: #0f0f0f;
+    }
+
+    .feed-status {
+      font-size: 13px;
+      color: var(--yt-text-secondary);
+      margin-bottom: 12px;
+    }
+
+    /* Compact Horizontal Video Cards (Real YouTube Sidebar Style) */
+    .feed-list {
       display: flex;
       flex-direction: column;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+      gap: 10px;
     }
 
-    .video-card:hover {
-      transform: translateY(-5px);
-      background: var(--bg-card-hover);
-      border-color: var(--border-bright);
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.5), 0 0 25px rgba(56, 189, 248, 0.14);
+    /* When in Theater Mode, switch feed to responsive multi-column grid */
+    .watch-layout.theater .feed-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
     }
 
-    .video-card.playing {
-      border-color: var(--accent-cyan);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25), 0 16px 34px rgba(0, 0, 0, 0.5);
-    }
-
-    .thumb-box {
+    .yt-video-item {
+      display: flex;
+      gap: 10px;
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 4px;
+      transition: background 0.15s;
       position: relative;
-      width: 100%;
-      padding-bottom: 56.25%;
-      background: #04060b;
-      overflow: hidden;
     }
 
-    .thumb-box img {
+    .watch-layout.theater .yt-video-item {
+      flex-direction: column;
+      padding: 0;
+    }
+
+    .yt-video-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .yt-video-item.active-video {
+      background: rgba(62, 166, 255, 0.12);
+    }
+
+    .yt-thumb-wrap {
+      position: relative;
+      width: 168px;
+      height: 94px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #000;
+      flex-shrink: 0;
+    }
+
+    .watch-layout.theater .yt-thumb-wrap {
+      width: 100%;
+      height: auto;
+      padding-bottom: 56.25%;
+      border-radius: 12px;
+    }
+
+    .yt-thumb-wrap img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.35s ease;
     }
 
-    .video-card:hover .thumb-box img {
-      transform: scale(1.05);
-    }
-
-    .play-overlay {
+    .yt-duration {
       position: absolute;
-      inset: 0;
-      background: radial-gradient(circle, rgba(6, 8, 13, 0.25), rgba(6, 8, 13, 0.65));
-      display: grid;
-      place-items: center;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-    }
-
-    .video-card:hover .play-overlay {
-      opacity: 1;
-    }
-
-    .play-circle {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: rgba(56, 189, 248, 0.92);
-      color: #050914;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
-      transform: scale(0.9);
-      transition: transform 0.2s ease;
-    }
-
-    .video-card:hover .play-circle {
-      transform: scale(1);
-    }
-
-    .duration-badge {
-      position: absolute;
-      right: 9px;
-      bottom: 9px;
-      background: rgba(6, 8, 13, 0.85);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #f8fafc;
-      font-size: 0.74rem;
+      right: 4px;
+      bottom: 4px;
+      background: rgba(0, 0, 0, 0.85);
+      color: #ffffff;
+      font-size: 11px;
       font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
       font-variant-numeric: tabular-nums;
-      padding: 2px 7px;
-      border-radius: 6px;
     }
 
-    .card-content {
-      padding: 0.95rem 1rem 1.05rem;
+    .yt-item-details {
+      flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
-      flex: 1;
+      gap: 4px;
+      padding-right: 22px;
     }
 
-    .card-title {
+    .yt-item-title {
       margin: 0;
-      font-size: 0.92rem;
-      font-weight: 600;
-      line-height: 1.4;
-      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--yt-text);
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    .card-channel {
-      margin: auto 0 0;
-      font-size: 0.79rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    /* Loading Skeletons */
-    .skeleton-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
+    .yt-item-channel {
+      font-size: 12px;
+      color: var(--yt-text-secondary);
+      white-space: nowrap;
       overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .skeleton-thumb {
+    .yt-item-channel:hover {
+      color: var(--yt-text);
+    }
+
+    .yt-item-save {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--yt-text-secondary);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+    }
+
+    .yt-item-save:hover {
+      background: var(--yt-bg-chip);
+      color: var(--yt-text);
+    }
+
+    .yt-item-save.saved {
+      color: var(--yt-blue);
+    }
+
+    /* Load More Button (YouTube Show More Pill) */
+    .load-more-container {
+      display: none;
+      margin-top: 16px;
+    }
+
+    .load-more-container.visible {
+      display: block;
+    }
+
+    .yt-load-more-btn {
       width: 100%;
-      padding-bottom: 56.25%;
-      background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite;
+      height: 38px;
+      border-radius: 19px;
+      border: 1px solid var(--yt-border);
+      background: transparent;
+      color: var(--yt-blue);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s, border-color 0.15s;
     }
 
-    .skeleton-lines {
-      padding: 0.95rem 1rem;
+    .yt-load-more-btn:hover:not(:disabled) {
+      background: rgba(62, 166, 255, 0.14);
+      border-color: transparent;
+    }
+
+    .yt-load-more-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(62, 166, 255, 0.3);
+      border-top-color: var(--yt-blue);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: none;
+    }
+
+    .yt-load-more-btn.loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Skeleton Loader */
+    .skeleton-row {
+      display: flex;
+      gap: 10px;
+      padding: 4px;
+    }
+
+    .sk-thumb {
+      width: 168px;
+      height: 94px;
+      border-radius: 8px;
+      background: #222;
+      flex-shrink: 0;
+    }
+
+    .sk-meta {
+      flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 8px;
+      padding-top: 4px;
     }
 
-    .skeleton-line {
+    .sk-line {
       height: 12px;
-      border-radius: 6px;
-      background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite;
+      border-radius: 4px;
+      background: #222;
     }
 
-    .skeleton-line.short {
-      width: 55%;
-      height: 10px;
+    .sk-line.short {
+      width: 60%;
     }
 
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
+    /* Toast */
+    .yt-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 200;
+      background: #212121;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
     }
 
-    /* Footer */
-    .footer-note {
-      margin-top: 2.25rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.8rem;
-      color: var(--text-dim);
-      text-align: center;
-      line-height: 1.6;
+    .yt-toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    @media (max-width: 640px) {
-      body {
-        padding: 1rem 0.85rem 2.5rem;
+    /* Responsive Breakpoint */
+    @media (max-width: 1024px) {
+      .watch-layout {
+        grid-template-columns: 1fr;
+        padding: 14px 16px 40px;
       }
-      .navbar {
-        padding: 0.85rem 1rem;
+      .yt-video-item {
+        flex-direction: row;
       }
-      .search-submit span {
+    }
+
+    @media (max-width: 600px) {
+      .yt-wordmark {
         display: none;
       }
-      .search-submit {
-        padding: 0.8rem 1rem;
-      }
-      .deck-right {
-        max-width: 100%;
+      .yt-thumb-wrap {
+        width: 145px;
+        height: 82px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="grid-overlay"></div>
-  </div>
 
-  <div class="shell">
-    <!-- Top Glass Navigation -->
-    <header class="navbar">
-      <div class="brand">
-        <div class="logo-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+  <!-- Top Masthead -->
+  <header class="yt-masthead">
+    <div class="masthead-left">
+      <div class="yt-logo" id="homeResetBtn" title="Reset Home">
+        <div class="yt-play-badge">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
         </div>
-        <div>
-          <h1 class="brand-title" data-i18n="title">NoCookie Speed Studio</h1>
-          <p class="brand-sub">
-            <span class="domain-tag">● youtube-nocookie.com</span>
-            <span data-i18n="subtitle">Privacy-enhanced embed &amp; speed deck</span>
-          </p>
-        </div>
+        <span class="yt-wordmark">NoCookieTube</span>
+        <span class="yt-sup">EMBED</span>
       </div>
+    </div>
 
-      <div class="nav-actions">
-        <div class="live-speed-badge" title="Current Playback Rate">
-          <span class="pulse-dot"></span>
-          <span id="speedBadge">1.00x</span>
+    <div class="masthead-center">
+      <form class="yt-search-form" id="searchForm">
+        <div class="yt-search-input-wrap">
+          <input
+            type="text"
+            id="searchInput"
+            class="yt-search-input"
+            data-i18n-placeholder="searchPlaceholder"
+            placeholder="Search, @handle, or paste URL / ID"
+            autocomplete="off"
+            required
+          />
+          <button type="button" class="yt-clear-btn" id="clearBtn" aria-label="Clear">✕</button>
         </div>
-
-        <div class="lang-pill" role="group" aria-label="Language Switcher">
-          <button type="button" class="lang-btn active" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="de">DE</button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Spotlight Search -->
-    <div class="search-shell">
-      <form class="search-form" id="searchForm">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input
-          type="text"
-          id="searchInput"
-          class="search-input"
-          data-i18n-placeholder="searchPlaceholder"
-          placeholder="Search videos or paste a link / 11-char ID..."
-          autocomplete="off"
-          required
-        />
-        <button type="button" class="clear-btn" id="clearBtn" aria-label="Clear">✕</button>
-        <button type="submit" class="search-submit">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        <button type="submit" class="yt-search-submit" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <span data-i18n="searchBtn">Search &amp; Load</span>
         </button>
       </form>
     </div>
 
-    <!-- Cinema Stage -->
-    <main class="cinema-card">
-      <div class="video-viewport">
+    <div class="masthead-right">
+      <span class="speed-chip-header" id="speedBadge">1.00x</span>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="de">DE</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Two-Column Watch Grid -->
+  <div class="watch-layout" id="watchLayout">
+    <!-- Left Column: Player + Title + Speed Deck -->
+    <main class="primary-col">
+      <div class="player-container">
         <iframe
           id="nocookieFrame"
           src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?enablejsapi=1&rel=0&modestbranding=1&playsinline=1"
-          title="NoCookie Embedded Video Player"
+          title="NoCookie Embedded Player"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerpolicy="strict-origin-when-cross-origin"
           allowfullscreen
         ></iframe>
       </div>
 
-      <div class="control-deck">
-        <div class="deck-left">
-          <span class="deck-label" data-i18n="presetsLabel">Presets</span>
-          <div class="preset-pills" id="presets">
-            <button type="button" class="preset-btn" data-speed="0.25">0.25x</button>
-            <button type="button" class="preset-btn" data-speed="0.5">0.5x</button>
-            <button type="button" class="preset-btn" data-speed="0.75">0.75x</button>
-            <button type="button" class="preset-btn active" data-speed="1">1.0x</button>
-            <button type="button" class="preset-btn" data-speed="1.25">1.25x</button>
-            <button type="button" class="preset-btn" data-speed="1.5">1.5x</button>
-            <button type="button" class="preset-btn" data-speed="1.75">1.75x</button>
-            <button type="button" class="preset-btn" data-speed="2">2.0x</button>
+      <div class="video-meta-block">
+        <h1 class="now-playing-title" id="currentVideoTitle">Embedded Video Player</h1>
+
+        <div class="meta-actions-row">
+          <div class="channel-pill-group">
+            <div class="channel-avatar" id="channelAvatar">NC</div>
+            <div class="channel-text-stack">
+              <span class="now-playing-channel" id="currentVideoChannel">youtube-nocookie.com</span>
+              <span class="privacy-sub" data-i18n="privacySub">Privacy-Enhanced Mode • No Tracking Cookies</span>
+            </div>
+          </div>
+
+          <div class="yt-action-buttons">
+            <button type="button" class="yt-pill-btn" id="favCurrentBtn">
+              <span>♡</span> <span data-i18n="saveBtn">Save</span>
+            </button>
+            <button type="button" class="yt-pill-btn" id="loopBtn">
+              <span>↻</span> <span data-i18n="loopBtn">Loop</span>
+            </button>
+            <button type="button" class="yt-pill-btn" id="theaterBtn">
+              <span>▭</span> <span data-i18n="theaterBtn">Theater</span>
+            </button>
+            <button type="button" class="yt-pill-btn" id="copyLinkBtn">
+              <span>⎘</span> <span data-i18n="shareBtn">Copy Embed URL</span>
+            </button>
           </div>
         </div>
 
-        <div class="deck-right">
-          <span class="slider-title" data-i18n="speedLabel">Fine Speed</span>
-          <input type="range" id="speedSlider" min="0.25" max="2" step="0.05" value="1" />
+        <!-- Speed Control Box (YouTube Description Panel Style) -->
+        <div class="speed-box">
+          <div class="speed-box-header">
+            <div class="speed-box-title">
+              <span data-i18n="speedTitle">Playback Speed Controller</span>
+            </div>
+            <div class="kbd-row">
+              <span><kbd>S</kbd> -0.25x</span>
+              <span><kbd>D</kbd> +0.25x</span>
+              <span><kbd>R</kbd> 1.0x</span>
+              <span><kbd>T</kbd> <span data-i18n="theaterShort">Theater</span></span>
+            </div>
+          </div>
+
+          <div class="speed-controls-row">
+            <div class="speed-chips" id="presets">
+              <button type="button" class="speed-chip" data-speed="0.25">0.25x</button>
+              <button type="button" class="speed-chip" data-speed="0.5">0.5x</button>
+              <button type="button" class="speed-chip" data-speed="0.75">0.75x</button>
+              <button type="button" class="speed-chip active" data-speed="1">Normal</button>
+              <button type="button" class="speed-chip" data-speed="1.25">1.25x</button>
+              <button type="button" class="speed-chip" data-speed="1.5">1.5x</button>
+              <button type="button" class="speed-chip" data-speed="1.75">1.75x</button>
+              <button type="button" class="speed-chip" data-speed="2">2.0x</button>
+            </div>
+
+            <div class="speed-slider-group">
+              <label for="speedSlider" data-i18n="fineTune">Fine:</label>
+              <input type="range" id="speedSlider" min="0.25" max="2" step="0.05" value="1" />
+            </div>
+          </div>
         </div>
       </div>
     </main>
 
-    <!-- Search Results -->
-    <section aria-live="polite">
-      <div class="results-header">
-        <div class="status-text" id="statusText" data-i18n="readyStatus">
-          Search above or click any video card to play it in the embed frame.
-        </div>
+    <!-- Right Column: Search Results / Saved / History -->
+    <aside class="secondary-col">
+      <!-- YouTube Filter Chips -->
+      <div class="chips-bar" id="filterChips">
+        <button type="button" class="yt-filter-chip active" data-tab="search" data-i18n="tabResults">Results</button>
+        <button type="button" class="yt-filter-chip" data-tab="saved" data-i18n="tabSaved">Saved</button>
+        <button type="button" class="yt-filter-chip" data-tab="history" data-i18n="tabHistory">History</button>
+        <button type="button" class="yt-filter-chip" data-quick="@Kurzgesagt">@Kurzgesagt</button>
+        <button type="button" class="yt-filter-chip" data-quick="@MrBeast">@MrBeast</button>
+        <button type="button" class="yt-filter-chip" data-quick="lofi hip hop radio">Lofi</button>
       </div>
 
-      <div class="results-grid" id="resultsGrid"></div>
-    </section>
+      <div class="feed-status" id="statusText" data-i18n="readyStatus">
+        Search for videos or @channels above, or pick a chip.
+      </div>
 
-    <footer class="footer-note" data-i18n="compatNote">
-      Hosted exclusively via youtube-nocookie.com with postMessage playback control (enablejsapi=1). If public search endpoints rate-limit, paste any video URL or 11-character ID directly.
-    </footer>
+      <div class="feed-list" id="resultsGrid"></div>
+
+      <div class="load-more-container" id="loadMoreWrap">
+        <button type="button" class="yt-load-more-btn" id="loadMoreBtn">
+          <span class="spinner"></span>
+          <span data-i18n="loadMore">Show more</span>
+        </button>
+      </div>
+    </aside>
   </div>
+
+  <div class="yt-toast" id="toast"></div>
 
   <script>
     const I18N = {
       en: {
-        pageTitle: 'NoCookie Speed Studio',
-        title: 'NoCookie Speed Studio',
-        subtitle: 'Privacy-enhanced embed & speed deck',
-        searchPlaceholder: 'Search videos or paste a link / 11-char ID...',
-        searchBtn: 'Search & Load',
-        presetsLabel: 'Presets',
-        speedLabel: 'Fine Speed',
-        readyStatus: 'Search above or click any video card to play it in the embed frame.',
+        pageTitle: 'NoCookieTube — Speed & Embed Player',
+        searchPlaceholder: 'Search, @handle, or paste URL / ID',
+        privacySub: 'Privacy-Enhanced Mode • No Tracking Cookies',
+        saveBtn: 'Save',
+        savedBtn: 'Saved',
+        loopBtn: 'Loop',
+        theaterBtn: 'Theater',
+        theaterShort: 'Theater',
+        shareBtn: 'Copy Embed URL',
+        speedTitle: 'Playback Speed Controller',
+        fineTune: 'Fine:',
+        tabResults: 'Results',
+        tabSaved: 'Saved',
+        tabHistory: 'History',
+        loadMore: 'Show more',
+        readyStatus: 'Search for videos or @channels above, or pick a chip.',
         searching: (q) => `Searching for “${q}”...`,
-        loadedId: (id) => `Now playing video ID: ${id}`,
-        resultsCount: (n, q) => `Showing ${n} results for “${q}”`,
-        searchFallback: 'Public search servers are busy right now. Paste any video URL or 11-character ID directly above.',
-        compatNote: 'Hosted exclusively via youtube-nocookie.com with postMessage playback control (enablejsapi=1). If public search endpoints rate-limit, paste any video URL or 11-character ID directly.'
+        searchingHandle: (h) => `Searching channel ${h}...`,
+        loadedId: (id) => `Playing video ID: ${id}`,
+        resultsCount: (n, q) => `${n} videos loaded for “${q}”`,
+        noMoreResults: 'No more videos available for this search.',
+        emptySaved: 'No saved videos yet. Click Save on any video.',
+        emptyHistory: 'Your watch history is empty.',
+        copiedMsg: 'Copied youtube-nocookie.com link!',
+        loopOn: 'Loop enabled',
+        loopOff: 'Loop disabled',
+        searchFallback: 'Search servers are busy. Paste any YouTube URL or 11-character ID into the search bar.'
       },
       de: {
-        pageTitle: 'NoCookie Speed Studio',
-        title: 'NoCookie Speed Studio',
-        subtitle: 'Datenschutzfreundlicher Embed- & Speed-Player',
-        searchPlaceholder: 'Videos suchen oder Link / 11-stellige ID einfügen...',
-        searchBtn: 'Suchen & Laden',
-        presetsLabel: 'Tempo',
-        speedLabel: 'Feinregler',
-        readyStatus: 'Oben suchen oder ein Video anklicken, um es im Embed-Player abzuspielen.',
+        pageTitle: 'NoCookieTube — Speed & Embed Player',
+        searchPlaceholder: 'Suchen, @Kanal oder URL / ID einfügen',
+        privacySub: 'Datenschutzmodus • Keine Tracking-Cookies',
+        saveBtn: 'Speichern',
+        savedBtn: 'Gespeichert',
+        loopBtn: 'Schleife',
+        theaterBtn: 'Kinomodus',
+        theaterShort: 'Kino',
+        shareBtn: 'Embed-Link kopieren',
+        speedTitle: 'Wiedergabegeschwindigkeit',
+        fineTune: 'Fein:',
+        tabResults: 'Ergebnisse',
+        tabSaved: 'Gespeichert',
+        tabHistory: 'Verlauf',
+        loadMore: 'Mehr anzeigen',
+        readyStatus: 'Oben nach Videos oder @Kanälen suchen oder einen Filter wählen.',
         searching: (q) => `Suche nach „${q}“...`,
-        loadedId: (id) => `Aktive Video-ID: ${id}`,
-        resultsCount: (n, q) => `${n} Ergebnisse für „${q}“`,
-        searchFallback: 'Öffentliche Suchserver sind gerade ausgelastet. Füge oben direkt eine Video-URL oder 11-stellige ID ein.',
-        compatNote: 'Wiedergabe ausschließlich über youtube-nocookie.com per postMessage-Steuerung (enablejsapi=1). Bei Auslastung der Suche einfach Video-URL oder ID direkt einfügen.'
+        searchingHandle: (h) => `Suche Kanal ${h}...`,
+        loadedId: (id) => `Video-ID geladen: ${id}`,
+        resultsCount: (n, q) => `${n} Videos für „${q}“ geladen`,
+        noMoreResults: 'Keine weiteren Videos verfügbar.',
+        emptySaved: 'Noch keine gespeicherten Videos.',
+        emptyHistory: 'Dein Wiedergabeverlauf ist noch leer.',
+        copiedMsg: 'youtube-nocookie.com Link kopiert!',
+        loopOn: 'Endlosschleife aktiv',
+        loopOff: 'Endlosschleife aus',
+        searchFallback: 'Suchserver sind ausgelastet. Füge direkt eine Video-URL oder 11-stellige ID oben ein.'
       }
     };
 
-    const SEARCH_ENDPOINTS = [
-      { type: 'piped', url: 'https://pipedapi.kavin.rocks/search?q=' },
-      { type: 'piped', url: 'https://pipedapi.tokhmi.xyz/search?q=' },
-      { type: 'piped', url: 'https://api.piped.private.coffee/search?q=' },
-      { type: 'invidious', url: 'https://inv.nadeko.net/api/v1/search?type=video&q=' }
+    const ENDPOINTS = [
+      { type: 'piped', base: 'https://pipedapi.kavin.rocks' },
+      { type: 'piped', base: 'https://pipedapi.tokhmi.xyz' },
+      { type: 'piped', base: 'https://api.piped.private.coffee' },
+      { type: 'invidious', base: 'https://inv.nadeko.net' }
     ];
 
+    // App State
     let currentLang = 'en';
     let targetSpeed = 1.0;
-    let activeVideoId = 'dQw4w9WgXcQ';
+    let activeTab = 'search';
+    let isLooping = false;
+    let currentVideo = {
+      id: 'dQw4w9WgXcQ',
+      title: 'Embedded Video Player',
+      channel: 'youtube-nocookie.com'
+    };
+
+    // Pagination & Search State
+    let searchResults = [];
+    let paginationState = {
+      query: '',
+      endpointIndex: 0,
+      nextpage: null,
+      page: 1,
+      hasMore: false
+    };
+
+    let savedVideos = JSON.parse(localStorage.getItem('nct_saved') || '[]');
+    let historyVideos = JSON.parse(localStorage.getItem('nct_history') || '[]');
     let lastStatus = { key: 'readyStatus', args: [] };
 
+    // DOM Elements
+    const watchLayout = document.getElementById('watchLayout');
     const iframe = document.getElementById('nocookieFrame');
+    const currentVideoTitle = document.getElementById('currentVideoTitle');
+    const currentVideoChannel = document.getElementById('currentVideoChannel');
+    const channelAvatar = document.getElementById('channelAvatar');
     const speedBadge = document.getElementById('speedBadge');
     const speedSlider = document.getElementById('speedSlider');
-    const presetButtons = document.querySelectorAll('.preset-btn');
+    const presetButtons = document.querySelectorAll('.speed-chip');
     const langButtons = document.querySelectorAll('.lang-btn');
     const searchForm = document.getElementById('searchForm');
     const searchInput = document.getElementById('searchInput');
     const clearBtn = document.getElementById('clearBtn');
     const statusText = document.getElementById('statusText');
     const resultsGrid = document.getElementById('resultsGrid');
+    const loadMoreWrap = document.getElementById('loadMoreWrap');
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    const favCurrentBtn = document.getElementById('favCurrentBtn');
+    const loopBtn = document.getElementById('loopBtn');
+    const theaterBtn = document.getElementById('theaterBtn');
+    const copyLinkBtn = document.getElementById('copyLinkBtn');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastEl._timer);
+      toastEl._timer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    }
 
     function setStatus(key, ...args) {
       lastStatus = { key, args };
@@ -927,9 +1083,11 @@
         }
       });
 
+      updateFavCurrentBtn();
       setStatus(lastStatus.key, ...lastStatus.args);
     }
 
+    // postMessage API to youtube-nocookie.com
     function postToEmbed(func, args = []) {
       if (!iframe.contentWindow) return;
       iframe.contentWindow.postMessage(
@@ -950,22 +1108,76 @@
       postToEmbed('setPlaybackRate', [targetSpeed]);
     }
 
-    function highlightActiveCard() {
-      document.querySelectorAll('.video-card').forEach((card) => {
-        card.classList.toggle('playing', card.dataset.videoId === activeVideoId);
-      });
+    function isSaved(id) {
+      return savedVideos.some((v) => v.id === id);
     }
 
-    function loadNoCookieVideo(videoId) {
-      activeVideoId = videoId;
-      highlightActiveCard();
-      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?enablejsapi=1&autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+    function toggleSaveVideo(videoObj) {
+      if (isSaved(videoObj.id)) {
+        savedVideos = savedVideos.filter((v) => v.id !== videoObj.id);
+      } else {
+        savedVideos.unshift(videoObj);
+      }
+      localStorage.setItem('nct_saved', JSON.stringify(savedVideos));
+      updateFavCurrentBtn();
+      if (activeTab === 'saved') {
+        renderActiveTab();
+      } else {
+        document.querySelectorAll('.yt-item-save').forEach((btn) => {
+          const saved = isSaved(btn.dataset.id);
+          btn.classList.toggle('saved', saved);
+          btn.textContent = saved ? '♥' : '♡';
+        });
+      }
+    }
+
+    function updateFavCurrentBtn() {
+      const saved = isSaved(currentVideo.id);
+      favCurrentBtn.classList.toggle('liked', saved);
+      favCurrentBtn.innerHTML = `<span>${saved ? '♥' : '♡'}</span> <span>${
+        saved ? I18N[currentLang].savedBtn : I18N[currentLang].saveBtn
+      }</span>`;
+    }
+
+    function recordHistory(videoObj) {
+      historyVideos = [videoObj, ...historyVideos.filter((v) => v.id !== videoObj.id)].slice(0, 40);
+      localStorage.setItem('nct_history', JSON.stringify(historyVideos));
+    }
+
+    function loadNoCookieVideo(videoObj) {
+      currentVideo = {
+        id: videoObj.id,
+        title: videoObj.title || `Video (${videoObj.id})`,
+        channel: videoObj.channel || 'youtube-nocookie.com',
+        duration: videoObj.duration || 0
+      };
+
+      currentVideoTitle.textContent = currentVideo.title;
+      currentVideoChannel.textContent = currentVideo.channel;
+      channelAvatar.textContent = (currentVideo.channel[0] || 'N').toUpperCase();
+      updateFavCurrentBtn();
+      recordHistory(currentVideo);
+
+      const loopParams = isLooping ? `&loop=1&playlist=${encodeURIComponent(currentVideo.id)}` : '';
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
+        currentVideo.id
+      )}?enablejsapi=1&autoplay=1&rel=0&modestbranding=1&playsinline=1${loopParams}`;
+
       setTimeout(() => setPlaybackSpeed(targetSpeed), 650);
+      highlightActiveCard();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function highlightActiveCard() {
+      document.querySelectorAll('.yt-video-item').forEach((el) => {
+        el.classList.toggle('active-video', el.dataset.id === currentVideo.id);
+      });
+    }
+
     function parseVideoId(input) {
-      const match = input.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtube-nocookie\.com\/embed\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      const match = input.match(
+        /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtube-nocookie\.com\/embed\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+      );
       if (match) return match[1];
       if (/^[a-zA-Z0-9_-]{11}$/.test(input.trim())) return input.trim();
       return null;
@@ -976,13 +1188,11 @@
       const h = Math.floor(sec / 3600);
       const m = Math.floor((sec % 3600) / 60);
       const s = Math.floor(sec % 60);
-      if (h > 0) {
-        return `${h}:${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
-      }
+      if (h > 0) return `${h}:${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
       return `${m}:${s < 10 ? '0' : ''}${s}`;
     }
 
-    function normalizeResults(raw, type) {
+    function normalizeItems(raw, type) {
       if (type === 'piped') {
         return (raw.items || [])
           .filter((item) => item.url && item.url.includes('/watch?v='))
@@ -994,7 +1204,6 @@
           }))
           .filter((v) => v.id);
       }
-
       if (type === 'invidious') {
         return (Array.isArray(raw) ? raw : [])
           .filter((item) => item.type === 'video' && item.videoId)
@@ -1005,47 +1214,88 @@
             duration: item.lengthSeconds
           }));
       }
-
       return [];
     }
 
-    function renderSkeletons(count = 8) {
+    function renderSkeletons(count = 6) {
       resultsGrid.innerHTML = '';
       for (let i = 0; i < count; i++) {
-        const sk = document.createElement('div');
-        sk.className = 'skeleton-card';
-        sk.innerHTML = `
-          <div class="skeleton-thumb"></div>
-          <div class="skeleton-lines">
-            <div class="skeleton-line"></div>
-            <div class="skeleton-line short"></div>
+        const row = document.createElement('div');
+        row.className = 'skeleton-row';
+        row.innerHTML = `
+          <div class="sk-thumb"></div>
+          <div class="sk-meta">
+            <div class="sk-line"></div>
+            <div class="sk-line short"></div>
           </div>
         `;
-        resultsGrid.appendChild(sk);
+        resultsGrid.appendChild(row);
       }
     }
 
-    async function runSearch(query) {
-      const directId = parseVideoId(query);
-      if (directId) {
-        setStatus('loadedId', directId);
-        loadNoCookieVideo(directId);
-        return;
+    async function fetchSearchPage(isLoadMore = false) {
+      const q = paginationState.query;
+      const isHandle = q.startsWith('@');
+
+      if (!isLoadMore) {
+        searchResults = [];
+        paginationState.endpointIndex = 0;
+        paginationState.nextpage = null;
+        paginationState.page = 1;
+        paginationState.hasMore = false;
+        loadMoreWrap.classList.remove('visible');
+        setStatus(isHandle ? 'searchingHandle' : 'searching', q);
+        renderSkeletons(6);
+      } else {
+        loadMoreBtn.disabled = true;
+        loadMoreBtn.classList.add('loading');
       }
 
-      setStatus('searching', query);
-      renderSkeletons(8);
+      const startIdx = isLoadMore ? paginationState.endpointIndex : 0;
 
-      for (const node of SEARCH_ENDPOINTS) {
+      for (let i = startIdx; i < ENDPOINTS.length; i++) {
+        const node = ENDPOINTS[i];
         try {
-          const suffix = node.type === 'piped' ? '&filter=videos' : '';
-          const res = await fetch(`${node.url}${encodeURIComponent(query)}${suffix}`);
+          let url = '';
+          if (node.type === 'piped') {
+            if (isLoadMore && paginationState.nextpage) {
+              url = `${node.base}/nextpage/search?nextpage=${encodeURIComponent(
+                paginationState.nextpage
+              )}&q=${encodeURIComponent(q)}&filter=videos`;
+            } else {
+              url = `${node.base}/search?q=${encodeURIComponent(q)}&filter=videos`;
+            }
+          } else {
+            const pageParam = isLoadMore ? paginationState.page + 1 : 1;
+            url = `${node.base}/api/v1/search?type=video&q=${encodeURIComponent(q)}&page=${pageParam}`;
+          }
+
+          const res = await fetch(url);
           if (!res.ok) continue;
           const json = await res.json();
-          const list = normalizeResults(json, node.type);
-          if (list.length > 0) {
-            renderCards(list);
-            setStatus('resultsCount', list.length, query);
+          const newItems = normalizeItems(json, node.type);
+
+          if (newItems.length > 0) {
+            paginationState.endpointIndex = i;
+            if (node.type === 'piped') {
+              paginationState.nextpage = json.nextpage || null;
+              paginationState.hasMore = Boolean(json.nextpage);
+            } else {
+              paginationState.page = isLoadMore ? paginationState.page + 1 : 1;
+              paginationState.hasMore = newItems.length >= 10;
+            }
+
+            // Deduplicate by video ID
+            const existingIds = new Set(searchResults.map((v) => v.id));
+            const uniqueNew = newItems.filter((v) => !existingIds.has(v.id));
+            searchResults = [...searchResults, ...uniqueNew];
+
+            if (!isLoadMore) resultsGrid.innerHTML = '';
+            appendCards(uniqueNew);
+            setStatus('resultsCount', searchResults.length, q);
+            loadMoreWrap.classList.toggle('visible', paginationState.hasMore);
+            loadMoreBtn.disabled = false;
+            loadMoreBtn.classList.remove('loading');
             return;
           }
         } catch (_) {
@@ -1053,44 +1303,125 @@
         }
       }
 
-      resultsGrid.innerHTML = '';
-      setStatus('searchFallback');
+      loadMoreBtn.disabled = false;
+      loadMoreBtn.classList.remove('loading');
+
+      if (isLoadMore) {
+        paginationState.hasMore = false;
+        loadMoreWrap.classList.remove('visible');
+        showToast(I18N[currentLang].noMoreResults);
+      } else {
+        resultsGrid.innerHTML = '';
+        setStatus('searchFallback');
+      }
     }
 
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
+    function runSearch(rawQuery) {
+      const q = rawQuery.trim();
+      if (!q) return;
+
+      switchTab('search', false);
+
+      const directId = parseVideoId(q);
+      if (directId) {
+        setStatus('loadedId', directId);
+        loadNoCookieVideo({
+          id: directId,
+          title: `YouTube Video (${directId})`,
+          channel: 'youtube-nocookie.com'
+        });
+        return;
+      }
+
+      paginationState.query = q;
+      fetchSearchPage(false);
     }
 
-    function renderCards(items) {
-      resultsGrid.innerHTML = '';
+    function appendCards(items) {
       items.forEach((video) => {
-        const card = document.createElement('article');
-        card.className = 'video-card';
-        card.dataset.videoId = video.id;
-        if (video.id === activeVideoId) card.classList.add('playing');
+        const item = document.createElement('div');
+        item.className = 'yt-video-item';
+        item.dataset.id = video.id;
+        if (video.id === currentVideo.id) item.classList.add('active-video');
 
-        card.innerHTML = `
-          <div class="thumb-box">
+        const saved = isSaved(video.id);
+
+        item.innerHTML = `
+          <div class="yt-thumb-wrap">
             <img src="https://i.ytimg.com/vi/${video.id}/mqdefault.jpg" alt="" loading="lazy" />
-            <div class="play-overlay">
-              <div class="play-circle">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-              </div>
-            </div>
-            <span class="duration-badge">${formatTime(video.duration)}</span>
+            <span class="yt-duration">${formatTime(video.duration)}</span>
           </div>
-          <div class="card-content">
-            <h2 class="card-title">${escapeHtml(video.title)}</h2>
-            <p class="card-channel">${escapeHtml(video.channel)}</p>
+          <div class="yt-item-details">
+            <h3 class="yt-item-title"></h3>
+            <span class="yt-item-channel" title="Search channel"></span>
           </div>
+          <button type="button" class="yt-item-save ${saved ? 'saved' : ''}" data-id="${video.id}" title="Save">
+            ${saved ? '♥' : '♡'}
+          </button>
         `;
-        card.addEventListener('click', () => loadNoCookieVideo(video.id));
-        resultsGrid.appendChild(card);
+
+        item.querySelector('.yt-item-title').textContent = video.title;
+        const channelEl = item.querySelector('.yt-item-channel');
+        channelEl.textContent = video.channel;
+
+        // Clicking the channel name searches that channel
+        channelEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (video.channel) {
+            searchInput.value = video.channel;
+            clearBtn.classList.add('visible');
+            runSearch(video.channel);
+          }
+        });
+
+        item.querySelector('.yt-item-save').addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleSaveVideo(video);
+        });
+
+        item.addEventListener('click', () => loadNoCookieVideo(video));
+        resultsGrid.appendChild(item);
       });
     }
 
+    function switchTab(tabName, rerender = true) {
+      activeTab = tabName;
+      document.querySelectorAll('.yt-filter-chip[data-tab]').forEach((chip) => {
+        chip.classList.toggle('active', chip.dataset.tab === tabName);
+      });
+      if (rerender) renderActiveTab();
+    }
+
+    function renderActiveTab() {
+      resultsGrid.innerHTML = '';
+      if (activeTab === 'search') {
+        loadMoreWrap.classList.toggle('visible', paginationState.hasMore);
+        if (searchResults.length > 0) {
+          appendCards(searchResults);
+          setStatus('resultsCount', searchResults.length, paginationState.query);
+        } else {
+          setStatus('readyStatus');
+        }
+      } else if (activeTab === 'saved') {
+        loadMoreWrap.classList.remove('visible');
+        if (savedVideos.length === 0) {
+          setStatus('emptySaved');
+        } else {
+          statusText.textContent = `${I18N[currentLang].tabSaved} (${savedVideos.length})`;
+          appendCards(savedVideos);
+        }
+      } else if (activeTab === 'history') {
+        loadMoreWrap.classList.remove('visible');
+        if (historyVideos.length === 0) {
+          setStatus('emptyHistory');
+        } else {
+          statusText.textContent = `${I18N[currentLang].tabHistory} (${historyVideos.length})`;
+          appendCards(historyVideos);
+        }
+      }
+    }
+
+    // Event Listeners
     langButtons.forEach((btn) => {
       btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
     });
@@ -1107,8 +1438,11 @@
 
     searchForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const q = searchInput.value.trim();
-      if (q) runSearch(q);
+      runSearch(searchInput.value);
+    });
+
+    loadMoreBtn.addEventListener('click', () => {
+      if (paginationState.hasMore) fetchSearchPage(true);
     });
 
     presetButtons.forEach((btn) => {
@@ -1117,8 +1451,66 @@
 
     speedSlider.addEventListener('input', (e) => setPlaybackSpeed(e.target.value));
 
+    favCurrentBtn.addEventListener('click', () => toggleSaveVideo(currentVideo));
+
+    loopBtn.addEventListener('click', () => {
+      isLooping = !isLooping;
+      loopBtn.classList.toggle('active', isLooping);
+      showToast(isLooping ? I18N[currentLang].loopOn : I18N[currentLang].loopOff);
+      loadNoCookieVideo(currentVideo);
+    });
+
+    theaterBtn.addEventListener('click', () => {
+      const isTheater = watchLayout.classList.toggle('theater');
+      theaterBtn.classList.toggle('active', isTheater);
+    });
+
+    copyLinkBtn.addEventListener('click', async () => {
+      const url = `https://www.youtube-nocookie.com/embed/${currentVideo.id}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast(I18N[currentLang].copiedMsg);
+      } catch (_) {
+        showToast(url);
+      }
+    });
+
+    document.querySelectorAll('.yt-filter-chip[data-tab]').forEach((chip) => {
+      chip.addEventListener('click', () => switchTab(chip.dataset.tab, true));
+    });
+
+    document.querySelectorAll('.yt-filter-chip[data-quick]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const q = chip.dataset.quick;
+        searchInput.value = q;
+        clearBtn.classList.add('visible');
+        runSearch(q);
+      });
+    });
+
+    document.getElementById('homeResetBtn').addEventListener('click', () => {
+      searchInput.value = '';
+      clearBtn.classList.remove('visible');
+      switchTab('search', true);
+    });
+
     iframe.addEventListener('load', () => {
       postToEmbed('setPlaybackRate', [targetSpeed]);
+    });
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName) && e.target.type !== 'range') return;
+      const key = e.key.toLowerCase();
+      if (key === 's') {
+        setPlaybackSpeed((targetSpeed - 0.25).toFixed(2));
+      } else if (key === 'd') {
+        setPlaybackSpeed((targetSpeed + 0.25).toFixed(2));
+      } else if (key === 'r') {
+        setPlaybackSpeed(1.0);
+      } else if (key === 't') {
+        theaterBtn.click();
+      }
     });
   </script>
 </body>
