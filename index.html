@@ -3,24 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NoCookieTube — Studio Edition</title>
+  <title>NoCookieTube — Watch, @Channels & Comments</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070709;
-      --surface: #111116;
-      --surface-2: #181820;
-      --surface-hover: #20202b;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --accent: #ff2a5f;
-      --accent-2: #7c3aed;
-      --cyan: #00d4ff;
-      --text: #f5f5f7;
-      --muted: #8e8e9a;
-      --aura-color: rgba(0, 212, 255, 0.16);
+      --yt-bg: #0f0f0f;
+      --yt-bg-elevated: #181818;
+      --yt-bg-card: #161616;
+      --yt-bg-chip: rgba(255, 255, 255, 0.1);
+      --yt-bg-chip-hover: rgba(255, 255, 255, 0.2);
+      --yt-bg-search: #121212;
+      --yt-bg-search-btn: #222222;
+      --yt-border: rgba(255, 255, 255, 0.14);
+      --yt-border-subtle: rgba(255, 255, 255, 0.08);
+      --yt-border-search: #303030;
+      --yt-red: #ff0000;
+      --yt-blue: #3ea6ff;
+      --yt-text: #f1f1f1;
+      --yt-text-secondary: #aaaaaa;
     }
 
     * {
@@ -29,259 +31,221 @@
 
     body {
       margin: 0;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--yt-bg);
+      color: var(--yt-text);
       overflow-x: hidden;
-      min-height: 100vh;
     }
 
-    /* Dynamic Ambient Backdrop */
-    .ambient-glow {
-      position: fixed;
-      top: -120px;
-      left: 25%;
-      width: 55vw;
-      height: 460px;
-      background: radial-gradient(circle, var(--aura-color) 0%, rgba(124, 58, 237, 0.08) 45%, transparent 72%);
-      filter: blur(80px);
-      pointer-events: none;
-      z-index: 0;
-      transition: background 0.6s ease;
-    }
-
-    /* Top Navigation Bar */
-    .topbar {
+    /* Sticky YouTube Masthead */
+    .yt-masthead {
       position: sticky;
       top: 0;
-      z-index: 100;
-      height: 64px;
-      padding: 0 24px;
-      background: rgba(7, 7, 9, 0.82);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
+      z-index: 120;
+      height: 56px;
+      padding: 0 16px;
+      background: rgba(15, 15, 15, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--yt-border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
 
-    .brand {
+    .yt-logo {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
       cursor: pointer;
       user-select: none;
       flex-shrink: 0;
     }
 
-    .brand-icon {
-      width: 34px;
-      height: 24px;
-      border-radius: 7px;
-      background: linear-gradient(135deg, var(--accent), #ff5e3a);
+    .yt-play-badge {
+      width: 30px;
+      height: 21px;
+      background: var(--yt-red);
+      border-radius: 6px;
       display: grid;
       place-items: center;
-      box-shadow: 0 4px 16px rgba(255, 42, 95, 0.4);
     }
 
-    .brand-icon svg {
+    .yt-play-badge svg {
       width: 12px;
       height: 12px;
-      fill: #fff;
+      fill: #ffffff;
     }
 
-    .brand-name {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-    }
-
-    .brand-badge {
-      font-size: 10px;
+    .yt-wordmark {
+      font-size: 19px;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--muted);
-      border: 1px solid var(--border);
+      letter-spacing: -0.6px;
     }
 
-    /* Search Capsule */
-    .search-wrap {
+    .yt-sup {
+      font-size: 10px;
+      color: var(--yt-text-secondary);
+      align-self: flex-start;
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    /* Search Pill */
+    .yt-search-center {
       flex: 1;
-      max-width: 620px;
+      max-width: 640px;
+      margin: 0 8px;
     }
 
-    .search-form {
+    .yt-search-form {
+      display: flex;
+      width: 100%;
+      height: 40px;
+    }
+
+    .yt-search-box {
+      flex: 1;
       display: flex;
       align-items: center;
-      height: 42px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0 6px 0 16px;
-      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      background: var(--yt-bg-search);
+      border: 1px solid var(--yt-border-search);
+      border-right: none;
+      border-radius: 40px 0 0 40px;
+      padding: 0 10px 0 16px;
+      transition: border-color 0.15s;
     }
 
-    .search-form:focus-within {
-      background: var(--surface-2);
-      border-color: rgba(255, 255, 255, 0.26);
-      box-shadow: 0 0 0 4px rgba(255, 42, 95, 0.12);
+    .yt-search-box:focus-within {
+      border-color: #1c62b9;
     }
 
-    .search-input {
+    .yt-search-input {
       flex: 1;
       min-width: 0;
       background: transparent;
       border: none;
-      color: var(--text);
+      color: var(--yt-text);
       font-family: inherit;
-      font-size: 14px;
-      font-weight: 500;
+      font-size: 15px;
       outline: none;
     }
 
-    .search-input::placeholder {
-      color: var(--muted);
+    .yt-search-input::placeholder {
+      color: #888888;
     }
 
-    .clear-btn {
+    .yt-clear-btn {
       display: none;
       width: 26px;
       height: 26px;
       border-radius: 50%;
       border: none;
       background: transparent;
-      color: var(--muted);
+      color: var(--yt-text-secondary);
       cursor: pointer;
       place-items: center;
-      font-size: 14px;
+      font-size: 15px;
     }
 
-    .clear-btn.visible {
+    .yt-clear-btn.visible {
       display: grid;
     }
 
-    .clear-btn:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.08);
+    .yt-clear-btn:hover {
+      background: var(--yt-bg-chip);
+      color: var(--yt-text);
     }
 
-    .search-btn {
-      height: 32px;
-      padding: 0 16px;
-      border-radius: 999px;
-      border: none;
-      background: linear-gradient(135deg, var(--accent), #ff5e3a);
-      color: #fff;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
+    .yt-search-btn {
+      width: 64px;
+      background: var(--yt-bg-search-btn);
+      border: 1px solid var(--yt-border-search);
+      border-radius: 0 40px 40px 0;
+      color: var(--yt-text);
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.15s, filter 0.15s;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s;
     }
 
-    .search-btn:hover {
-      filter: brightness(1.08);
-      transform: scale(1.02);
+    .yt-search-btn:hover {
+      background: #2c2c2c;
     }
 
-    /* Header Right */
-    .topbar-right {
+    .yt-masthead-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
-    .speed-indicator {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border-strong);
+    .speed-badge {
+      background: rgba(62, 166, 255, 0.15);
+      color: var(--yt-blue);
+      border: 1px solid rgba(62, 166, 255, 0.35);
+      border-radius: 18px;
+      padding: 5px 11px;
       font-size: 13px;
-      font-weight: 800;
-      color: var(--cyan);
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
-    .speed-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 8px var(--cyan);
-    }
-
-    .lang-switch {
+    .lang-toggle {
       display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
+      background: var(--yt-bg-chip);
+      border-radius: 18px;
+      padding: 2px;
     }
 
     .lang-btn {
       border: none;
       background: transparent;
-      color: var(--muted);
+      color: var(--yt-text-secondary);
       font-family: inherit;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 16px;
       cursor: pointer;
       transition: all 0.15s;
     }
 
     .lang-btn.active {
-      background: var(--text);
-      color: var(--bg);
+      background: #f1f1f1;
+      color: #0f0f0f;
     }
 
-    /* Main Workspace Grid */
-    .workspace {
-      position: relative;
-      z-index: 1;
-      max-width: 1680px;
+    /* Two-Column Watch Grid */
+    .yt-watch-grid {
+      max-width: 1720px;
       margin: 0 auto;
-      padding: 22px 24px 60px;
+      padding: 20px 24px 64px;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 410px;
+      grid-template-columns: minmax(0, 1fr) 416px;
       gap: 24px;
       align-items: start;
     }
 
-    .workspace.theater {
+    .yt-watch-grid.theater {
       grid-template-columns: 1fr;
     }
 
-    /* Video Stage */
-    .stage-col {
+    .primary-column {
       min-width: 0;
     }
 
-    .player-frame-box {
+    /* Video Player */
+    .player-wrapper {
       position: relative;
       width: 100%;
       padding-bottom: 56.25%;
-      background: #000;
-      border-radius: 18px;
+      background: #000000;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
     }
 
-    .player-frame-box iframe {
+    .player-wrapper iframe {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -289,23 +253,15 @@
       border: 0;
     }
 
-    /* Title & Actions Bar */
-    .video-header {
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
+    /* Title & Action Row */
     .video-title {
-      margin: 0;
+      margin: 12px 0 10px;
       font-size: 20px;
       font-weight: 700;
-      letter-spacing: -0.02em;
       line-height: 1.35;
     }
 
-    .video-subrow {
+    .action-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -313,344 +269,405 @@
       gap: 12px;
     }
 
-    .channel-box {
+    .channel-meta {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .avatar {
+    .channel-avatar {
       width: 40px;
       height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      border-radius: 50%;
+      background: #272727;
+      color: #ffffff;
       display: grid;
       place-items: center;
-      font-weight: 800;
-      font-size: 15px;
-      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
       flex-shrink: 0;
     }
 
-    .channel-info {
+    .channel-stack {
       display: flex;
       flex-direction: column;
-      gap: 2px;
     }
 
-    .channel-name {
-      font-size: 14px;
-      font-weight: 700;
+    .channel-name-clickable {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--yt-text);
+      cursor: pointer;
     }
 
-    .domain-pill {
+    .channel-name-clickable:hover {
+      color: var(--yt-blue);
+    }
+
+    .sub-caption {
       font-size: 12px;
-      color: var(--muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      color: var(--yt-text-secondary);
     }
 
-    .domain-pill::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #10b981;
-    }
-
-    .action-pills {
+    .pill-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .pill-btn {
+    .yt-pill {
       height: 36px;
       padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      border-radius: 18px;
+      border: none;
+      background: var(--yt-bg-chip);
+      color: var(--yt-text);
       font-family: inherit;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 500;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: background 0.15s;
     }
 
-    .pill-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
+    .yt-pill:hover {
+      background: var(--yt-bg-chip-hover);
     }
 
-    .pill-btn.active {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
+    .yt-pill.active {
+      background: #f1f1f1;
+      color: #0f0f0f;
     }
 
-    .pill-btn.saved {
-      border-color: rgba(255, 42, 95, 0.5);
-      background: rgba(255, 42, 95, 0.14);
-      color: #ff6b8e;
+    .yt-pill.saved {
+      color: var(--yt-blue);
+      background: rgba(62, 166, 255, 0.16);
     }
 
-    /* Studio Speed Deck */
-    .speed-deck {
-      margin-top: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    /* Speed Controller Box */
+    .speed-panel {
+      margin-top: 12px;
+      background: var(--yt-bg-chip);
+      border-radius: 12px;
+      padding: 12px 14px;
     }
 
-    .deck-top {
+    .speed-panel-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .deck-title {
-      font-size: 12px;
+    .speed-panel-label {
+      font-size: 13px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
     }
 
-    .shortcuts {
+    .kbd-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       font-size: 12px;
-      color: var(--muted);
+      color: var(--yt-text-secondary);
     }
 
     kbd {
-      background: var(--surface-2);
-      border: 1px solid var(--border-strong);
-      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.14);
       padding: 1px 6px;
+      border-radius: 4px;
       font-family: inherit;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text);
+      color: var(--yt-text);
     }
 
-    .deck-controls {
+    .speed-panel-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .speed-presets {
+    .speed-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
 
-    .speed-btn {
-      height: 34px;
+    .speed-chip {
+      height: 32px;
       padding: 0 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
+      border-radius: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--yt-text);
       font-family: inherit;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 500;
       font-variant-numeric: tabular-nums;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: background 0.15s;
     }
 
-    .speed-btn:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-hover);
+    .speed-chip:hover {
+      background: rgba(255, 255, 255, 0.2);
     }
 
-    .speed-btn.active {
-      background: linear-gradient(135deg, var(--cyan), #3b82f6);
-      color: #05070a;
-      border-color: transparent;
-      box-shadow: 0 4px 16px rgba(0, 212, 255, 0.35);
+    .speed-chip.active {
+      background: #f1f1f1;
+      color: #0f0f0f;
+      font-weight: 700;
     }
 
-    .slider-box {
+    .slider-wrap {
       display: flex;
       align-items: center;
       gap: 10px;
-      flex: 1;
       min-width: 210px;
-      max-width: 300px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 10px;
+      flex: 1;
+      max-width: 290px;
     }
 
-    .slider-box label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
+    .slider-wrap label {
+      font-size: 13px;
+      color: var(--yt-text-secondary);
       white-space: nowrap;
     }
 
     input[type="range"] {
       flex: 1;
-      accent-color: var(--cyan);
+      accent-color: var(--yt-red);
       cursor: pointer;
     }
 
-    /* Sidebar Feed */
-    .feed-col {
+    /* YouTube Comments Section */
+    .comments-section {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--yt-border-subtle);
+    }
+
+    .comments-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .comments-count {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .comment-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .comment-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #2b2b2b;
+      color: #f1f1f1;
+      font-size: 13px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .comment-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .comment-body {
+      flex: 1;
       min-width: 0;
     }
 
-    .filter-strip {
+    .comment-author-line {
       display: flex;
-      gap: 7px;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    .comment-author {
+      font-weight: 500;
+      color: var(--yt-text);
+    }
+
+    .owner-badge {
+      background: #3f3f3f;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 1px 6px;
+      border-radius: 10px;
+    }
+
+    .comment-time {
+      font-size: 12px;
+      color: var(--yt-text-secondary);
+    }
+
+    .comment-text {
+      margin: 0 0 6px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--yt-text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .comment-meta-foot {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--yt-text-secondary);
+    }
+
+    .comments-status {
+      font-size: 14px;
+      color: var(--yt-text-secondary);
+      padding: 12px 0;
+    }
+
+    /* Sidebar Feed */
+    .secondary-column {
+      min-width: 0;
+    }
+
+    .chips-bar {
+      display: flex;
+      gap: 8px;
       overflow-x: auto;
       padding-bottom: 10px;
       margin-bottom: 10px;
       scrollbar-width: none;
     }
 
-    .filter-strip::-webkit-scrollbar {
+    .chips-bar::-webkit-scrollbar {
       display: none;
     }
 
-    .chip {
+    .filter-chip {
       height: 32px;
-      padding: 0 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      padding: 0 12px;
+      border-radius: 8px;
+      border: none;
+      background: var(--yt-bg-chip);
+      color: var(--yt-text);
       font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 500;
       white-space: nowrap;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: background 0.15s;
     }
 
-    .chip:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
+    .filter-chip:hover {
+      background: var(--yt-bg-chip-hover);
     }
 
-    .chip.active {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
+    .filter-chip.active {
+      background: #f1f1f1;
+      color: #0f0f0f;
     }
 
-    .status-line {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
+    .feed-status {
+      font-size: 13px;
+      color: var(--yt-text-secondary);
       margin-bottom: 12px;
     }
 
-    .video-list {
+    .video-feed {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .workspace.theater .video-list {
+    .yt-watch-grid.theater .video-feed {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 16px;
     }
 
-    .video-card {
+    .video-row {
       position: relative;
       display: flex;
-      gap: 11px;
-      padding: 6px;
-      border-radius: 12px;
-      background: transparent;
-      border: 1px solid transparent;
+      gap: 10px;
+      padding: 4px;
+      border-radius: 10px;
       cursor: pointer;
-      transition: background 0.16s, border-color 0.16s, transform 0.16s;
+      transition: background 0.15s;
     }
 
-    .workspace.theater .video-card {
+    .yt-watch-grid.theater .video-row {
       flex-direction: column;
-      background: var(--surface);
-      border-color: var(--border);
       padding: 0;
-      overflow: hidden;
     }
 
-    .video-card:hover {
-      background: var(--surface);
-      border-color: var(--border);
+    .video-row:hover {
+      background: rgba(255, 255, 255, 0.06);
     }
 
-    .video-card.active-video {
-      background: rgba(0, 212, 255, 0.08);
-      border-color: rgba(0, 212, 255, 0.35);
+    .video-row.active-video {
+      background: rgba(62, 166, 255, 0.12);
     }
 
-    .thumb-wrap {
+    .thumb-box {
       position: relative;
-      width: 164px;
-      height: 92px;
-      border-radius: 9px;
+      width: 168px;
+      height: 94px;
+      border-radius: 8px;
       overflow: hidden;
       background: #000;
       flex-shrink: 0;
     }
 
-    .workspace.theater .thumb-wrap {
+    .yt-watch-grid.theater .thumb-box {
       width: 100%;
       height: auto;
       padding-bottom: 56.25%;
-      border-radius: 0;
+      border-radius: 12px;
     }
 
-    .thumb-wrap img {
+    .thumb-box img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.3s ease;
     }
 
-    .video-card:hover .thumb-wrap img {
-      transform: scale(1.04);
-    }
-
-    .duration-tag {
+    .dur-badge {
       position: absolute;
-      right: 5px;
-      bottom: 5px;
-      background: rgba(7, 7, 9, 0.88);
+      right: 4px;
+      bottom: 4px;
+      background: rgba(0, 0, 0, 0.85);
       color: #fff;
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 5px;
+      padding: 2px 5px;
+      border-radius: 4px;
       font-variant-numeric: tabular-nums;
     }
 
-    .card-body {
+    .row-info {
       flex: 1;
       min-width: 0;
       display: flex;
@@ -659,56 +676,50 @@
       padding-right: 24px;
     }
 
-    .workspace.theater .card-body {
-      padding: 12px 34px 14px 12px;
-    }
-
-    .card-title {
+    .row-title {
       margin: 0;
-      font-size: 13.5px;
-      font-weight: 600;
-      line-height: 1.38;
-      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--yt-text);
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    .card-channel {
+    .row-channel {
       font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
+      color: var(--yt-text-secondary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .card-channel:hover {
-      color: var(--cyan);
+    .row-channel:hover {
+      color: var(--yt-blue);
     }
 
-    .save-icon-btn {
+    .row-save-btn {
       position: absolute;
-      top: 6px;
-      right: 6px;
+      top: 4px;
+      right: 4px;
       width: 26px;
       height: 26px;
       border-radius: 50%;
       border: none;
-      background: rgba(0, 0, 0, 0.45);
-      color: var(--muted);
+      background: transparent;
+      color: var(--yt-text-secondary);
       cursor: pointer;
       display: grid;
       place-items: center;
-      font-size: 13px;
-      transition: all 0.15s;
+      font-size: 14px;
     }
 
-    .save-icon-btn:hover,
-    .save-icon-btn.saved {
-      color: var(--accent);
-      background: rgba(255, 42, 95, 0.18);
+    .row-save-btn:hover,
+    .row-save-btn.saved {
+      color: var(--yt-blue);
+      background: var(--yt-bg-chip);
     }
 
     /* Load More Button */
@@ -721,31 +732,30 @@
       display: block;
     }
 
-    .load-more-btn {
+    .yt-outline-btn {
       width: 100%;
-      height: 40px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
+      height: 38px;
+      border-radius: 19px;
+      border: 1px solid var(--yt-border);
+      background: transparent;
+      color: var(--yt-blue);
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: all 0.15s;
+      transition: background 0.15s;
     }
 
-    .load-more-btn:hover:not(:disabled) {
-      background: var(--surface-hover);
-      border-color: var(--cyan);
-      color: var(--cyan);
+    .yt-outline-btn:hover:not(:disabled) {
+      background: rgba(62, 166, 255, 0.14);
+      border-color: transparent;
     }
 
-    .load-more-btn:disabled {
+    .yt-outline-btn:disabled {
       opacity: 0.6;
       cursor: wait;
     }
@@ -753,14 +763,14 @@
     .spinner {
       width: 14px;
       height: 14px;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      border-top-color: var(--cyan);
+      border: 2px solid rgba(62, 166, 255, 0.3);
+      border-top-color: var(--yt-blue);
       border-radius: 50%;
       animation: spin 0.75s linear infinite;
       display: none;
     }
 
-    .load-more-btn.loading .spinner {
+    .yt-outline-btn.loading .spinner {
       display: inline-block;
     }
 
@@ -768,192 +778,143 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Skeleton Loader */
-    .sk-row {
-      display: flex;
-      gap: 11px;
-      padding: 6px;
-    }
-
-    .sk-thumb {
-      width: 164px;
-      height: 92px;
-      border-radius: 9px;
-      background: var(--surface);
-      flex-shrink: 0;
-    }
-
-    .sk-lines {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-top: 4px;
-    }
-
-    .sk-line {
-      height: 12px;
-      border-radius: 6px;
-      background: var(--surface);
-    }
-
-    .sk-line.short {
-      width: 55%;
-    }
-
     /* Toast */
-    .toast {
+    .yt-toast {
       position: fixed;
-      bottom: 22px;
-      left: 22px;
-      z-index: 200;
-      background: var(--surface-2);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
+      bottom: 20px;
+      left: 20px;
+      z-index: 250;
+      background: #212121;
+      color: #ffffff;
       padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      border-radius: 8px;
+      font-size: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
       transition: opacity 0.2s, transform 0.2s;
     }
 
-    .toast.show {
+    .yt-toast.show {
       opacity: 1;
       transform: translateY(0);
     }
 
     @media (max-width: 1024px) {
-      .workspace {
+      .yt-watch-grid {
         grid-template-columns: 1fr;
-        padding: 16px 16px 48px;
+        padding: 14px 16px 48px;
       }
-      .video-card {
+      .video-row {
         flex-direction: row;
       }
     }
 
-    @media (max-width: 640px) {
-      .topbar {
-        padding: 0 12px;
-        gap: 8px;
-      }
-      .brand-name,
-      .brand-badge {
+    @media (max-width: 600px) {
+      .yt-wordmark,
+      .yt-sup {
         display: none;
       }
-      .search-btn span {
-        display: none;
-      }
-      .search-btn {
-        padding: 0 12px;
-      }
-      .thumb-wrap {
-        width: 142px;
-        height: 80px;
+      .thumb-box {
+        width: 144px;
+        height: 81px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="ambient-glow" id="ambientGlow"></div>
 
-  <!-- Top Navigation -->
-  <header class="topbar">
-    <div class="brand" id="homeResetBtn">
-      <div class="brand-icon">
+  <!-- Top Masthead -->
+  <header class="yt-masthead">
+    <div class="yt-logo" id="homeBtn">
+      <div class="yt-play-badge">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       </div>
-      <span class="brand-name">NoCookieTube</span>
-      <span class="brand-badge">STUDIO</span>
+      <span class="yt-wordmark">NoCookieTube</span>
+      <span class="yt-sup">EMBED</span>
     </div>
 
-    <div class="search-wrap">
-      <form class="search-form" id="searchForm">
-        <input
-          type="text"
-          id="searchInput"
-          class="search-input"
-          data-i18n-placeholder="searchPlaceholder"
-          placeholder="Search videos, @handle, or paste link / ID..."
-          autocomplete="off"
-          required
-        />
-        <button type="button" class="clear-btn" id="clearBtn" aria-label="Clear">✕</button>
-        <button type="submit" class="search-btn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+    <div class="yt-search-center">
+      <form class="yt-search-form" id="searchForm">
+        <div class="yt-search-box">
+          <input
+            type="text"
+            id="searchInput"
+            class="yt-search-input"
+            data-i18n-placeholder="searchPlaceholder"
+            placeholder="Search, @handle, or paste URL / ID"
+            autocomplete="off"
+            required
+          />
+          <button type="button" class="yt-clear-btn" id="clearBtn" aria-label="Clear">✕</button>
+        </div>
+        <button type="submit" class="yt-search-btn" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <span data-i18n="searchBtn">Search</span>
         </button>
       </form>
     </div>
 
-    <div class="topbar-right">
-      <div class="speed-indicator">
-        <span class="speed-dot"></span>
-        <span id="speedBadge">1.00x</span>
-      </div>
-      <div class="lang-switch" role="group" aria-label="Language">
+    <div class="yt-masthead-right">
+      <span class="speed-badge" id="speedBadge">1.00x</span>
+      <div class="lang-toggle" role="group" aria-label="Language">
         <button type="button" class="lang-btn active" data-lang="en">EN</button>
         <button type="button" class="lang-btn" data-lang="de">DE</button>
       </div>
     </div>
   </header>
 
-  <!-- Main Workspace -->
-  <div class="workspace" id="workspace">
-    <!-- Primary Video Stage -->
-    <main class="stage-col">
-      <div class="player-frame-box">
+  <!-- Main Two-Column Watch Grid -->
+  <div class="yt-watch-grid" id="watchGrid">
+    <main class="primary-column">
+      <!-- NoCookie Embed Player -->
+      <div class="player-wrapper">
         <iframe
           id="nocookieFrame"
           src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?enablejsapi=1&rel=0&modestbranding=1&playsinline=1"
-          title="NoCookie Embedded Video"
+          title="NoCookie Embedded Player"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerpolicy="strict-origin-when-cross-origin"
           allowfullscreen
         ></iframe>
       </div>
 
-      <div class="video-header">
-        <h1 class="video-title" id="currentVideoTitle">Embedded Video Player</h1>
+      <!-- Title & Channel Actions -->
+      <h1 class="video-title" id="currentVideoTitle">Embedded Video Player</h1>
 
-        <div class="video-subrow">
-          <div class="channel-box">
-            <div class="avatar" id="channelAvatar">NC</div>
-            <div class="channel-info">
-              <span class="channel-name" id="currentVideoChannel">youtube-nocookie.com</span>
-              <span class="domain-pill" data-i18n="privacySub">youtube-nocookie.com • Privacy-Enhanced</span>
-            </div>
+      <div class="action-bar">
+        <div class="channel-meta">
+          <div class="channel-avatar" id="channelAvatar">NC</div>
+          <div class="channel-stack">
+            <span class="channel-name-clickable" id="currentVideoChannel" title="Search channel">youtube-nocookie.com</span>
+            <span class="sub-caption" data-i18n="privacySub">Privacy-Enhanced Mode • youtube-nocookie.com</span>
           </div>
+        </div>
 
-          <div class="action-pills">
-            <button type="button" class="pill-btn" id="favCurrentBtn">
-              <span>♡</span> <span data-i18n="saveBtn">Save</span>
-            </button>
-            <button type="button" class="pill-btn" id="loopBtn">
-              <span>↻</span> <span data-i18n="loopBtn">Loop</span>
-            </button>
-            <button type="button" class="pill-btn" id="theaterBtn">
-              <span>▭</span> <span data-i18n="theaterBtn">Theater</span>
-            </button>
-            <button type="button" class="pill-btn" id="copyLinkBtn">
-              <span>⎘</span> <span data-i18n="shareBtn">Copy Embed</span>
-            </button>
-          </div>
+        <div class="pill-actions">
+          <button type="button" class="yt-pill" id="favCurrentBtn">
+            <span>♡</span> <span data-i18n="saveBtn">Save</span>
+          </button>
+          <button type="button" class="yt-pill" id="loopBtn">
+            <span>↻</span> <span data-i18n="loopBtn">Loop</span>
+          </button>
+          <button type="button" class="yt-pill" id="theaterBtn">
+            <span>▭</span> <span data-i18n="theaterBtn">Theater</span>
+          </button>
+          <button type="button" class="yt-pill" id="copyLinkBtn">
+            <span>⎘</span> <span data-i18n="shareBtn">Copy Embed</span>
+          </button>
         </div>
       </div>
 
-      <!-- Pro Speed Deck -->
-      <section class="speed-deck">
-        <div class="deck-top">
-          <span class="deck-title" data-i18n="speedTitle">Playback Speed Engine</span>
-          <div class="shortcuts">
+      <!-- Speed Controller -->
+      <section class="speed-panel">
+        <div class="speed-panel-top">
+          <span class="speed-panel-label" data-i18n="speedTitle">Playback Speed</span>
+          <div class="kbd-legend">
             <span><kbd>S</kbd> -0.25x</span>
             <span><kbd>D</kbd> +0.25x</span>
             <span><kbd>R</kbd> 1.0x</span>
@@ -961,45 +922,60 @@
           </div>
         </div>
 
-        <div class="deck-controls">
-          <div class="speed-presets" id="presets">
-            <button type="button" class="speed-btn" data-speed="0.25">0.25x</button>
-            <button type="button" class="speed-btn" data-speed="0.5">0.5x</button>
-            <button type="button" class="speed-btn" data-speed="0.75">0.75x</button>
-            <button type="button" class="speed-btn active" data-speed="1">1.0x</button>
-            <button type="button" class="speed-btn" data-speed="1.25">1.25x</button>
-            <button type="button" class="speed-btn" data-speed="1.5">1.5x</button>
-            <button type="button" class="speed-btn" data-speed="1.75">1.75x</button>
-            <button type="button" class="speed-btn" data-speed="2">2.0x</button>
+        <div class="speed-panel-row">
+          <div class="speed-chips" id="presets">
+            <button type="button" class="speed-chip" data-speed="0.25">0.25x</button>
+            <button type="button" class="speed-chip" data-speed="0.5">0.5x</button>
+            <button type="button" class="speed-chip" data-speed="0.75">0.75x</button>
+            <button type="button" class="speed-chip active" data-speed="1">Normal</button>
+            <button type="button" class="speed-chip" data-speed="1.25">1.25x</button>
+            <button type="button" class="speed-chip" data-speed="1.5">1.5x</button>
+            <button type="button" class="speed-chip" data-speed="1.75">1.75x</button>
+            <button type="button" class="speed-chip" data-speed="2">2.0x</button>
           </div>
 
-          <div class="slider-box">
-            <label for="speedSlider" data-i18n="fineTune">Fine</label>
+          <div class="slider-wrap">
+            <label for="speedSlider" data-i18n="fineTune">Fine:</label>
             <input type="range" id="speedSlider" min="0.25" max="2" step="0.05" value="1" />
           </div>
         </div>
       </section>
+
+      <!-- Comments View -->
+      <section class="comments-section" id="commentsSection">
+        <div class="comments-header">
+          <span class="comments-count" id="commentsHeading" data-i18n="commentsTitle">Comments</span>
+        </div>
+        <div class="comments-status" id="commentsStatus" data-i18n="commentsLoading">Loading comments...</div>
+        <div id="commentsList"></div>
+        <div class="load-more-box" id="loadMoreCommentsWrap">
+          <button type="button" class="yt-outline-btn" id="loadMoreCommentsBtn">
+            <span class="spinner"></span>
+            <span data-i18n="moreComments">More comments</span>
+          </button>
+        </div>
+      </section>
     </main>
 
-    <!-- Sidebar Feed -->
-    <aside class="feed-col">
-      <div class="filter-strip">
-        <button type="button" class="chip active" data-tab="search" data-i18n="tabResults">Results</button>
-        <button type="button" class="chip" data-tab="saved" data-i18n="tabSaved">Saved</button>
-        <button type="button" class="chip" data-tab="history" data-i18n="tabHistory">History</button>
-        <button type="button" class="chip" data-quick="@Kurzgesagt">@Kurzgesagt</button>
-        <button type="button" class="chip" data-quick="@MrBeast">@MrBeast</button>
-        <button type="button" class="chip" data-quick="lofi hip hop radio">Lofi</button>
+    <!-- Right Column: Search / @Channel / Saved / History -->
+    <aside class="secondary-column">
+      <div class="chips-bar">
+        <button type="button" class="filter-chip active" data-tab="search" data-i18n="tabResults">Results</button>
+        <button type="button" class="filter-chip" data-tab="saved" data-i18n="tabSaved">Saved</button>
+        <button type="button" class="filter-chip" data-tab="history" data-i18n="tabHistory">History</button>
+        <button type="button" class="filter-chip" data-quick="@Kurzgesagt">@Kurzgesagt</button>
+        <button type="button" class="filter-chip" data-quick="@MrBeast">@MrBeast</button>
+        <button type="button" class="filter-chip" data-quick="lofi hip hop radio">Lofi</button>
       </div>
 
-      <div class="status-line" id="statusText" data-i18n="readyStatus">
+      <div class="feed-status" id="statusText" data-i18n="readyStatus">
         Search videos or @channels above, or pick a filter chip.
       </div>
 
-      <div class="video-list" id="resultsGrid"></div>
+      <div class="video-feed" id="resultsGrid"></div>
 
       <div class="load-more-box" id="loadMoreWrap">
-        <button type="button" class="load-more-btn" id="loadMoreBtn">
+        <button type="button" class="yt-outline-btn" id="loadMoreBtn">
           <span class="spinner"></span>
           <span data-i18n="loadMore">Show more</span>
         </button>
@@ -1007,23 +983,27 @@
     </aside>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="yt-toast" id="toast"></div>
 
   <script>
     const I18N = {
       en: {
-        pageTitle: 'NoCookieTube — Studio Edition',
-        searchPlaceholder: 'Search videos, @handle, or paste link / ID...',
-        searchBtn: 'Search',
-        privacySub: 'youtube-nocookie.com • Privacy-Enhanced',
+        pageTitle: 'NoCookieTube — Watch, @Channels & Comments',
+        searchPlaceholder: 'Search, @handle, or paste URL / ID',
+        privacySub: 'Privacy-Enhanced Mode • youtube-nocookie.com',
         saveBtn: 'Save',
         savedBtn: 'Saved',
         loopBtn: 'Loop',
         theaterBtn: 'Theater',
         theaterShort: 'Theater',
         shareBtn: 'Copy Embed',
-        speedTitle: 'Playback Speed Engine',
-        fineTune: 'Fine',
+        speedTitle: 'Playback Speed',
+        fineTune: 'Fine:',
+        commentsTitle: 'Comments',
+        commentsLoading: 'Loading comments...',
+        commentsEmpty: 'No comments found or comments are disabled for this video.',
+        commentsUnavailable: 'Comments could not be loaded right now.',
+        moreComments: 'More comments',
         tabResults: 'Results',
         tabSaved: 'Saved',
         tabHistory: 'History',
@@ -1031,6 +1011,7 @@
         readyStatus: 'Search videos or @channels above, or pick a filter chip.',
         searching: (q) => `Searching for “${q}”...`,
         searchingHandle: (h) => `Loading channel ${h}...`,
+        channelLoaded: (name, count) => `${count} videos from ${name}`,
         loadedId: (id) => `Playing video ID: ${id}`,
         resultsCount: (n, q) => `${n} videos for “${q}”`,
         noMoreResults: 'No more videos available.',
@@ -1039,21 +1020,25 @@
         copiedMsg: 'Copied youtube-nocookie.com link!',
         loopOn: 'Loop enabled',
         loopOff: 'Loop disabled',
-        searchFallback: 'Search servers are busy. Paste any video URL or 11-char ID above.'
+        searchFallback: 'Public search/channel servers are busy. Paste any video URL or 11-char ID above.'
       },
       de: {
-        pageTitle: 'NoCookieTube — Studio Edition',
-        searchPlaceholder: 'Videos, @Kanal oder Link / ID suchen...',
-        searchBtn: 'Suchen',
-        privacySub: 'youtube-nocookie.com • Datenschutzmodus',
+        pageTitle: 'NoCookieTube — Videos, @Kanäle & Kommentare',
+        searchPlaceholder: 'Suchen, @Kanal oder URL / ID einfügen',
+        privacySub: 'Datenschutzmodus • youtube-nocookie.com',
         saveBtn: 'Speichern',
         savedBtn: 'Gespeichert',
         loopBtn: 'Schleife',
-        theaterBtn: 'Kino',
+        theaterBtn: 'Kinomodus',
         theaterShort: 'Kino',
         shareBtn: 'Embed-Link',
         speedTitle: 'Wiedergabegeschwindigkeit',
-        fineTune: 'Fein',
+        fineTune: 'Fein:',
+        commentsTitle: 'Kommentare',
+        commentsLoading: 'Kommentare werden geladen...',
+        commentsEmpty: 'Keine Kommentare gefunden oder Kommentare sind deaktiviert.',
+        commentsUnavailable: 'Kommentare können aktuell nicht geladen werden.',
+        moreComments: 'Weitere Kommentare',
         tabResults: 'Ergebnisse',
         tabSaved: 'Gespeichert',
         tabHistory: 'Verlauf',
@@ -1061,6 +1046,7 @@
         readyStatus: 'Oben nach Videos oder @Kanälen suchen oder Filter wählen.',
         searching: (q) => `Suche nach „${q}“...`,
         searchingHandle: (h) => `Lade Kanal ${h}...`,
+        channelLoaded: (name, count) => `${count} Videos von ${name}`,
         loadedId: (id) => `Video-ID geladen: ${id}`,
         resultsCount: (n, q) => `${n} Videos für „${q}“`,
         noMoreResults: 'Keine weiteren Videos verfügbar.',
@@ -1069,7 +1055,7 @@
         copiedMsg: 'youtube-nocookie.com Link kopiert!',
         loopOn: 'Endlosschleife aktiv',
         loopOff: 'Endlosschleife aus',
-        searchFallback: 'Suchserver sind ausgelastet. Füge direkt eine Video-URL oder 11-stellige ID ein.'
+        searchFallback: 'Öffentliche API-Server sind ausgelastet. Füge direkt eine Video-URL oder 11-stellige ID ein.'
       }
     };
 
@@ -1077,7 +1063,9 @@
       { type: 'piped', base: 'https://pipedapi.kavin.rocks' },
       { type: 'piped', base: 'https://pipedapi.tokhmi.xyz' },
       { type: 'piped', base: 'https://api.piped.private.coffee' },
-      { type: 'invidious', base: 'https://inv.nadeko.net' }
+      { type: 'invidious', base: 'https://inv.nadeko.net' },
+      { type: 'invidious', base: 'https://invidious.nerdvpn.de' },
+      { type: 'invidious', base: 'https://invidious.tiekoetter.com' }
     ];
 
     let currentLang = 'en';
@@ -1090,28 +1078,43 @@
       channel: 'youtube-nocookie.com'
     };
 
+    // Feed pagination state (supports both search and channel feeds)
     let searchResults = [];
-    let paginationState = {
+    let feedState = {
+      mode: 'search', // 'search' | 'channel'
       query: '',
+      channelId: '',
+      channelLabel: '',
       endpointIndex: 0,
       nextpage: null,
+      continuation: null,
       page: 1,
       hasMore: false
+    };
+
+    // Comments state
+    let commentState = {
+      videoId: '',
+      endpointIndex: 0,
+      nextpage: null,
+      continuation: null,
+      hasMore: false,
+      totalLoaded: 0
     };
 
     let savedVideos = JSON.parse(localStorage.getItem('nct_saved') || '[]');
     let historyVideos = JSON.parse(localStorage.getItem('nct_history') || '[]');
     let lastStatus = { key: 'readyStatus', args: [] };
 
-    const workspace = document.getElementById('workspace');
-    const ambientGlow = document.getElementById('ambientGlow');
+    // DOM refs
+    const watchGrid = document.getElementById('watchGrid');
     const iframe = document.getElementById('nocookieFrame');
     const currentVideoTitle = document.getElementById('currentVideoTitle');
     const currentVideoChannel = document.getElementById('currentVideoChannel');
     const channelAvatar = document.getElementById('channelAvatar');
     const speedBadge = document.getElementById('speedBadge');
     const speedSlider = document.getElementById('speedSlider');
-    const presetButtons = document.querySelectorAll('.speed-btn');
+    const presetButtons = document.querySelectorAll('.speed-chip');
     const langButtons = document.querySelectorAll('.lang-btn');
     const searchForm = document.getElementById('searchForm');
     const searchInput = document.getElementById('searchInput');
@@ -1125,6 +1128,12 @@
     const theaterBtn = document.getElementById('theaterBtn');
     const copyLinkBtn = document.getElementById('copyLinkBtn');
     const toastEl = document.getElementById('toast');
+
+    const commentsHeading = document.getElementById('commentsHeading');
+    const commentsStatus = document.getElementById('commentsStatus');
+    const commentsList = document.getElementById('commentsList');
+    const loadMoreCommentsWrap = document.getElementById('loadMoreCommentsWrap');
+    const loadMoreCommentsBtn = document.getElementById('loadMoreCommentsBtn');
 
     function showToast(msg) {
       toastEl.textContent = msg;
@@ -1163,6 +1172,7 @@
       });
 
       updateFavCurrentBtn();
+      updateCommentsHeading();
       setStatus(lastStatus.key, ...lastStatus.args);
     }
 
@@ -1174,21 +1184,10 @@
       );
     }
 
-    function updateAmbientAura(speed) {
-      if (speed > 1.25) {
-        ambientGlow.style.setProperty('--aura-color', 'rgba(255, 42, 95, 0.22)');
-      } else if (speed < 1.0) {
-        ambientGlow.style.setProperty('--aura-color', 'rgba(124, 58, 237, 0.22)');
-      } else {
-        ambientGlow.style.setProperty('--aura-color', 'rgba(0, 212, 255, 0.16)');
-      }
-    }
-
     function setPlaybackSpeed(speed) {
       targetSpeed = Math.min(2.0, Math.max(0.25, parseFloat(speed)));
       speedBadge.textContent = targetSpeed.toFixed(2) + 'x';
       speedSlider.value = targetSpeed;
-      updateAmbientAura(targetSpeed);
 
       presetButtons.forEach((btn) => {
         btn.classList.toggle('active', parseFloat(btn.dataset.speed) === targetSpeed);
@@ -1212,7 +1211,7 @@
       if (activeTab === 'saved') {
         renderActiveTab();
       } else {
-        document.querySelectorAll('.save-icon-btn').forEach((btn) => {
+        document.querySelectorAll('.row-save-btn').forEach((btn) => {
           const saved = isSaved(btn.dataset.id);
           btn.classList.toggle('saved', saved);
           btn.textContent = saved ? '♥' : '♡';
@@ -1243,7 +1242,7 @@
 
       currentVideoTitle.textContent = currentVideo.title;
       currentVideoChannel.textContent = currentVideo.channel;
-      channelAvatar.textContent = (currentVideo.channel[0] || 'N').toUpperCase();
+      channelAvatar.textContent = (currentVideo.channel.replace(/^@/, '')[0] || 'N').toUpperCase();
       updateFavCurrentBtn();
       recordHistory(currentVideo);
 
@@ -1253,12 +1252,13 @@
       )}?enablejsapi=1&autoplay=1&rel=0&modestbranding=1&playsinline=1${loopParams}`;
 
       setTimeout(() => setPlaybackSpeed(targetSpeed), 650);
-      highlightActiveCard();
+      highlightActiveRow();
+      loadCommentsForVideo(currentVideo.id, false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function highlightActiveCard() {
-      document.querySelectorAll('.video-card').forEach((el) => {
+    function highlightActiveRow() {
+      document.querySelectorAll('.video-row').forEach((el) => {
         el.classList.toggle('active-video', el.dataset.id === currentVideo.id);
       });
     }
@@ -1281,107 +1281,232 @@
       return `${m}:${s < 10 ? '0' : ''}${s}`;
     }
 
-    function normalizeItems(raw, type) {
+    function normalizeVideoItems(raw, type) {
       if (type === 'piped') {
-        return (raw.items || [])
-          .filter((item) => item.url && item.url.includes('/watch?v='))
+        const list = Array.isArray(raw) ? raw : raw.items || raw.relatedStreams || [];
+        return list
+          .filter((item) => {
+            if (item.type && item.type !== 'stream') return false;
+            return Boolean(item.url && item.url.includes('/watch?v='));
+          })
           .map((item) => ({
             id: item.url.split('v=')[1]?.split('&')[0],
             title: item.title || '',
-            channel: item.uploaderName || '',
-            duration: item.duration
+            channel: item.uploaderName || item.author || '',
+            duration: item.duration || item.lengthSeconds || 0
           }))
           .filter((v) => v.id);
       }
+
       if (type === 'invidious') {
-        return (Array.isArray(raw) ? raw : [])
-          .filter((item) => item.type === 'video' && item.videoId)
+        const list = Array.isArray(raw) ? raw : raw.videos || raw.latestVideos || [];
+        return list
+          .filter((item) => (!item.type || item.type === 'video') && item.videoId)
           .map((item) => ({
             id: item.videoId,
             title: item.title || '',
             channel: item.author || '',
-            duration: item.lengthSeconds
+            duration: item.lengthSeconds || 0
           }));
       }
+
       return [];
     }
 
-    function renderSkeletons(count = 6) {
-      resultsGrid.innerHTML = '';
-      for (let i = 0; i < count; i++) {
-        const row = document.createElement('div');
-        row.className = 'sk-row';
-        row.innerHTML = `
-          <div class="sk-thumb"></div>
-          <div class="sk-lines">
-            <div class="sk-line"></div>
-            <div class="sk-line short"></div>
-          </div>
-        `;
-        resultsGrid.appendChild(row);
+    // Resolve @handle or channel name into channelId + initial videos
+    async function resolveChannelHandle(handleQuery) {
+      const cleanHandle = handleQuery.trim();
+      for (const node of ENDPOINTS) {
+        try {
+          if (node.type === 'invidious') {
+            // Invidious supports /api/v1/channels/@handle directly
+            const res = await fetch(`${node.base}/api/v1/channels/${encodeURIComponent(cleanHandle)}`);
+            if (res.ok) {
+              const data = await res.json();
+              const cid = data.authorId || data.ucid;
+              const cname = data.author || cleanHandle;
+              const videos = normalizeVideoItems(data.latestVideos || [], 'invidious');
+              if (cid) {
+                return {
+                  channelId: cid,
+                  channelName: cname,
+                  videos,
+                  endpointIndex: ENDPOINTS.indexOf(node),
+                  nextpage: null,
+                  continuation: null,
+                  page: 1,
+                  hasMore: videos.length >= 10
+                };
+              }
+            }
+          } else {
+            // Piped channel lookup via /channel/@handle
+            const res = await fetch(`${node.base}/channel/${encodeURIComponent(cleanHandle)}`);
+            if (res.ok) {
+              const data = await res.json();
+              const cname = data.name || cleanHandle;
+              const videos = normalizeVideoItems(data.relatedStreams || [], 'piped');
+              if (videos.length > 0) {
+                return {
+                  channelId: cleanHandle,
+                  channelName: cname,
+                  videos,
+                  endpointIndex: ENDPOINTS.indexOf(node),
+                  nextpage: data.nextpage || null,
+                  continuation: null,
+                  page: 1,
+                  hasMore: Boolean(data.nextpage)
+                };
+              }
+            }
+          }
+        } catch (_) {
+          // Try next endpoint
+        }
       }
+
+      // Fallback: search for channel and grab first matching channel videos
+      for (const node of ENDPOINTS) {
+        try {
+          if (node.type === 'invidious') {
+            const res = await fetch(
+              `${node.base}/api/v1/search?type=channel&q=${encodeURIComponent(cleanHandle)}`
+            );
+            if (!res.ok) continue;
+            const list = await res.json();
+            const ch = (Array.isArray(list) ? list : []).find((x) => x.type === 'channel' && x.authorId);
+            if (ch) {
+              const chRes = await fetch(`${node.base}/api/v1/channels/${encodeURIComponent(ch.authorId)}/videos`);
+              if (chRes.ok) {
+                const chData = await chRes.json();
+                const videos = normalizeVideoItems(chData.videos || chData, 'invidious');
+                return {
+                  channelId: ch.authorId,
+                  channelName: ch.author || cleanHandle,
+                  videos,
+                  endpointIndex: ENDPOINTS.indexOf(node),
+                  nextpage: null,
+                  continuation: chData.continuation || null,
+                  page: 1,
+                  hasMore: Boolean(chData.continuation || videos.length >= 10)
+                };
+              }
+            }
+          }
+        } catch (_) {}
+      }
+
+      return null;
     }
 
-    async function fetchSearchPage(isLoadMore = false) {
-      const q = paginationState.query;
-      const isHandle = q.startsWith('@');
-
+    async function fetchFeedPage(isLoadMore = false) {
       if (!isLoadMore) {
         searchResults = [];
-        paginationState.endpointIndex = 0;
-        paginationState.nextpage = null;
-        paginationState.page = 1;
-        paginationState.hasMore = false;
+        feedState.endpointIndex = 0;
+        feedState.nextpage = null;
+        feedState.continuation = null;
+        feedState.page = 1;
+        feedState.hasMore = false;
         loadMoreWrap.classList.remove('visible');
-        setStatus(isHandle ? 'searchingHandle' : 'searching', q);
-        renderSkeletons(6);
+        resultsGrid.innerHTML = '';
       } else {
         loadMoreBtn.disabled = true;
         loadMoreBtn.classList.add('loading');
       }
 
-      const startIdx = isLoadMore ? paginationState.endpointIndex : 0;
+      // Handle channel lookup on initial load when query starts with @
+      if (!isLoadMore && feedState.query.startsWith('@')) {
+        setStatus('searchingHandle', feedState.query);
+        const resolved = await resolveChannelHandle(feedState.query);
+        if (resolved && resolved.videos.length > 0) {
+          feedState.mode = 'channel';
+          feedState.channelId = resolved.channelId;
+          feedState.channelLabel = resolved.channelName;
+          feedState.endpointIndex = resolved.endpointIndex;
+          feedState.nextpage = resolved.nextpage;
+          feedState.continuation = resolved.continuation;
+          feedState.hasMore = resolved.hasMore;
+          searchResults = resolved.videos;
+          appendCards(searchResults);
+          setStatus('channelLoaded', resolved.channelName, searchResults.length);
+          loadMoreWrap.classList.toggle('visible', feedState.hasMore);
+          return;
+        }
+        // If direct channel resolve didn't return videos, fall back to search query
+        feedState.mode = 'search';
+      }
+
+      if (!isLoadMore && feedState.mode === 'search') {
+        setStatus('searching', feedState.query);
+      }
+
+      const startIdx = isLoadMore ? feedState.endpointIndex : 0;
 
       for (let i = startIdx; i < ENDPOINTS.length; i++) {
         const node = ENDPOINTS[i];
         try {
           let url = '';
-          if (node.type === 'piped') {
-            if (isLoadMore && paginationState.nextpage) {
-              url = `${node.base}/nextpage/search?nextpage=${encodeURIComponent(
-                paginationState.nextpage
-              )}&q=${encodeURIComponent(q)}&filter=videos`;
+          if (feedState.mode === 'channel' && feedState.channelId) {
+            if (node.type === 'invidious') {
+              const cont = feedState.continuation
+                ? `&continuation=${encodeURIComponent(feedState.continuation)}`
+                : '';
+              url = `${node.base}/api/v1/channels/${encodeURIComponent(feedState.channelId)}/videos?${cont}`;
             } else {
-              url = `${node.base}/search?q=${encodeURIComponent(q)}&filter=videos`;
+              url = feedState.nextpage
+                ? `${node.base}/channel/${encodeURIComponent(
+                    feedState.channelId
+                  )}?nextpage=${encodeURIComponent(feedState.nextpage)}`
+                : `${node.base}/channel/${encodeURIComponent(feedState.channelId)}`;
             }
           } else {
-            const pageParam = isLoadMore ? paginationState.page + 1 : 1;
-            url = `${node.base}/api/v1/search?type=video&q=${encodeURIComponent(q)}&page=${pageParam}`;
+            if (node.type === 'piped') {
+              url =
+                isLoadMore && feedState.nextpage
+                  ? `${node.base}/nextpage/search?nextpage=${encodeURIComponent(
+                      feedState.nextpage
+                    )}&q=${encodeURIComponent(feedState.query)}&filter=videos`
+                  : `${node.base}/search?q=${encodeURIComponent(feedState.query)}&filter=videos`;
+            } else {
+              const pageNum = isLoadMore ? feedState.page + 1 : 1;
+              url = `${node.base}/api/v1/search?type=video&q=${encodeURIComponent(
+                feedState.query
+              )}&page=${pageNum}`;
+            }
           }
 
           const res = await fetch(url);
           if (!res.ok) continue;
           const json = await res.json();
-          const newItems = normalizeItems(json, node.type);
+          const newItems = normalizeVideoItems(
+            feedState.mode === 'channel' && node.type === 'piped'
+              ? json.relatedStreams || json.items || []
+              : json.videos || json,
+            node.type
+          );
 
           if (newItems.length > 0) {
-            paginationState.endpointIndex = i;
+            feedState.endpointIndex = i;
             if (node.type === 'piped') {
-              paginationState.nextpage = json.nextpage || null;
-              paginationState.hasMore = Boolean(json.nextpage);
+              feedState.nextpage = json.nextpage || null;
+              feedState.hasMore = Boolean(json.nextpage);
             } else {
-              paginationState.page = isLoadMore ? paginationState.page + 1 : 1;
-              paginationState.hasMore = newItems.length >= 10;
+              feedState.continuation = json.continuation || null;
+              feedState.page = isLoadMore ? feedState.page + 1 : 1;
+              feedState.hasMore = Boolean(json.continuation) || newItems.length >= 10;
             }
 
             const existingIds = new Set(searchResults.map((v) => v.id));
             const uniqueNew = newItems.filter((v) => !existingIds.has(v.id));
             searchResults = [...searchResults, ...uniqueNew];
 
-            if (!isLoadMore) resultsGrid.innerHTML = '';
             appendCards(uniqueNew);
-            setStatus('resultsCount', searchResults.length, q);
-            loadMoreWrap.classList.toggle('visible', paginationState.hasMore);
+            if (feedState.mode === 'channel') {
+              setStatus('channelLoaded', feedState.channelLabel, searchResults.length);
+            } else {
+              setStatus('resultsCount', searchResults.length, feedState.query);
+            }
+            loadMoreWrap.classList.toggle('visible', feedState.hasMore);
             loadMoreBtn.disabled = false;
             loadMoreBtn.classList.remove('loading');
             return;
@@ -1395,11 +1520,10 @@
       loadMoreBtn.classList.remove('loading');
 
       if (isLoadMore) {
-        paginationState.hasMore = false;
+        feedState.hasMore = false;
         loadMoreWrap.classList.remove('visible');
         showToast(I18N[currentLang].noMoreResults);
       } else {
-        resultsGrid.innerHTML = '';
         setStatus('searchFallback');
       }
     }
@@ -1421,59 +1545,200 @@
         return;
       }
 
-      paginationState.query = q;
-      fetchSearchPage(false);
+      feedState.mode = q.startsWith('@') ? 'channel' : 'search';
+      feedState.query = q;
+      fetchFeedPage(false);
     }
 
     function appendCards(items) {
       items.forEach((video) => {
-        const item = document.createElement('div');
-        item.className = 'video-card';
-        item.dataset.id = video.id;
-        if (video.id === currentVideo.id) item.classList.add('active-video');
+        const row = document.createElement('div');
+        row.className = 'video-row';
+        row.dataset.id = video.id;
+        if (video.id === currentVideo.id) row.classList.add('active-video');
 
         const saved = isSaved(video.id);
 
-        item.innerHTML = `
-          <div class="thumb-wrap">
+        row.innerHTML = `
+          <div class="thumb-box">
             <img src="https://i.ytimg.com/vi/${video.id}/mqdefault.jpg" alt="" loading="lazy" />
-            <span class="duration-tag">${formatTime(video.duration)}</span>
+            <span class="dur-badge">${formatTime(video.duration)}</span>
           </div>
-          <div class="card-body">
-            <h3 class="card-title"></h3>
-            <span class="card-channel" title="Search channel"></span>
+          <div class="row-info">
+            <h3 class="row-title"></h3>
+            <span class="row-channel"></span>
           </div>
-          <button type="button" class="save-icon-btn ${saved ? 'saved' : ''}" data-id="${video.id}" title="Save">
+          <button type="button" class="row-save-btn ${saved ? 'saved' : ''}" data-id="${video.id}" title="Save">
             ${saved ? '♥' : '♡'}
           </button>
         `;
 
-        item.querySelector('.card-title').textContent = video.title;
-        const channelEl = item.querySelector('.card-channel');
-        channelEl.textContent = video.channel;
+        row.querySelector('.row-title').textContent = video.title;
+        const chEl = row.querySelector('.row-channel');
+        chEl.textContent = video.channel;
 
-        channelEl.addEventListener('click', (e) => {
+        chEl.addEventListener('click', (e) => {
           e.stopPropagation();
           if (video.channel) {
-            searchInput.value = video.channel;
+            const handle = video.channel.startsWith('@') ? video.channel : `@${video.channel}`;
+            searchInput.value = handle;
             clearBtn.classList.add('visible');
-            runSearch(video.channel);
+            runSearch(handle);
           }
         });
 
-        item.querySelector('.save-icon-btn').addEventListener('click', (e) => {
+        row.querySelector('.row-save-btn').addEventListener('click', (e) => {
           e.stopPropagation();
           toggleSaveVideo(video);
         });
 
-        item.addEventListener('click', () => loadNoCookieVideo(video));
-        resultsGrid.appendChild(item);
+        row.addEventListener('click', () => loadNoCookieVideo(video));
+        resultsGrid.appendChild(row);
       });
+    }
+
+    // Comments Fetching & Rendering
+    function updateCommentsHeading() {
+      const base = I18N[currentLang].commentsTitle;
+      commentsHeading.textContent =
+        commentState.totalLoaded > 0 ? `${base} (${commentState.totalLoaded})` : base;
+    }
+
+    function normalizeComments(raw, type) {
+      if (type === 'piped') {
+        const list = Array.isArray(raw) ? raw : raw.comments || [];
+        return list.map((c) => ({
+          author: c.author || 'User',
+          avatar: c.thumbnail || '',
+          text: c.commentText || '',
+          time: c.commentedTime || '',
+          likes: c.likeCount || 0,
+          isOwner: Boolean(c.authorIsChannelOwner)
+        }));
+      }
+
+      if (type === 'invidious') {
+        const list = Array.isArray(raw) ? raw : raw.comments || [];
+        return list.map((c) => ({
+          author: c.author || 'User',
+          avatar: (c.authorThumbnails && c.authorThumbnails[0] && c.authorThumbnails[0].url) || '',
+          text: c.content || '',
+          time: c.publishedText || '',
+          likes: c.likeCount || 0,
+          isOwner: Boolean(c.authorIsChannelOwner)
+        }));
+      }
+
+      return [];
+    }
+
+    function appendComments(items) {
+      items.forEach((c) => {
+        const el = document.createElement('div');
+        el.className = 'comment-item';
+        const initial = (c.author[0] || 'U').toUpperCase();
+        el.innerHTML = `
+          <div class="comment-avatar">${initial}</div>
+          <div class="comment-body">
+            <div class="comment-author-line">
+              <span class="comment-author"></span>
+              ${c.isOwner ? '<span class="owner-badge">Creator</span>' : ''}
+              <span class="comment-time"></span>
+            </div>
+            <p class="comment-text"></p>
+            <div class="comment-meta-foot">
+              <span>👍 ${c.likes}</span>
+            </div>
+          </div>
+        `;
+        el.querySelector('.comment-author').textContent = c.author;
+        el.querySelector('.comment-time').textContent = c.time;
+        el.querySelector('.comment-text').textContent = c.text;
+        commentsList.appendChild(el);
+      });
+    }
+
+    async function loadCommentsForVideo(videoId, isMore = false) {
+      if (!isMore) {
+        commentState = {
+          videoId,
+          endpointIndex: 0,
+          nextpage: null,
+          continuation: null,
+          hasMore: false,
+          totalLoaded: 0
+        };
+        commentsList.innerHTML = '';
+        loadMoreCommentsWrap.classList.remove('visible');
+        commentsStatus.style.display = 'block';
+        commentsStatus.textContent = I18N[currentLang].commentsLoading;
+        updateCommentsHeading();
+      } else {
+        loadMoreCommentsBtn.disabled = true;
+        loadMoreCommentsBtn.classList.add('loading');
+      }
+
+      for (let i = commentState.endpointIndex; i < ENDPOINTS.length; i++) {
+        const node = ENDPOINTS[i];
+        try {
+          let url = '';
+          if (node.type === 'piped') {
+            url =
+              isMore && commentState.nextpage
+                ? `${node.base}/nextpage/comments/${encodeURIComponent(
+                    videoId
+                  )}?nextpage=${encodeURIComponent(commentState.nextpage)}`
+                : `${node.base}/comments/${encodeURIComponent(videoId)}`;
+          } else {
+            const cont =
+              isMore && commentState.continuation
+                ? `?continuation=${encodeURIComponent(commentState.continuation)}`
+                : '';
+            url = `${node.base}/api/v1/comments/${encodeURIComponent(videoId)}${cont}`;
+          }
+
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const json = await res.json();
+          const parsed = normalizeComments(json, node.type).filter((item) => item.text.trim());
+
+          if (parsed.length > 0) {
+            commentState.endpointIndex = i;
+            if (node.type === 'piped') {
+              commentState.nextpage = json.nextpage || null;
+              commentState.hasMore = Boolean(json.nextpage);
+            } else {
+              commentState.continuation = json.continuation || null;
+              commentState.hasMore = Boolean(json.continuation);
+            }
+
+            commentState.totalLoaded += parsed.length;
+            commentsStatus.style.display = 'none';
+            appendComments(parsed);
+            updateCommentsHeading();
+            loadMoreCommentsWrap.classList.toggle('visible', commentState.hasMore);
+            loadMoreCommentsBtn.disabled = false;
+            loadMoreCommentsBtn.classList.remove('loading');
+            return;
+          }
+        } catch (_) {}
+      }
+
+      loadMoreCommentsBtn.disabled = false;
+      loadMoreCommentsBtn.classList.remove('loading');
+      loadMoreCommentsWrap.classList.remove('visible');
+
+      if (!isMore) {
+        commentsStatus.style.display = 'block';
+        commentsStatus.textContent = I18N[currentLang].commentsEmpty;
+      } else {
+        commentState.hasMore = false;
+      }
     }
 
     function switchTab(tabName, rerender = true) {
       activeTab = tabName;
-      document.querySelectorAll('.chip[data-tab]').forEach((chip) => {
+      document.querySelectorAll('.filter-chip[data-tab]').forEach((chip) => {
         chip.classList.toggle('active', chip.dataset.tab === tabName);
       });
       if (rerender) renderActiveTab();
@@ -1482,10 +1747,14 @@
     function renderActiveTab() {
       resultsGrid.innerHTML = '';
       if (activeTab === 'search') {
-        loadMoreWrap.classList.toggle('visible', paginationState.hasMore);
+        loadMoreWrap.classList.toggle('visible', feedState.hasMore);
         if (searchResults.length > 0) {
           appendCards(searchResults);
-          setStatus('resultsCount', searchResults.length, paginationState.query);
+          if (feedState.mode === 'channel') {
+            setStatus('channelLoaded', feedState.channelLabel, searchResults.length);
+          } else {
+            setStatus('resultsCount', searchResults.length, feedState.query);
+          }
         } else {
           setStatus('readyStatus');
         }
@@ -1508,6 +1777,7 @@
       }
     }
 
+    // Event bindings
     langButtons.forEach((btn) => {
       btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
     });
@@ -1528,7 +1798,11 @@
     });
 
     loadMoreBtn.addEventListener('click', () => {
-      if (paginationState.hasMore) fetchSearchPage(true);
+      if (feedState.hasMore) fetchFeedPage(true);
+    });
+
+    loadMoreCommentsBtn.addEventListener('click', () => {
+      if (commentState.hasMore) loadCommentsForVideo(currentVideo.id, true);
     });
 
     presetButtons.forEach((btn) => {
@@ -1539,6 +1813,17 @@
 
     favCurrentBtn.addEventListener('click', () => toggleSaveVideo(currentVideo));
 
+    currentVideoChannel.addEventListener('click', () => {
+      if (currentVideo.channel && currentVideo.channel !== 'youtube-nocookie.com') {
+        const handle = currentVideo.channel.startsWith('@')
+          ? currentVideo.channel
+          : `@${currentVideo.channel}`;
+        searchInput.value = handle;
+        clearBtn.classList.add('visible');
+        runSearch(handle);
+      }
+    });
+
     loopBtn.addEventListener('click', () => {
       isLooping = !isLooping;
       loopBtn.classList.toggle('active', isLooping);
@@ -1547,7 +1832,7 @@
     });
 
     theaterBtn.addEventListener('click', () => {
-      const isTheater = workspace.classList.toggle('theater');
+      const isTheater = watchGrid.classList.toggle('theater');
       theaterBtn.classList.toggle('active', isTheater);
     });
 
@@ -1561,11 +1846,11 @@
       }
     });
 
-    document.querySelectorAll('.chip[data-tab]').forEach((chip) => {
+    document.querySelectorAll('.filter-chip[data-tab]').forEach((chip) => {
       chip.addEventListener('click', () => switchTab(chip.dataset.tab, true));
     });
 
-    document.querySelectorAll('.chip[data-quick]').forEach((chip) => {
+    document.querySelectorAll('.filter-chip[data-quick]').forEach((chip) => {
       chip.addEventListener('click', () => {
         const q = chip.dataset.quick;
         searchInput.value = q;
@@ -1574,7 +1859,7 @@
       });
     });
 
-    document.getElementById('homeResetBtn').addEventListener('click', () => {
+    document.getElementById('homeBtn').addEventListener('click', () => {
       searchInput.value = '';
       clearBtn.classList.remove('visible');
       switchTab('search', true);
@@ -1597,6 +1882,9 @@
         theaterBtn.click();
       }
     });
+
+    // Load initial comments for default video
+    loadCommentsForVideo(currentVideo.id, false);
   </script>
 </body>
 </html>
