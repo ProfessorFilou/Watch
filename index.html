@@ -71,8 +71,8 @@
     }
 
     .yt-play-badge svg {
-      width: 12px;
-      height: 12px;
+      width: 13px;
+      height: 13px;
       fill: #ffffff;
     }
 
@@ -103,7 +103,7 @@
       border: 1px solid var(--yt-border-search);
       border-right: none;
       border-radius: 40px 0 0 40px;
-      padding: 0 10px 0 16px;
+      padding: 0 8px 0 16px;
       transition: border-color 0.15s;
     }
 
@@ -128,15 +128,20 @@
 
     .yt-clear-btn {
       display: none;
-      width: 26px;
-      height: 26px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       border: none;
       background: transparent;
       color: var(--yt-text-secondary);
       cursor: pointer;
       place-items: center;
-      font-size: 15px;
+    }
+
+    .yt-clear-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
     }
 
     .yt-clear-btn.visible {
@@ -160,6 +165,12 @@
       transition: background 0.15s;
     }
 
+    .yt-search-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
     .yt-search-btn:hover {
       background: #2c2c2c;
     }
@@ -172,6 +183,9 @@
     }
 
     .speed-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       background: rgba(62, 166, 255, 0.15);
       color: var(--yt-blue);
       border: 1px solid rgba(62, 166, 255, 0.35);
@@ -180,6 +194,12 @@
       font-size: 13px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
+    }
+
+    .speed-badge svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
     }
 
     .lang-toggle {
@@ -234,6 +254,11 @@
       background: #000000;
       border-radius: 12px;
       overflow: hidden;
+    }
+
+    .yt-watch-grid.theater .player-wrapper {
+      max-height: 78vh;
+      padding-bottom: min(56.25%, 78vh);
     }
 
     .player-wrapper iframe {
@@ -318,9 +343,16 @@
       font-weight: 500;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       cursor: pointer;
-      transition: background 0.15s;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .yt-pill svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      flex-shrink: 0;
     }
 
     .yt-pill:hover {
@@ -337,7 +369,7 @@
       background: rgba(62, 166, 255, 0.16);
     }
 
-    /* Speed Controller Box */
+    /* Speed Buttons Box (Slider Removed) */
     .speed-panel {
       margin-top: 12px;
       background: var(--yt-bg-chip);
@@ -355,8 +387,17 @@
     }
 
     .speed-panel-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       font-size: 13px;
       font-weight: 700;
+    }
+
+    .speed-panel-label svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
     }
 
     .kbd-legend {
@@ -375,24 +416,16 @@
       color: var(--yt-text);
     }
 
-    .speed-panel-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
     .speed-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
     }
 
     .speed-chip {
-      height: 32px;
-      padding: 0 12px;
-      border-radius: 8px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 10px;
       border: none;
       background: rgba(255, 255, 255, 0.08);
       color: var(--yt-text);
@@ -401,7 +434,7 @@
       font-weight: 500;
       font-variant-numeric: tabular-nums;
       cursor: pointer;
-      transition: background 0.15s;
+      transition: background 0.15s, color 0.15s;
     }
 
     .speed-chip:hover {
@@ -412,27 +445,6 @@
       background: #f1f1f1;
       color: #0f0f0f;
       font-weight: 700;
-    }
-
-    .slider-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 210px;
-      flex: 1;
-      max-width: 290px;
-    }
-
-    .slider-wrap label {
-      font-size: 13px;
-      color: var(--yt-text-secondary);
-      white-space: nowrap;
-    }
-
-    input[type="range"] {
-      flex: 1;
-      accent-color: var(--yt-red);
-      cursor: pointer;
     }
 
     /* YouTube Comments Section */
@@ -446,13 +458,52 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 24px;
       margin-bottom: 20px;
     }
 
     .comments-count {
       font-size: 20px;
+      font-weight: 700;
+    }
+
+    .comment-sort-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sort-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 16px;
+      border: none;
+      background: transparent;
+      color: var(--yt-text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .sort-icon-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .sort-icon-btn:hover {
+      background: var(--yt-bg-chip);
+      color: var(--yt-text);
+    }
+
+    .sort-icon-btn.active {
+      background: var(--yt-bg-chip);
+      color: var(--yt-text);
       font-weight: 700;
     }
 
@@ -639,13 +690,20 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
+      padding-bottom: 8px;
       scrollbar-width: none;
     }
 
     .chips-bar::-webkit-scrollbar {
       display: none;
+    }
+
+    .search-type-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--yt-border-subtle);
     }
 
     .filter-chip {
@@ -723,11 +781,26 @@
       flex-shrink: 0;
     }
 
+    .channel-thumb-circle {
+      border-radius: 50%;
+      width: 84px;
+      height: 84px;
+      margin: 5px 42px;
+    }
+
     .yt-watch-grid.theater .thumb-box {
       width: 100%;
       height: auto;
       padding-bottom: 56.25%;
       border-radius: 12px;
+    }
+
+    .yt-watch-grid.theater .channel-thumb-circle {
+      width: 96px;
+      height: 96px;
+      padding-bottom: 0;
+      margin: 12px auto;
+      border-radius: 50%;
     }
 
     .thumb-box img {
@@ -757,7 +830,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      padding-right: 24px;
+      padding-right: 28px;
     }
 
     .row-title {
@@ -788,8 +861,8 @@
       position: absolute;
       top: 4px;
       right: 4px;
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       border: none;
       background: transparent;
@@ -797,7 +870,12 @@
       cursor: pointer;
       display: grid;
       place-items: center;
-      font-size: 14px;
+    }
+
+    .row-save-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
     }
 
     .row-save-btn:hover,
@@ -912,7 +990,7 @@
   <header class="yt-masthead">
     <div class="yt-logo" id="homeBtn">
       <div class="yt-play-badge">
-        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
       </div>
       <span class="yt-wordmark">Viewer</span>
     </div>
@@ -929,19 +1007,27 @@
             autocomplete="off"
             required
           />
-          <button type="button" class="yt-clear-btn" id="clearBtn" aria-label="Clear">✕</button>
+          <button type="button" class="yt-clear-btn" id="clearBtn" aria-label="Clear">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.7,12l6.6,6.6l-0.7,0.7L12,12.7l-6.6,6.6l-0.7-0.7l6.6-6.6L4.6,5.4l0.7-0.7l6.6,6.6l6.6-6.6l0.7,0.7L12.7,12z"/>
+            </svg>
+          </button>
         </div>
         <button type="submit" class="yt-search-btn" aria-label="Search">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.87,20.17l-5.59-5.59C16.35,13.35,17,11.75,17,10c0-3.87-3.13-7-7-7s-7,3.13-7,7s3.13,7,7,7c1.75,0,3.35-0.65,4.58-1.71 l5.59,5.59L20.87,20.17z M10,16c-3.31,0-6-2.69-6-6s2.69-6,6-6s6,2.69,6,6S13.31,16,10,16z"/>
           </svg>
         </button>
       </form>
     </div>
 
     <div class="yt-masthead-right">
-      <span class="speed-badge" id="speedBadge">1.00x</span>
+      <span class="speed-badge" id="speedBadge">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10,8v8l6-4L10,8L10,8z M6.3,5L5.7,4.2C7.2,3,9,2.2,11,2l0.1,1C9.3,3.2,7.7,3.9,6.3,5z M5,6.3L4.2,5.7C3,7.2,2.2,9,2,11 l1,0.1C3.2,9.3,3.9,7.7,5,6.3z M5,17.7c-1.1-1.4-1.8-3.1-2-4.8L2,13c0.2,2,1,3.8,2.2,5.4L5,17.7z M11.1,21c-1.8-0.2-3.4-0.9-4.8-2 l-0.6,0.8C7.2,21,9,21.8,11,22L11.1,21z M22,12c0-5.2-3.9-9.4-9-10l-0.1,1c4.6,0.5,8.1,4.3,8.1,9s-3.5,8.5-8.1,9l0.1,1 C18.2,21.5,22,17.2,22,12z"/>
+        </svg>
+        <span id="speedBadgeText">1.00x</span>
+      </span>
       <div class="lang-toggle" role="group" aria-label="Language">
         <button type="button" class="lang-btn active" data-lang="en">EN</button>
         <button type="button" class="lang-btn" data-lang="de">DE</button>
@@ -978,24 +1064,40 @@
 
         <div class="pill-actions">
           <button type="button" class="yt-pill" id="favCurrentBtn">
-            <span>♡</span> <span data-i18n="saveBtn">Save</span>
+            <span class="pill-icon" id="favIconSlot"></span>
+            <span id="favLabelSlot" data-i18n="saveBtn">Save</span>
           </button>
+
           <button type="button" class="yt-pill" id="loopBtn">
-            <span>↻</span> <span data-i18n="loopBtn">Loop</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21,13h1v5L3.93,18.03l2.62,2.62l-0.71,0.71L1.99,17.5l3.85-3.85l0.71,0.71l-2.67,2.67L21,17V13z M3,7l17.12-0.03 l-2.67,2.67l0.71,0.71l3.85-3.85l-3.85-3.85l-0.71,0.71l2.62,2.62L2,6v5h1V7z"/>
+            </svg>
+            <span data-i18n="loopBtn">Loop</span>
           </button>
-          <button type="button" class="yt-pill" id="theaterBtn">
-            <span>▭</span> <span data-i18n="theaterBtn">Theater</span>
+
+          <button type="button" class="yt-pill" id="theaterBtn" title="Theater mode (t)">
+            <span class="pill-icon" id="theaterIconSlot"></span>
+            <span data-i18n="theaterBtn">Theater</span>
           </button>
+
           <button type="button" class="yt-pill" id="copyLinkBtn">
-            <span>⎘</span> <span data-i18n="shareBtn">Copy Link</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15,5.63L20.66,12L15,18.37V15v-1h-1c-3.96,0-7.14,1-9.75,3.09c1.84-4.07,5.11-6.4,9.89-7.1l0.86-0.13V9V5.63 M14,3v6 C6.22,10.13,3.11,15.33,2,21c2.78-3.97,6.44-6,12-6v6l8-9L14,3L14,3z"/>
+            </svg>
+            <span data-i18n="shareBtn">Share</span>
           </button>
         </div>
       </div>
 
-      <!-- Speed Controller -->
+      <!-- Speed Buttons Only -->
       <section class="speed-panel">
         <div class="speed-panel-top">
-          <span class="speed-panel-label" data-i18n="speedTitle">Playback Speed</span>
+          <span class="speed-panel-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10,8v8l6-4L10,8L10,8z M6.3,5L5.7,4.2C7.2,3,9,2.2,11,2l0.1,1C9.3,3.2,7.7,3.9,6.3,5z M5,6.3L4.2,5.7C3,7.2,2.2,9,2,11 l1,0.1C3.2,9.3,3.9,7.7,5,6.3z M5,17.7c-1.1-1.4-1.8-3.1-2-4.8L2,13c0.2,2,1,3.8,2.2,5.4L5,17.7z M11.1,21c-1.8-0.2-3.4-0.9-4.8-2 l-0.6,0.8C7.2,21,9,21.8,11,22L11.1,21z M22,12c0-5.2-3.9-9.4-9-10l-0.1,1c4.6,0.5,8.1,4.3,8.1,9s-3.5,8.5-8.1,9l0.1,1 C18.2,21.5,22,17.2,22,12z"/>
+            </svg>
+            <span data-i18n="speedTitle">Playback Speed</span>
+          </span>
           <div class="kbd-legend">
             <span><kbd>S</kbd> -0.25x</span>
             <span><kbd>D</kbd> +0.25x</span>
@@ -1004,30 +1106,35 @@
           </div>
         </div>
 
-        <div class="speed-panel-row">
-          <div class="speed-chips" id="presets">
-            <button type="button" class="speed-chip" data-speed="0.25">0.25x</button>
-            <button type="button" class="speed-chip" data-speed="0.5">0.5x</button>
-            <button type="button" class="speed-chip" data-speed="0.75">0.75x</button>
-            <button type="button" class="speed-chip active" data-speed="1">Normal</button>
-            <button type="button" class="speed-chip" data-speed="1.25">1.25x</button>
-            <button type="button" class="speed-chip" data-speed="1.5">1.5x</button>
-            <button type="button" class="speed-chip" data-speed="1.75">1.75x</button>
-            <button type="button" class="speed-chip" data-speed="2">2.0x</button>
-          </div>
-
-          <div class="slider-wrap">
-            <label for="speedSlider" data-i18n="fineTune">Fine:</label>
-            <input type="range" id="speedSlider" min="0.25" max="2" step="0.05" value="1" />
-          </div>
+        <div class="speed-chips" id="presets">
+          <button type="button" class="speed-chip" data-speed="0.25">0.25x</button>
+          <button type="button" class="speed-chip" data-speed="0.5">0.5x</button>
+          <button type="button" class="speed-chip" data-speed="0.75">0.75x</button>
+          <button type="button" class="speed-chip active" data-speed="1">Normal</button>
+          <button type="button" class="speed-chip" data-speed="1.25">1.25x</button>
+          <button type="button" class="speed-chip" data-speed="1.5">1.5x</button>
+          <button type="button" class="speed-chip" data-speed="1.75">1.75x</button>
+          <button type="button" class="speed-chip" data-speed="2">2.0x</button>
         </div>
       </section>
 
-      <!-- Comments View -->
+      <!-- Comments View with Sort Switcher -->
       <section class="comments-section" id="commentsSection">
         <div class="comments-header">
           <span class="comments-count" id="commentsHeading" data-i18n="commentsTitle">Comments</span>
+          <div class="comment-sort-group" role="group" aria-label="Sort comments">
+            <button type="button" class="sort-icon-btn active" id="sortTopBtn" data-sort="top">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21,6H3V5h18V6z M15,11H3v1h12V11z M9,17H3v1h6V17z"/>
+              </svg>
+              <span data-i18n="sortTop">Top comments</span>
+            </button>
+            <button type="button" class="sort-icon-btn" id="sortNewBtn" data-sort="new">
+              <span data-i18n="sortNew">Newest first</span>
+            </button>
+          </div>
         </div>
+
         <div class="comments-status" id="commentsStatus" data-i18n="commentsLoading">Loading comments...</div>
         <div id="commentsList"></div>
         <div class="load-more-box" id="loadMoreCommentsWrap">
@@ -1039,7 +1146,7 @@
       </section>
     </main>
 
-    <!-- Right Column: Search / @Channel / Saved / History -->
+    <!-- Right Column: Tabs + Search Type Filter + Results -->
     <aside class="secondary-column">
       <div class="chips-bar">
         <button type="button" class="filter-chip active" data-tab="search" data-i18n="tabResults">Results</button>
@@ -1048,6 +1155,12 @@
         <button type="button" class="filter-chip" data-quick="@Kurzgesagt">@Kurzgesagt</button>
         <button type="button" class="filter-chip" data-quick="@MrBeast">@MrBeast</button>
         <button type="button" class="filter-chip" data-quick="lofi hip hop radio">Lofi</button>
+      </div>
+
+      <div class="search-type-bar" id="searchTypeBar" role="group" aria-label="Filter search results">
+        <button type="button" class="filter-chip active" data-search-type="all" data-i18n="filterAll">All</button>
+        <button type="button" class="filter-chip" data-search-type="video" data-i18n="filterVideos">Videos</button>
+        <button type="button" class="filter-chip" data-search-type="channel" data-i18n="filterChannels">Channels</button>
       </div>
 
       <div class="feed-status" id="statusText" data-i18n="readyStatus">
@@ -1078,10 +1191,11 @@
         loopBtn: 'Loop',
         theaterBtn: 'Theater',
         theaterShort: 'Theater',
-        shareBtn: 'Copy Link',
+        shareBtn: 'Share',
         speedTitle: 'Playback Speed',
-        fineTune: 'Fine:',
         commentsTitle: 'Comments',
+        sortTop: 'Top comments',
+        sortNew: 'Newest first',
         commentsLoading: 'Loading comments...',
         commentsEmpty: 'No comments found or comments are disabled for this video.',
         moreComments: 'More comments',
@@ -1089,14 +1203,17 @@
         tabResults: 'Results',
         tabSaved: 'Saved',
         tabHistory: 'History',
+        filterAll: 'All',
+        filterVideos: 'Videos',
+        filterChannels: 'Channels',
         loadMore: 'Show more',
         readyStatus: 'Search videos or @channels above, or pick a filter chip.',
         searching: (q) => `Searching for “${q}”...`,
         searchingHandle: (h) => `Loading channel ${h}...`,
         channelLoaded: (name, count) => `${count} videos from ${name}`,
         loadedId: (id) => `Playing video ID: ${id}`,
-        resultsCount: (n, q) => `${n} videos for “${q}”`,
-        noMoreResults: 'No more videos available.',
+        resultsCount: (n, q) => `${n} results for “${q}”`,
+        noMoreResults: 'No more results available.',
         emptySaved: 'No saved videos yet.',
         emptyHistory: 'Watch history is empty.',
         copiedMsg: 'Copied embed link!',
@@ -1113,10 +1230,11 @@
         loopBtn: 'Schleife',
         theaterBtn: 'Kinomodus',
         theaterShort: 'Kino',
-        shareBtn: 'Link kopieren',
+        shareBtn: 'Teilen',
         speedTitle: 'Wiedergabegeschwindigkeit',
-        fineTune: 'Fein:',
         commentsTitle: 'Kommentare',
+        sortTop: 'Top-Kommentare',
+        sortNew: 'Neueste zuerst',
         commentsLoading: 'Kommentare werden geladen...',
         commentsEmpty: 'Keine Kommentare gefunden oder Kommentare sind deaktiviert.',
         moreComments: 'Weitere Kommentare',
@@ -1124,14 +1242,17 @@
         tabResults: 'Ergebnisse',
         tabSaved: 'Gespeichert',
         tabHistory: 'Verlauf',
+        filterAll: 'Alle',
+        filterVideos: 'Videos',
+        filterChannels: 'Kanäle',
         loadMore: 'Mehr anzeigen',
         readyStatus: 'Oben nach Videos oder @Kanälen suchen oder Filter wählen.',
         searching: (q) => `Suche nach „${q}“...`,
         searchingHandle: (h) => `Lade Kanal ${h}...`,
         channelLoaded: (name, count) => `${count} Videos von ${name}`,
         loadedId: (id) => `Video-ID geladen: ${id}`,
-        resultsCount: (n, q) => `${n} Videos für „${q}“`,
-        noMoreResults: 'Keine weiteren Videos verfügbar.',
+        resultsCount: (n, q) => `${n} Ergebnisse für „${q}“`,
+        noMoreResults: 'Keine weiteren Ergebnisse verfügbar.',
         emptySaved: 'Noch keine gespeicherten Videos.',
         emptyHistory: 'Wiedergabeverlauf ist leer.',
         copiedMsg: 'Embed-Link kopiert!',
@@ -1150,7 +1271,11 @@
       { type: 'invidious', base: 'https://invidious.tiekoetter.com' }
     ];
 
-    // SVG Icons
+    // Classic YouTube-Style SVG Icons
+    const SVG_THEATER_ENTER = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19,7H5v10h14V7z M3,5h18v14H3V5z"/></svg>`;
+    const SVG_THEATER_EXIT = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21,19H3V5h18V19z M5,17h9V7H5V17z M16,17h3V7h-3V17z"/></svg>`;
+    const SVG_BOOKMARK_OUTLINE = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18,4v15.06l-5.42-3.87L12,14.77l-0.58,0.42L6,19.06V4H18 M19,3H5v18l7-5l7,5V3L19,3z"/></svg>`;
+    const SVG_BOOKMARK_FILLED = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5,3v18l7-5l7,5V3H5z"/></svg>`;
     const SVG_THUMB_UP = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.77,11h-4.23l1.52-4.94C16.38,5.03,15.54,4,14.38,4c-0.58,0-1.14,0.24-1.52,0.65L7,11H3v10h4h1h9.43 c1.06,0,1.98-0.67,2.19-1.61l1.34-6C21.23,12.15,20.18,11,18.77,11z M7,20H4v-8h3V20z M19.98,13.17l-1.34,6 C18.54,19.65,18.03,20,17.43,20H8v-8.61l5.6-6.06C13.79,5.12,14.08,5,14.38,5c0.26,0,0.5,0.11,0.63,0.3 c0.07,0.1,0.15,0.26,0.09,0.47l-1.52,4.94L13.18,12h1.35h4.23c0.41,0,0.8,0.17,1.03,0.46C19.92,12.61,20.05,12.86,19.98,13.17z"/></svg>`;
     const SVG_THUMB_DOWN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17,4h-1H6.57C5.5,4,4.59,4.67,4.38,5.61l-1.34,6C2.77,12.85,3.82,14,5.23,14h4.23l-1.52,4.94C7.62,19.97,8.46,21,9.62,21 c0.58,0,1.14-0.24,1.52-0.65L17,14h4V4H17z M10.4,19.67C10.21,19.88,9.92,20,9.62,20c-0.26,0-0.5-0.11-0.63-0.3 c-0.07-0.1-0.15-0.26-0.09-0.47l1.52-4.94l0.4-1.29H9.46H5.23c-0.41,0-0.8-0.17-1.03-0.46c-0.12-0.15-0.25-0.4-0.18-0.72l1.34-6 C5.46,5.35,5.97,5,6.57,5H16v8.61L10.4,19.67z M20,13h-3V5h3V13z"/></svg>`;
     const SVG_PIN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16,9V4h1c0.55,0,1-0.45,1-1s-0.45-1-1-1H7C6.45,2,6,2.45,6,3s0.45,1,1,1h1v5c0,1.66-1.34,3-3,3v2h5.97v7l1,1l1-1v-7H19v-2 C17.34,12,16,10.66,16,9z"/></svg>`;
@@ -1160,6 +1285,8 @@
     let currentLang = 'en';
     let targetSpeed = 1.0;
     let activeTab = 'search';
+    let searchTypeFilter = 'all'; // 'all' | 'video' | 'channel'
+    let commentSortOrder = 'top'; // 'top' | 'new'
     let isLooping = false;
     let currentVideo = {
       id: 'dQw4w9WgXcQ',
@@ -1198,8 +1325,7 @@
     const currentVideoTitle = document.getElementById('currentVideoTitle');
     const currentVideoChannel = document.getElementById('currentVideoChannel');
     const channelAvatar = document.getElementById('channelAvatar');
-    const speedBadge = document.getElementById('speedBadge');
-    const speedSlider = document.getElementById('speedSlider');
+    const speedBadgeText = document.getElementById('speedBadgeText');
     const presetButtons = document.querySelectorAll('.speed-chip');
     const langButtons = document.querySelectorAll('.lang-btn');
     const searchForm = document.getElementById('searchForm');
@@ -1210,9 +1336,14 @@
     const loadMoreWrap = document.getElementById('loadMoreWrap');
     const loadMoreBtn = document.getElementById('loadMoreBtn');
     const favCurrentBtn = document.getElementById('favCurrentBtn');
+    const favIconSlot = document.getElementById('favIconSlot');
+    const favLabelSlot = document.getElementById('favLabelSlot');
     const loopBtn = document.getElementById('loopBtn');
     const theaterBtn = document.getElementById('theaterBtn');
+    const theaterIconSlot = document.getElementById('theaterIconSlot');
     const copyLinkBtn = document.getElementById('copyLinkBtn');
+    const sortTopBtn = document.getElementById('sortTopBtn');
+    const sortNewBtn = document.getElementById('sortNewBtn');
     const toastEl = document.getElementById('toast');
 
     const commentsHeading = document.getElementById('commentsHeading');
@@ -1220,6 +1351,9 @@
     const commentsList = document.getElementById('commentsList');
     const loadMoreCommentsWrap = document.getElementById('loadMoreCommentsWrap');
     const loadMoreCommentsBtn = document.getElementById('loadMoreCommentsBtn');
+
+    theaterIconSlot.innerHTML = SVG_THEATER_ENTER;
+    favIconSlot.innerHTML = SVG_BOOKMARK_OUTLINE;
 
     function showToast(msg) {
       toastEl.textContent = msg;
@@ -1272,8 +1406,7 @@
 
     function setPlaybackSpeed(speed) {
       targetSpeed = Math.min(2.0, Math.max(0.25, parseFloat(speed)));
-      speedBadge.textContent = targetSpeed.toFixed(2) + 'x';
-      speedSlider.value = targetSpeed;
+      speedBadgeText.textContent = targetSpeed.toFixed(2) + 'x';
 
       presetButtons.forEach((btn) => {
         btn.classList.toggle('active', parseFloat(btn.dataset.speed) === targetSpeed);
@@ -1300,7 +1433,7 @@
         document.querySelectorAll('.row-save-btn').forEach((btn) => {
           const saved = isSaved(btn.dataset.id);
           btn.classList.toggle('saved', saved);
-          btn.textContent = saved ? '♥' : '♡';
+          btn.innerHTML = saved ? SVG_BOOKMARK_FILLED : SVG_BOOKMARK_OUTLINE;
         });
       }
     }
@@ -1308,9 +1441,8 @@
     function updateFavCurrentBtn() {
       const saved = isSaved(currentVideo.id);
       favCurrentBtn.classList.toggle('saved', saved);
-      favCurrentBtn.innerHTML = `<span>${saved ? '♥' : '♡'}</span> <span>${
-        saved ? I18N[currentLang].savedBtn : I18N[currentLang].saveBtn
-      }</span>`;
+      favIconSlot.innerHTML = saved ? SVG_BOOKMARK_FILLED : SVG_BOOKMARK_OUTLINE;
+      favLabelSlot.textContent = saved ? I18N[currentLang].savedBtn : I18N[currentLang].saveBtn;
     }
 
     function recordHistory(videoObj) {
@@ -1378,26 +1510,16 @@
       return String(n);
     }
 
-    // Safely render comment HTML supporting <br> line breaks and clickable timestamps
     function formatSafeCommentHtml(rawHtmlOrText) {
       if (!rawHtmlOrText) return '';
-      // Decode HTML entities safely via a detached textarea, then re-escape everything except <br>
       const decoder = document.createElement('textarea');
       decoder.innerHTML = rawHtmlOrText;
-      let text = decoder.value;
+      let text = decoder.value.replace(/<br\s*\/?>/gi, '\n');
 
-      // Normalize <br>, <br/>, <br /> tags into a placeholder before escaping
-      text = text.replace(/<br\s*\/?>/gi, '\n');
-
-      // Escape all remaining HTML characters so user text cannot inject scripts
       const escaper = document.createElement('div');
       escaper.textContent = text;
-      let safe = escaper.innerHTML;
+      let safe = escaper.innerHTML.replace(/\r?\n/g, '<br>');
 
-      // Convert newlines back to <br>
-      safe = safe.replace(/\r?\n/g, '<br>');
-
-      // Linkify timestamps like 1:23 or 1:02:45
       safe = safe.replace(/\b(\d{1,2}:)?([0-5]?\d):([0-5]\d)\b/g, (match, h, m, s) => {
         const hours = h ? parseInt(h.replace(':', ''), 10) : 0;
         const mins = parseInt(m, 10);
@@ -1409,36 +1531,69 @@
       return safe;
     }
 
-    function normalizeVideoItems(raw, type) {
+    function normalizeSearchItems(raw, type, allowedKind) {
+      const itemsOut = [];
+
       if (type === 'piped') {
         const list = Array.isArray(raw) ? raw : raw.items || raw.relatedStreams || [];
-        return list
-          .filter((item) => {
-            if (item.type && item.type !== 'stream') return false;
-            return Boolean(item.url && item.url.includes('/watch?v='));
-          })
-          .map((item) => ({
-            id: item.url.split('v=')[1]?.split('&')[0],
-            title: item.title || '',
-            channel: item.uploaderName || item.author || '',
-            duration: item.duration || item.lengthSeconds || 0
-          }))
-          .filter((v) => v.id);
-      }
-
-      if (type === 'invidious') {
+        for (const item of list) {
+          if (item.type === 'channel') {
+            if (allowedKind === 'video') continue;
+            const handle = item.url?.startsWith('/@')
+              ? item.url.slice(1)
+              : item.name || item.uploaderName || '';
+            itemsOut.push({
+              kind: 'channel',
+              id: item.url || handle,
+              handle: handle.startsWith('@') ? handle : `@${handle}`,
+              title: item.name || handle,
+              channel: item.subscribers > 0 ? `${formatCount(item.subscribers)} subs` : 'Channel',
+              avatar: item.thumbnail || ''
+            });
+          } else if (!item.type || item.type === 'stream') {
+            if (allowedKind === 'channel') continue;
+            const vid = item.url?.includes('/watch?v=') ? item.url.split('v=')[1]?.split('&')[0] : null;
+            if (vid) {
+              itemsOut.push({
+                kind: 'video',
+                id: vid,
+                title: item.title || '',
+                channel: item.uploaderName || item.author || '',
+                duration: item.duration || item.lengthSeconds || 0
+              });
+            }
+          }
+        }
+      } else if (type === 'invidious') {
         const list = Array.isArray(raw) ? raw : raw.videos || raw.latestVideos || [];
-        return list
-          .filter((item) => (!item.type || item.type === 'video') && item.videoId)
-          .map((item) => ({
-            id: item.videoId,
-            title: item.title || '',
-            channel: item.author || '',
-            duration: item.lengthSeconds || 0
-          }));
+        for (const item of list) {
+          if (item.type === 'channel' && item.authorId) {
+            if (allowedKind === 'video') continue;
+            const thumb = Array.isArray(item.authorThumbnails)
+              ? item.authorThumbnails[item.authorThumbnails.length - 1]?.url || ''
+              : '';
+            itemsOut.push({
+              kind: 'channel',
+              id: item.authorId,
+              handle: `@${item.author}`,
+              title: item.author,
+              channel: item.subCount > 0 ? `${formatCount(item.subCount)} subs` : 'Channel',
+              avatar: thumb
+            });
+          } else if ((!item.type || item.type === 'video') && item.videoId) {
+            if (allowedKind === 'channel') continue;
+            itemsOut.push({
+              kind: 'video',
+              id: item.videoId,
+              title: item.title || '',
+              channel: item.author || '',
+              duration: item.lengthSeconds || 0
+            });
+          }
+        }
       }
 
-      return [];
+      return itemsOut;
     }
 
     async function resolveChannelHandle(handleQuery) {
@@ -1451,7 +1606,7 @@
               const data = await res.json();
               const cid = data.authorId || data.ucid;
               const cname = data.author || cleanHandle;
-              const videos = normalizeVideoItems(data.latestVideos || [], 'invidious');
+              const videos = normalizeSearchItems(data.latestVideos || [], 'invidious', 'video');
               if (cid) {
                 return {
                   channelId: cid,
@@ -1470,7 +1625,7 @@
             if (res.ok) {
               const data = await res.json();
               const cname = data.name || cleanHandle;
-              const videos = normalizeVideoItems(data.relatedStreams || [], 'piped');
+              const videos = normalizeSearchItems(data.relatedStreams || [], 'piped', 'video');
               if (videos.length > 0) {
                 return {
                   channelId: cleanHandle,
@@ -1487,37 +1642,6 @@
           }
         } catch (_) {}
       }
-
-      for (const node of ENDPOINTS) {
-        try {
-          if (node.type === 'invidious') {
-            const res = await fetch(
-              `${node.base}/api/v1/search?type=channel&q=${encodeURIComponent(cleanHandle)}`
-            );
-            if (!res.ok) continue;
-            const list = await res.json();
-            const ch = (Array.isArray(list) ? list : []).find((x) => x.type === 'channel' && x.authorId);
-            if (ch) {
-              const chRes = await fetch(`${node.base}/api/v1/channels/${encodeURIComponent(ch.authorId)}/videos`);
-              if (chRes.ok) {
-                const chData = await chRes.json();
-                const videos = normalizeVideoItems(chData.videos || chData, 'invidious');
-                return {
-                  channelId: ch.authorId,
-                  channelName: ch.author || cleanHandle,
-                  videos,
-                  endpointIndex: ENDPOINTS.indexOf(node),
-                  nextpage: null,
-                  continuation: chData.continuation || null,
-                  page: 1,
-                  hasMore: Boolean(chData.continuation || videos.length >= 10)
-                };
-              }
-            }
-          }
-        } catch (_) {}
-      }
-
       return null;
     }
 
@@ -1561,6 +1685,10 @@
       }
 
       const startIdx = isLoadMore ? feedState.endpointIndex : 0;
+      const pipedFilter =
+        searchTypeFilter === 'channel' ? 'channels' : searchTypeFilter === 'video' ? 'videos' : 'all';
+      const invType =
+        searchTypeFilter === 'channel' ? 'channel' : searchTypeFilter === 'video' ? 'video' : 'all';
 
       for (let i = startIdx; i < ENDPOINTS.length; i++) {
         const node = ENDPOINTS[i];
@@ -1585,11 +1713,11 @@
                 isLoadMore && feedState.nextpage
                   ? `${node.base}/nextpage/search?nextpage=${encodeURIComponent(
                       feedState.nextpage
-                    )}&q=${encodeURIComponent(feedState.query)}&filter=videos`
-                  : `${node.base}/search?q=${encodeURIComponent(feedState.query)}&filter=videos`;
+                    )}&q=${encodeURIComponent(feedState.query)}&filter=${pipedFilter}`
+                  : `${node.base}/search?q=${encodeURIComponent(feedState.query)}&filter=${pipedFilter}`;
             } else {
               const pageNum = isLoadMore ? feedState.page + 1 : 1;
-              url = `${node.base}/api/v1/search?type=video&q=${encodeURIComponent(
+              url = `${node.base}/api/v1/search?type=${invType}&q=${encodeURIComponent(
                 feedState.query
               )}&page=${pageNum}`;
             }
@@ -1598,11 +1726,19 @@
           const res = await fetch(url);
           if (!res.ok) continue;
           const json = await res.json();
-          const newItems = normalizeVideoItems(
+          const allowedKind =
+            feedState.mode === 'channel'
+              ? 'video'
+              : searchTypeFilter === 'all'
+              ? null
+              : searchTypeFilter;
+
+          const newItems = normalizeSearchItems(
             feedState.mode === 'channel' && node.type === 'piped'
               ? json.relatedStreams || json.items || []
               : json.videos || json,
-            node.type
+            node.type,
+            allowedKind
           );
 
           if (newItems.length > 0) {
@@ -1613,11 +1749,11 @@
             } else {
               feedState.continuation = json.continuation || null;
               feedState.page = isLoadMore ? feedState.page + 1 : 1;
-              feedState.hasMore = Boolean(json.continuation) || newItems.length >= 10;
+              feedState.hasMore = Boolean(json.continuation) || newItems.length >= 8;
             }
 
-            const existingIds = new Set(searchResults.map((v) => v.id));
-            const uniqueNew = newItems.filter((v) => !existingIds.has(v.id));
+            const existingIds = new Set(searchResults.map((v) => `${v.kind}:${v.id}`));
+            const uniqueNew = newItems.filter((v) => !existingIds.has(`${v.kind}:${v.id}`));
             searchResults = [...searchResults, ...uniqueNew];
 
             appendCards(uniqueNew);
@@ -1669,36 +1805,58 @@
     }
 
     function appendCards(items) {
-      items.forEach((video) => {
+      items.forEach((item) => {
+        const isChannel = item.kind === 'channel';
         const row = document.createElement('div');
         row.className = 'video-row';
-        row.dataset.id = video.id;
-        if (video.id === currentVideo.id) row.classList.add('active-video');
+        row.dataset.id = item.id;
+        if (!isChannel && item.id === currentVideo.id) row.classList.add('active-video');
 
-        const saved = isSaved(video.id);
+        if (isChannel) {
+          const initial = (item.title[0] || 'C').toUpperCase();
+          row.innerHTML = `
+            <div class="thumb-box channel-thumb-circle">
+              <div style="width:100%;height:100%;display:grid;place-items:center;background:#272727;font-size:24px;font-weight:700;">${initial}</div>
+            </div>
+            <div class="row-info">
+              <h3 class="row-title"></h3>
+              <span class="row-channel"></span>
+            </div>
+          `;
+          row.querySelector('.row-title').textContent = item.title;
+          row.querySelector('.row-channel').textContent = `${item.handle} • ${item.channel}`;
+          row.addEventListener('click', () => {
+            searchInput.value = item.handle;
+            clearBtn.classList.add('visible');
+            runSearch(item.handle);
+          });
+          resultsGrid.appendChild(row);
+          return;
+        }
 
+        const saved = isSaved(item.id);
         row.innerHTML = `
           <div class="thumb-box">
-            <img src="https://i.ytimg.com/vi/${video.id}/mqdefault.jpg" alt="" loading="lazy" />
-            <span class="dur-badge">${formatTime(video.duration)}</span>
+            <img src="https://i.ytimg.com/vi/${item.id}/mqdefault.jpg" alt="" loading="lazy" />
+            <span class="dur-badge">${formatTime(item.duration)}</span>
           </div>
           <div class="row-info">
             <h3 class="row-title"></h3>
             <span class="row-channel"></span>
           </div>
-          <button type="button" class="row-save-btn ${saved ? 'saved' : ''}" data-id="${video.id}" title="Save">
-            ${saved ? '♥' : '♡'}
+          <button type="button" class="row-save-btn ${saved ? 'saved' : ''}" data-id="${item.id}" title="Save">
+            ${saved ? SVG_BOOKMARK_FILLED : SVG_BOOKMARK_OUTLINE}
           </button>
         `;
 
-        row.querySelector('.row-title').textContent = video.title;
+        row.querySelector('.row-title').textContent = item.title;
         const chEl = row.querySelector('.row-channel');
-        chEl.textContent = video.channel;
+        chEl.textContent = item.channel;
 
         chEl.addEventListener('click', (e) => {
           e.stopPropagation();
-          if (video.channel) {
-            const handle = video.channel.startsWith('@') ? video.channel : `@${video.channel}`;
+          if (item.channel) {
+            const handle = item.channel.startsWith('@') ? item.channel : `@${item.channel}`;
             searchInput.value = handle;
             clearBtn.classList.add('visible');
             runSearch(handle);
@@ -1707,15 +1865,15 @@
 
         row.querySelector('.row-save-btn').addEventListener('click', (e) => {
           e.stopPropagation();
-          toggleSaveVideo(video);
+          toggleSaveVideo(item);
         });
 
-        row.addEventListener('click', () => loadNoCookieVideo(video));
+        row.addEventListener('click', () => loadNoCookieVideo(item));
         resultsGrid.appendChild(row);
       });
     }
 
-    // Comments Fetching & Rendering with Logos, SVG Likes & <br> support
+    // Comments Fetching, Sorting & Rendering
     function updateCommentsHeading() {
       const base = I18N[currentLang].commentsTitle;
       commentsHeading.textContent =
@@ -1725,12 +1883,13 @@
     function normalizeComments(raw, type) {
       if (type === 'piped') {
         const list = Array.isArray(raw) ? raw : raw.comments || [];
-        return list.map((c) => ({
+        return list.map((c, idx) => ({
+          orderIndex: idx,
           author: c.author || 'User',
           avatar: c.thumbnail || '',
           text: c.commentText || '',
           time: c.commentedTime || '',
-          likes: c.likeCount || 0,
+          likes: Number(c.likeCount) || 0,
           isOwner: Boolean(c.authorIsChannelOwner),
           isVerified: Boolean(c.verified),
           isPinned: Boolean(c.pinned),
@@ -1740,15 +1899,16 @@
 
       if (type === 'invidious') {
         const list = Array.isArray(raw) ? raw : raw.comments || [];
-        return list.map((c) => {
+        return list.map((c, idx) => {
           const thumbs = Array.isArray(c.authorThumbnails) ? c.authorThumbnails : [];
           const bestThumb = thumbs[thumbs.length - 1]?.url || thumbs[0]?.url || '';
           return {
+            orderIndex: idx,
             author: c.author || 'User',
             avatar: bestThumb,
             text: c.contentHtml || c.content || '',
             time: c.publishedText || '',
-            likes: c.likeCount || 0,
+            likes: Number(c.likeCount) || 0,
             isOwner: Boolean(c.authorIsChannelOwner),
             isVerified: Boolean(c.verified),
             isPinned: Boolean(c.isPinned),
@@ -1758,6 +1918,20 @@
       }
 
       return [];
+    }
+
+    function sortCommentsList(items) {
+      const copy = [...items];
+      if (commentSortOrder === 'new') {
+        return copy.sort((a, b) => {
+          if (a.isPinned !== b.isPinned) return a.isPinned ? -1 : 1;
+          return a.orderIndex - b.orderIndex;
+        });
+      }
+      return copy.sort((a, b) => {
+        if (a.isPinned !== b.isPinned) return a.isPinned ? -1 : 1;
+        return b.likes - a.likes;
+      });
     }
 
     function getAvatarColor(name) {
@@ -1770,7 +1944,8 @@
     }
 
     function appendComments(items) {
-      items.forEach((c) => {
+      const ordered = sortCommentsList(items);
+      ordered.forEach((c) => {
         const el = document.createElement('div');
         el.className = 'comment-item';
         const cleanAuthor = c.author.replace(/^@/, '');
@@ -1808,7 +1983,6 @@
           </div>
         `;
 
-        // Render real profile logo with fallback to initial
         const avatarBox = el.querySelector('.comment-avatar');
         if (c.avatar) {
           const img = document.createElement('img');
@@ -1837,7 +2011,6 @@
 
         el.querySelector('.comment-time').textContent = c.time;
 
-        // Safe HTML with <br> support and clickable timestamp links
         const textEl = el.querySelector('.comment-text');
         textEl.innerHTML = formatSafeCommentHtml(c.text);
         textEl.querySelectorAll('a.ts-link').forEach((link) => {
@@ -1848,7 +2021,6 @@
           });
         });
 
-        // Interactive SVG Like / Dislike toggle
         const likeBtn = el.querySelector('.like-toggle-btn');
         const dislikeBtn = el.querySelector('.dislike-toggle-btn');
         const countSpan = el.querySelector('.like-count-num');
@@ -1895,6 +2067,8 @@
         loadMoreCommentsBtn.classList.add('loading');
       }
 
+      const sortParam = commentSortOrder === 'new' ? 'newest' : 'top';
+
       for (let i = commentState.endpointIndex; i < ENDPOINTS.length; i++) {
         const node = ENDPOINTS[i];
         try {
@@ -1909,9 +2083,11 @@
           } else {
             const cont =
               isMore && commentState.continuation
-                ? `?continuation=${encodeURIComponent(commentState.continuation)}`
+                ? `&continuation=${encodeURIComponent(commentState.continuation)}`
                 : '';
-            url = `${node.base}/api/v1/comments/${encodeURIComponent(videoId)}${cont}`;
+            url = `${node.base}/api/v1/comments/${encodeURIComponent(
+              videoId
+            )}?sort_by=${sortParam}${cont}`;
           }
 
           const res = await fetch(url);
@@ -1951,6 +2127,13 @@
       } else {
         commentState.hasMore = false;
       }
+    }
+
+    function setCommentSort(order) {
+      commentSortOrder = order;
+      sortTopBtn.classList.toggle('active', order === 'top');
+      sortNewBtn.classList.toggle('active', order === 'new');
+      loadCommentsForVideo(currentVideo.id, false);
     }
 
     function switchTab(tabName, rerender = true) {
@@ -2014,6 +2197,22 @@
       runSearch(searchInput.value);
     });
 
+    document.querySelectorAll('.filter-chip[data-search-type]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        searchTypeFilter = chip.dataset.searchType;
+        document.querySelectorAll('.filter-chip[data-search-type]').forEach((c) => {
+          c.classList.toggle('active', c === chip);
+        });
+        if (feedState.query) {
+          feedState.mode = 'search';
+          fetchFeedPage(false);
+        }
+      });
+    });
+
+    sortTopBtn.addEventListener('click', () => setCommentSort('top'));
+    sortNewBtn.addEventListener('click', () => setCommentSort('new'));
+
     loadMoreBtn.addEventListener('click', () => {
       if (feedState.hasMore) fetchFeedPage(true);
     });
@@ -2025,8 +2224,6 @@
     presetButtons.forEach((btn) => {
       btn.addEventListener('click', () => setPlaybackSpeed(btn.dataset.speed));
     });
-
-    speedSlider.addEventListener('input', (e) => setPlaybackSpeed(e.target.value));
 
     favCurrentBtn.addEventListener('click', () => toggleSaveVideo(currentVideo));
 
@@ -2051,6 +2248,7 @@
     theaterBtn.addEventListener('click', () => {
       const isTheater = watchGrid.classList.toggle('theater');
       theaterBtn.classList.toggle('active', isTheater);
+      theaterIconSlot.innerHTML = isTheater ? SVG_THEATER_EXIT : SVG_THEATER_ENTER;
     });
 
     copyLinkBtn.addEventListener('click', async () => {
@@ -2087,7 +2285,7 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName) && e.target.type !== 'range') return;
+      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
       const key = e.key.toLowerCase();
       if (key === 's') {
         setPlaybackSpeed((targetSpeed - 0.25).toFixed(2));
