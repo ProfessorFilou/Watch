@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NoCookieTube — Watch, @Channels & Comments</title>
+  <title>Viewer — Watch, @Channels & Comments</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -11,7 +11,6 @@
     :root {
       --yt-bg: #0f0f0f;
       --yt-bg-elevated: #181818;
-      --yt-bg-card: #161616;
       --yt-bg-chip: rgba(255, 255, 255, 0.1);
       --yt-bg-chip-hover: rgba(255, 255, 255, 0.2);
       --yt-bg-search: #121212;
@@ -37,7 +36,7 @@
       overflow-x: hidden;
     }
 
-    /* Sticky YouTube Masthead */
+    /* Sticky Masthead */
     .yt-masthead {
       position: sticky;
       top: 0;
@@ -56,7 +55,7 @@
     .yt-logo {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       cursor: pointer;
       user-select: none;
       flex-shrink: 0;
@@ -78,17 +77,9 @@
     }
 
     .yt-wordmark {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: -0.6px;
-    }
-
-    .yt-sup {
-      font-size: 10px;
-      color: var(--yt-text-secondary);
-      align-self: flex-start;
-      margin-top: 2px;
-      font-weight: 500;
+      letter-spacing: -0.5px;
     }
 
     /* Search Pill */
@@ -447,7 +438,7 @@
     /* YouTube Comments Section */
     .comments-section {
       margin-top: 24px;
-      padding-top: 16px;
+      padding-top: 18px;
       border-top: 1px solid var(--yt-border-subtle);
     }
 
@@ -457,38 +448,40 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .comments-count {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 700;
     }
 
     .comment-item {
       display: flex;
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .comment-avatar {
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: #2b2b2b;
+      background: #272727;
       color: #f1f1f1;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       display: grid;
       place-items: center;
       flex-shrink: 0;
       overflow: hidden;
+      cursor: pointer;
     }
 
     .comment-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .comment-body {
@@ -496,8 +489,25 @@
       min-width: 0;
     }
 
+    .comment-pinned-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--yt-text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .comment-pinned-tag svg {
+      width: 13px;
+      height: 13px;
+      fill: var(--yt-text-secondary);
+    }
+
     .comment-author-line {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
       margin-bottom: 4px;
@@ -507,15 +517,32 @@
     .comment-author {
       font-weight: 500;
       color: var(--yt-text);
+      cursor: pointer;
     }
 
-    .owner-badge {
-      background: #3f3f3f;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 500;
-      padding: 1px 6px;
-      border-radius: 10px;
+    .comment-author:hover {
+      color: var(--yt-blue);
+    }
+
+    .comment-author.is-owner {
+      background: #888888;
+      color: #0f0f0f;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .comment-author.is-owner:hover {
+      background: #aaaaaa;
+      color: #0f0f0f;
+    }
+
+    .verified-icon {
+      width: 14px;
+      height: 14px;
+      fill: var(--yt-text-secondary);
+      flex-shrink: 0;
     }
 
     .comment-time {
@@ -524,20 +551,77 @@
     }
 
     .comment-text {
-      margin: 0 0 6px;
+      margin: 0 0 8px;
       font-size: 14px;
-      line-height: 1.45;
+      line-height: 1.48;
       color: var(--yt-text);
-      white-space: pre-wrap;
       word-break: break-word;
     }
 
-    .comment-meta-foot {
+    .comment-text a.ts-link {
+      color: var(--yt-blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .comment-text a.ts-link:hover {
+      text-decoration: underline;
+    }
+
+    .comment-actions-row {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 12px;
+      gap: 6px;
+      margin-left: -6px;
+    }
+
+    .comment-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      border: none;
+      border-radius: 18px;
+      padding: 5px 8px;
       color: var(--yt-text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .comment-action-btn:hover {
+      background: var(--yt-bg-chip);
+      color: var(--yt-text);
+    }
+
+    .comment-action-btn.active {
+      color: var(--yt-blue);
+    }
+
+    .comment-action-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .creator-heart-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 12px;
+      background: rgba(255, 0, 0, 0.14);
+      color: #ff4e45;
+      font-size: 11px;
+      font-weight: 600;
+      margin-left: 4px;
+    }
+
+    .creator-heart-pill svg {
+      width: 12px;
+      height: 12px;
+      fill: #ff4e45;
     }
 
     .comments-status {
@@ -812,8 +896,7 @@
     }
 
     @media (max-width: 600px) {
-      .yt-wordmark,
-      .yt-sup {
+      .yt-wordmark {
         display: none;
       }
       .thumb-box {
@@ -831,8 +914,7 @@
       <div class="yt-play-badge">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       </div>
-      <span class="yt-wordmark">NoCookieTube</span>
-      <span class="yt-sup">EMBED</span>
+      <span class="yt-wordmark">Viewer</span>
     </div>
 
     <div class="yt-search-center">
@@ -870,12 +952,12 @@
   <!-- Main Two-Column Watch Grid -->
   <div class="yt-watch-grid" id="watchGrid">
     <main class="primary-column">
-      <!-- NoCookie Embed Player -->
+      <!-- Embed Player -->
       <div class="player-wrapper">
         <iframe
           id="nocookieFrame"
           src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?enablejsapi=1&rel=0&modestbranding=1&playsinline=1"
-          title="NoCookie Embedded Player"
+          title="Viewer Embedded Player"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerpolicy="strict-origin-when-cross-origin"
           allowfullscreen
@@ -887,10 +969,10 @@
 
       <div class="action-bar">
         <div class="channel-meta">
-          <div class="channel-avatar" id="channelAvatar">NC</div>
+          <div class="channel-avatar" id="channelAvatar">V</div>
           <div class="channel-stack">
-            <span class="channel-name-clickable" id="currentVideoChannel" title="Search channel">youtube-nocookie.com</span>
-            <span class="sub-caption" data-i18n="privacySub">Privacy-Enhanced Mode • youtube-nocookie.com</span>
+            <span class="channel-name-clickable" id="currentVideoChannel" title="Search channel">Viewer Studio</span>
+            <span class="sub-caption" data-i18n="privacySub">Privacy-Enhanced Embed</span>
           </div>
         </div>
 
@@ -905,7 +987,7 @@
             <span>▭</span> <span data-i18n="theaterBtn">Theater</span>
           </button>
           <button type="button" class="yt-pill" id="copyLinkBtn">
-            <span>⎘</span> <span data-i18n="shareBtn">Copy Embed</span>
+            <span>⎘</span> <span data-i18n="shareBtn">Copy Link</span>
           </button>
         </div>
       </div>
@@ -988,22 +1070,22 @@
   <script>
     const I18N = {
       en: {
-        pageTitle: 'NoCookieTube — Watch, @Channels & Comments',
+        pageTitle: 'Viewer — Watch, @Channels & Comments',
         searchPlaceholder: 'Search, @handle, or paste URL / ID',
-        privacySub: 'Privacy-Enhanced Mode • youtube-nocookie.com',
+        privacySub: 'Privacy-Enhanced Embed',
         saveBtn: 'Save',
         savedBtn: 'Saved',
         loopBtn: 'Loop',
         theaterBtn: 'Theater',
         theaterShort: 'Theater',
-        shareBtn: 'Copy Embed',
+        shareBtn: 'Copy Link',
         speedTitle: 'Playback Speed',
         fineTune: 'Fine:',
         commentsTitle: 'Comments',
         commentsLoading: 'Loading comments...',
         commentsEmpty: 'No comments found or comments are disabled for this video.',
-        commentsUnavailable: 'Comments could not be loaded right now.',
         moreComments: 'More comments',
+        pinnedLabel: 'Pinned',
         tabResults: 'Results',
         tabSaved: 'Saved',
         tabHistory: 'History',
@@ -1017,28 +1099,28 @@
         noMoreResults: 'No more videos available.',
         emptySaved: 'No saved videos yet.',
         emptyHistory: 'Watch history is empty.',
-        copiedMsg: 'Copied youtube-nocookie.com link!',
+        copiedMsg: 'Copied embed link!',
         loopOn: 'Loop enabled',
         loopOff: 'Loop disabled',
         searchFallback: 'Public search/channel servers are busy. Paste any video URL or 11-char ID above.'
       },
       de: {
-        pageTitle: 'NoCookieTube — Videos, @Kanäle & Kommentare',
+        pageTitle: 'Viewer — Videos, @Kanäle & Kommentare',
         searchPlaceholder: 'Suchen, @Kanal oder URL / ID einfügen',
-        privacySub: 'Datenschutzmodus • youtube-nocookie.com',
+        privacySub: 'Datenschutz-Embed',
         saveBtn: 'Speichern',
         savedBtn: 'Gespeichert',
         loopBtn: 'Schleife',
         theaterBtn: 'Kinomodus',
         theaterShort: 'Kino',
-        shareBtn: 'Embed-Link',
+        shareBtn: 'Link kopieren',
         speedTitle: 'Wiedergabegeschwindigkeit',
         fineTune: 'Fein:',
         commentsTitle: 'Kommentare',
         commentsLoading: 'Kommentare werden geladen...',
         commentsEmpty: 'Keine Kommentare gefunden oder Kommentare sind deaktiviert.',
-        commentsUnavailable: 'Kommentare können aktuell nicht geladen werden.',
         moreComments: 'Weitere Kommentare',
+        pinnedLabel: 'Angepinnt',
         tabResults: 'Ergebnisse',
         tabSaved: 'Gespeichert',
         tabHistory: 'Verlauf',
@@ -1052,7 +1134,7 @@
         noMoreResults: 'Keine weiteren Videos verfügbar.',
         emptySaved: 'Noch keine gespeicherten Videos.',
         emptyHistory: 'Wiedergabeverlauf ist leer.',
-        copiedMsg: 'youtube-nocookie.com Link kopiert!',
+        copiedMsg: 'Embed-Link kopiert!',
         loopOn: 'Endlosschleife aktiv',
         loopOff: 'Endlosschleife aus',
         searchFallback: 'Öffentliche API-Server sind ausgelastet. Füge direkt eine Video-URL oder 11-stellige ID ein.'
@@ -1068,6 +1150,13 @@
       { type: 'invidious', base: 'https://invidious.tiekoetter.com' }
     ];
 
+    // SVG Icons
+    const SVG_THUMB_UP = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.77,11h-4.23l1.52-4.94C16.38,5.03,15.54,4,14.38,4c-0.58,0-1.14,0.24-1.52,0.65L7,11H3v10h4h1h9.43 c1.06,0,1.98-0.67,2.19-1.61l1.34-6C21.23,12.15,20.18,11,18.77,11z M7,20H4v-8h3V20z M19.98,13.17l-1.34,6 C18.54,19.65,18.03,20,17.43,20H8v-8.61l5.6-6.06C13.79,5.12,14.08,5,14.38,5c0.26,0,0.5,0.11,0.63,0.3 c0.07,0.1,0.15,0.26,0.09,0.47l-1.52,4.94L13.18,12h1.35h4.23c0.41,0,0.8,0.17,1.03,0.46C19.92,12.61,20.05,12.86,19.98,13.17z"/></svg>`;
+    const SVG_THUMB_DOWN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17,4h-1H6.57C5.5,4,4.59,4.67,4.38,5.61l-1.34,6C2.77,12.85,3.82,14,5.23,14h4.23l-1.52,4.94C7.62,19.97,8.46,21,9.62,21 c0.58,0,1.14-0.24,1.52-0.65L17,14h4V4H17z M10.4,19.67C10.21,19.88,9.92,20,9.62,20c-0.26,0-0.5-0.11-0.63-0.3 c-0.07-0.1-0.15-0.26-0.09-0.47l1.52-4.94l0.4-1.29H9.46H5.23c-0.41,0-0.8-0.17-1.03-0.46c-0.12-0.15-0.25-0.4-0.18-0.72l1.34-6 C5.46,5.35,5.97,5,6.57,5H16v8.61L10.4,19.67z M20,13h-3V5h3V13z"/></svg>`;
+    const SVG_PIN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16,9V4h1c0.55,0,1-0.45,1-1s-0.45-1-1-1H7C6.45,2,6,2.45,6,3s0.45,1,1,1h1v5c0,1.66-1.34,3-3,3v2h5.97v7l1,1l1-1v-7H19v-2 C17.34,12,16,10.66,16,9z"/></svg>`;
+    const SVG_HEART = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,21.35l-1.45-1.32C5.4,15.36,2,12.28,2,8.5C2,5.42,4.42,3,7.5,3c1.74,0,3.41,0.81,4.5,2.09C13.09,3.81,14.76,3,16.5,3 C19.58,3,22,5.42,22,8.5c0,3.78-3.4,6.86-8.55,11.54L12,21.35z"/></svg>`;
+    const SVG_VERIFIED = `<svg class="verified-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2C6.5,2,2,6.5,2,12c0,5.5,4.5,10,10,10s10-4.5,10-10C22,6.5,17.5,2,12,2z M9.8,17.3l-4.2-4.1L7,11.8l2.8,2.7L17,7.4 l1.4,1.4L9.8,17.3z"/></svg>`;
+
     let currentLang = 'en';
     let targetSpeed = 1.0;
     let activeTab = 'search';
@@ -1075,13 +1164,12 @@
     let currentVideo = {
       id: 'dQw4w9WgXcQ',
       title: 'Embedded Video Player',
-      channel: 'youtube-nocookie.com'
+      channel: 'Viewer Studio'
     };
 
-    // Feed pagination state (supports both search and channel feeds)
     let searchResults = [];
     let feedState = {
-      mode: 'search', // 'search' | 'channel'
+      mode: 'search',
       query: '',
       channelId: '',
       channelLabel: '',
@@ -1092,7 +1180,6 @@
       hasMore: false
     };
 
-    // Comments state
     let commentState = {
       videoId: '',
       endpointIndex: 0,
@@ -1102,11 +1189,10 @@
       totalLoaded: 0
     };
 
-    let savedVideos = JSON.parse(localStorage.getItem('nct_saved') || '[]');
-    let historyVideos = JSON.parse(localStorage.getItem('nct_history') || '[]');
+    let savedVideos = JSON.parse(localStorage.getItem('viewer_saved') || '[]');
+    let historyVideos = JSON.parse(localStorage.getItem('viewer_history') || '[]');
     let lastStatus = { key: 'readyStatus', args: [] };
 
-    // DOM refs
     const watchGrid = document.getElementById('watchGrid');
     const iframe = document.getElementById('nocookieFrame');
     const currentVideoTitle = document.getElementById('currentVideoTitle');
@@ -1206,7 +1292,7 @@
       } else {
         savedVideos.unshift(videoObj);
       }
-      localStorage.setItem('nct_saved', JSON.stringify(savedVideos));
+      localStorage.setItem('viewer_saved', JSON.stringify(savedVideos));
       updateFavCurrentBtn();
       if (activeTab === 'saved') {
         renderActiveTab();
@@ -1229,31 +1315,34 @@
 
     function recordHistory(videoObj) {
       historyVideos = [videoObj, ...historyVideos.filter((v) => v.id !== videoObj.id)].slice(0, 40);
-      localStorage.setItem('nct_history', JSON.stringify(historyVideos));
+      localStorage.setItem('viewer_history', JSON.stringify(historyVideos));
     }
 
-    function loadNoCookieVideo(videoObj) {
+    function loadNoCookieVideo(videoObj, startSeconds = 0) {
       currentVideo = {
         id: videoObj.id,
         title: videoObj.title || `Video (${videoObj.id})`,
-        channel: videoObj.channel || 'youtube-nocookie.com',
+        channel: videoObj.channel || 'Viewer Studio',
         duration: videoObj.duration || 0
       };
 
       currentVideoTitle.textContent = currentVideo.title;
       currentVideoChannel.textContent = currentVideo.channel;
-      channelAvatar.textContent = (currentVideo.channel.replace(/^@/, '')[0] || 'N').toUpperCase();
+      channelAvatar.textContent = (currentVideo.channel.replace(/^@/, '')[0] || 'V').toUpperCase();
       updateFavCurrentBtn();
       recordHistory(currentVideo);
 
       const loopParams = isLooping ? `&loop=1&playlist=${encodeURIComponent(currentVideo.id)}` : '';
+      const startParam = startSeconds > 0 ? `&start=${Math.floor(startSeconds)}` : '';
       iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
         currentVideo.id
-      )}?enablejsapi=1&autoplay=1&rel=0&modestbranding=1&playsinline=1${loopParams}`;
+      )}?enablejsapi=1&autoplay=1&rel=0&modestbranding=1&playsinline=1${loopParams}${startParam}`;
 
       setTimeout(() => setPlaybackSpeed(targetSpeed), 650);
       highlightActiveRow();
-      loadCommentsForVideo(currentVideo.id, false);
+      if (commentState.videoId !== currentVideo.id) {
+        loadCommentsForVideo(currentVideo.id, false);
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1279,6 +1368,45 @@
       const s = Math.floor(sec % 60);
       if (h > 0) return `${h}:${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
       return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function formatCount(num) {
+      const n = Number(num) || 0;
+      if (n <= 0) return '';
+      if (n >= 1_000_000) return (n / 1_000_000).toFixed(1).replace(/\.0$/, '') + 'M';
+      if (n >= 1_000) return (n / 1_000).toFixed(1).replace(/\.0$/, '') + 'K';
+      return String(n);
+    }
+
+    // Safely render comment HTML supporting <br> line breaks and clickable timestamps
+    function formatSafeCommentHtml(rawHtmlOrText) {
+      if (!rawHtmlOrText) return '';
+      // Decode HTML entities safely via a detached textarea, then re-escape everything except <br>
+      const decoder = document.createElement('textarea');
+      decoder.innerHTML = rawHtmlOrText;
+      let text = decoder.value;
+
+      // Normalize <br>, <br/>, <br /> tags into a placeholder before escaping
+      text = text.replace(/<br\s*\/?>/gi, '\n');
+
+      // Escape all remaining HTML characters so user text cannot inject scripts
+      const escaper = document.createElement('div');
+      escaper.textContent = text;
+      let safe = escaper.innerHTML;
+
+      // Convert newlines back to <br>
+      safe = safe.replace(/\r?\n/g, '<br>');
+
+      // Linkify timestamps like 1:23 or 1:02:45
+      safe = safe.replace(/\b(\d{1,2}:)?([0-5]?\d):([0-5]\d)\b/g, (match, h, m, s) => {
+        const hours = h ? parseInt(h.replace(':', ''), 10) : 0;
+        const mins = parseInt(m, 10);
+        const secs = parseInt(s, 10);
+        const totalSec = hours * 3600 + mins * 60 + secs;
+        return `<a href="#" class="ts-link" data-seconds="${totalSec}">${match}</a>`;
+      });
+
+      return safe;
     }
 
     function normalizeVideoItems(raw, type) {
@@ -1313,13 +1441,11 @@
       return [];
     }
 
-    // Resolve @handle or channel name into channelId + initial videos
     async function resolveChannelHandle(handleQuery) {
       const cleanHandle = handleQuery.trim();
       for (const node of ENDPOINTS) {
         try {
           if (node.type === 'invidious') {
-            // Invidious supports /api/v1/channels/@handle directly
             const res = await fetch(`${node.base}/api/v1/channels/${encodeURIComponent(cleanHandle)}`);
             if (res.ok) {
               const data = await res.json();
@@ -1340,7 +1466,6 @@
               }
             }
           } else {
-            // Piped channel lookup via /channel/@handle
             const res = await fetch(`${node.base}/channel/${encodeURIComponent(cleanHandle)}`);
             if (res.ok) {
               const data = await res.json();
@@ -1360,12 +1485,9 @@
               }
             }
           }
-        } catch (_) {
-          // Try next endpoint
-        }
+        } catch (_) {}
       }
 
-      // Fallback: search for channel and grab first matching channel videos
       for (const node of ENDPOINTS) {
         try {
           if (node.type === 'invidious') {
@@ -1414,7 +1536,6 @@
         loadMoreBtn.classList.add('loading');
       }
 
-      // Handle channel lookup on initial load when query starts with @
       if (!isLoadMore && feedState.query.startsWith('@')) {
         setStatus('searchingHandle', feedState.query);
         const resolved = await resolveChannelHandle(feedState.query);
@@ -1432,7 +1553,6 @@
           loadMoreWrap.classList.toggle('visible', feedState.hasMore);
           return;
         }
-        // If direct channel resolve didn't return videos, fall back to search query
         feedState.mode = 'search';
       }
 
@@ -1511,9 +1631,7 @@
             loadMoreBtn.classList.remove('loading');
             return;
           }
-        } catch (_) {
-          // Try next endpoint
-        }
+        } catch (_) {}
       }
 
       loadMoreBtn.disabled = false;
@@ -1539,8 +1657,8 @@
         setStatus('loadedId', directId);
         loadNoCookieVideo({
           id: directId,
-          title: `YouTube Video (${directId})`,
-          channel: 'youtube-nocookie.com'
+          title: `Video (${directId})`,
+          channel: 'Viewer Studio'
         });
         return;
       }
@@ -1597,7 +1715,7 @@
       });
     }
 
-    // Comments Fetching & Rendering
+    // Comments Fetching & Rendering with Logos, SVG Likes & <br> support
     function updateCommentsHeading() {
       const base = I18N[currentLang].commentsTitle;
       commentsHeading.textContent =
@@ -1613,47 +1731,146 @@
           text: c.commentText || '',
           time: c.commentedTime || '',
           likes: c.likeCount || 0,
-          isOwner: Boolean(c.authorIsChannelOwner)
+          isOwner: Boolean(c.authorIsChannelOwner),
+          isVerified: Boolean(c.verified),
+          isPinned: Boolean(c.pinned),
+          isHearted: Boolean(c.hearted)
         }));
       }
 
       if (type === 'invidious') {
         const list = Array.isArray(raw) ? raw : raw.comments || [];
-        return list.map((c) => ({
-          author: c.author || 'User',
-          avatar: (c.authorThumbnails && c.authorThumbnails[0] && c.authorThumbnails[0].url) || '',
-          text: c.content || '',
-          time: c.publishedText || '',
-          likes: c.likeCount || 0,
-          isOwner: Boolean(c.authorIsChannelOwner)
-        }));
+        return list.map((c) => {
+          const thumbs = Array.isArray(c.authorThumbnails) ? c.authorThumbnails : [];
+          const bestThumb = thumbs[thumbs.length - 1]?.url || thumbs[0]?.url || '';
+          return {
+            author: c.author || 'User',
+            avatar: bestThumb,
+            text: c.contentHtml || c.content || '',
+            time: c.publishedText || '',
+            likes: c.likeCount || 0,
+            isOwner: Boolean(c.authorIsChannelOwner),
+            isVerified: Boolean(c.verified),
+            isPinned: Boolean(c.isPinned),
+            isHearted: Boolean(c.creatorHeart)
+          };
+        });
       }
 
       return [];
+    }
+
+    function getAvatarColor(name) {
+      const palette = ['#2563eb', '#7c3aed', '#db2777', '#059669', '#d97706', '#0891b2'];
+      let hash = 0;
+      for (let i = 0; i < name.length; i++) {
+        hash = name.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      return palette[Math.abs(hash) % palette.length];
     }
 
     function appendComments(items) {
       items.forEach((c) => {
         const el = document.createElement('div');
         el.className = 'comment-item';
-        const initial = (c.author[0] || 'U').toUpperCase();
+        const cleanAuthor = c.author.replace(/^@/, '');
+        const initial = (cleanAuthor[0] || 'U').toUpperCase();
+        const bgColor = getAvatarColor(c.author);
+
         el.innerHTML = `
-          <div class="comment-avatar">${initial}</div>
+          <div class="comment-avatar" style="background:${bgColor}"></div>
           <div class="comment-body">
+            ${
+              c.isPinned
+                ? `<div class="comment-pinned-tag">${SVG_PIN} <span>${I18N[currentLang].pinnedLabel}</span></div>`
+                : ''
+            }
             <div class="comment-author-line">
-              <span class="comment-author"></span>
-              ${c.isOwner ? '<span class="owner-badge">Creator</span>' : ''}
+              <span class="comment-author ${c.isOwner ? 'is-owner' : ''}"></span>
+              ${c.isVerified ? SVG_VERIFIED : ''}
               <span class="comment-time"></span>
             </div>
             <p class="comment-text"></p>
-            <div class="comment-meta-foot">
-              <span>👍 ${c.likes}</span>
+            <div class="comment-actions-row">
+              <button type="button" class="comment-action-btn like-toggle-btn" aria-label="Like">
+                ${SVG_THUMB_UP}
+                <span class="like-count-num">${formatCount(c.likes)}</span>
+              </button>
+              <button type="button" class="comment-action-btn dislike-toggle-btn" aria-label="Dislike">
+                ${SVG_THUMB_DOWN}
+              </button>
+              ${
+                c.isHearted
+                  ? `<span class="creator-heart-pill" title="Hearted by Creator">${SVG_HEART}</span>`
+                  : ''
+              }
             </div>
           </div>
         `;
-        el.querySelector('.comment-author').textContent = c.author;
+
+        // Render real profile logo with fallback to initial
+        const avatarBox = el.querySelector('.comment-avatar');
+        if (c.avatar) {
+          const img = document.createElement('img');
+          img.src = c.avatar;
+          img.alt = '';
+          img.loading = 'lazy';
+          img.referrerPolicy = 'no-referrer';
+          img.onerror = () => {
+            avatarBox.textContent = initial;
+          };
+          avatarBox.appendChild(img);
+        } else {
+          avatarBox.textContent = initial;
+        }
+
+        const authorEl = el.querySelector('.comment-author');
+        authorEl.textContent = c.author;
+        const searchAuthor = () => {
+          const handle = c.author.startsWith('@') ? c.author : `@${c.author}`;
+          searchInput.value = handle;
+          clearBtn.classList.add('visible');
+          runSearch(handle);
+        };
+        authorEl.addEventListener('click', searchAuthor);
+        avatarBox.addEventListener('click', searchAuthor);
+
         el.querySelector('.comment-time').textContent = c.time;
-        el.querySelector('.comment-text').textContent = c.text;
+
+        // Safe HTML with <br> support and clickable timestamp links
+        const textEl = el.querySelector('.comment-text');
+        textEl.innerHTML = formatSafeCommentHtml(c.text);
+        textEl.querySelectorAll('a.ts-link').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const sec = parseInt(link.dataset.seconds, 10) || 0;
+            loadNoCookieVideo(currentVideo, sec);
+          });
+        });
+
+        // Interactive SVG Like / Dislike toggle
+        const likeBtn = el.querySelector('.like-toggle-btn');
+        const dislikeBtn = el.querySelector('.dislike-toggle-btn');
+        const countSpan = el.querySelector('.like-count-num');
+        let liked = false;
+
+        likeBtn.addEventListener('click', () => {
+          liked = !liked;
+          likeBtn.classList.toggle('active', liked);
+          if (liked) dislikeBtn.classList.remove('active');
+          const nextCount = (Number(c.likes) || 0) + (liked ? 1 : 0);
+          countSpan.textContent = formatCount(nextCount);
+        });
+
+        dislikeBtn.addEventListener('click', () => {
+          const isDisliked = dislikeBtn.classList.toggle('active');
+          if (isDisliked && liked) {
+            liked = false;
+            likeBtn.classList.remove('active');
+            countSpan.textContent = formatCount(c.likes);
+          }
+        });
+
         commentsList.appendChild(el);
       });
     }
@@ -1777,7 +1994,7 @@
       }
     }
 
-    // Event bindings
+    // Event Listeners
     langButtons.forEach((btn) => {
       btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
     });
@@ -1814,7 +2031,7 @@
     favCurrentBtn.addEventListener('click', () => toggleSaveVideo(currentVideo));
 
     currentVideoChannel.addEventListener('click', () => {
-      if (currentVideo.channel && currentVideo.channel !== 'youtube-nocookie.com') {
+      if (currentVideo.channel && currentVideo.channel !== 'Viewer Studio') {
         const handle = currentVideo.channel.startsWith('@')
           ? currentVideo.channel
           : `@${currentVideo.channel}`;
@@ -1883,7 +2100,6 @@
       }
     });
 
-    // Load initial comments for default video
     loadCommentsForVideo(currentVideo.id, false);
   </script>
 </body>
