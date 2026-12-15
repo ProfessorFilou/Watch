@@ -1,9 +1,9 @@
-<html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Viewer — Watch, @Channels & Comments</title>
+  <title>Viewer — Watch, Shorts, @Channels & Comments</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -246,7 +246,13 @@
       min-width: 0;
     }
 
-    /* Video Player */
+    /* Video Player (Standard 16:9 + Shorts 9:16 Stage) */
+    .player-stage-outer {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
     .player-wrapper {
       position: relative;
       width: 100%;
@@ -254,11 +260,21 @@
       background: #000000;
       border-radius: 12px;
       overflow: hidden;
+      transition: width 0.2s, padding-bottom 0.2s;
     }
 
-    .yt-watch-grid.theater .player-wrapper {
+    .yt-watch-grid.theater .player-wrapper:not(.shorts-mode) {
       max-height: 78vh;
       padding-bottom: min(56.25%, 78vh);
+    }
+
+    .player-wrapper.shorts-mode {
+      width: min(390px, 100%);
+      aspect-ratio: 9 / 16;
+      padding-bottom: 0;
+      height: min(76vh, 690px);
+      border-radius: 16px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75);
     }
 
     .player-wrapper iframe {
@@ -275,6 +291,22 @@
       font-size: 20px;
       font-weight: 700;
       line-height: 1.35;
+    }
+
+    .shorts-pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 0, 0, 0.16);
+      color: #ff4e45;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 8px;
+      vertical-align: middle;
     }
 
     .action-bar {
@@ -369,7 +401,7 @@
       background: rgba(62, 166, 255, 0.16);
     }
 
-    /* Speed Buttons Box (Slider Removed) */
+    /* Speed Buttons Box */
     .speed-panel {
       margin-top: 12px;
       background: var(--yt-bg-chip);
@@ -700,6 +732,7 @@
 
     .search-type-bar {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
       margin-bottom: 10px;
       padding-bottom: 8px;
@@ -744,7 +777,7 @@
 
     .yt-watch-grid.theater .video-feed {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 16px;
     }
 
@@ -781,6 +814,13 @@
       flex-shrink: 0;
     }
 
+    .thumb-box.short-thumb {
+      width: 72px;
+      height: 112px;
+      margin: 0 48px;
+      border-radius: 10px;
+    }
+
     .channel-thumb-circle {
       border-radius: 50%;
       width: 84px;
@@ -793,6 +833,13 @@
       height: auto;
       padding-bottom: 56.25%;
       border-radius: 12px;
+    }
+
+    .yt-watch-grid.theater .thumb-box.short-thumb {
+      width: 175px;
+      height: 300px;
+      padding-bottom: 0;
+      margin: 0 auto;
     }
 
     .yt-watch-grid.theater .channel-thumb-circle {
@@ -822,6 +869,19 @@
       padding: 2px 5px;
       border-radius: 4px;
       font-variant-numeric: tabular-nums;
+    }
+
+    .short-badge {
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      background: var(--yt-red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
+      letter-spacing: 0.3px;
     }
 
     .row-info {
@@ -981,6 +1041,11 @@
         width: 144px;
         height: 81px;
       }
+      .thumb-box.short-thumb {
+        width: 56px;
+        height: 88px;
+        margin: 0 44px;
+      }
     }
   </style>
 </head>
@@ -1003,7 +1068,7 @@
             id="searchInput"
             class="yt-search-input"
             data-i18n-placeholder="searchPlaceholder"
-            placeholder="Search, @handle, or paste URL / ID"
+            placeholder="Search, @handle, Shorts URL, or ID"
             autocomplete="off"
             required
           />
@@ -1038,16 +1103,18 @@
   <!-- Main Two-Column Watch Grid -->
   <div class="yt-watch-grid" id="watchGrid">
     <main class="primary-column">
-      <!-- Embed Player -->
-      <div class="player-wrapper">
-        <iframe
-          id="nocookieFrame"
-          src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?enablejsapi=1&rel=0&modestbranding=1&playsinline=1"
-          title="Viewer Embedded Player"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen
-        ></iframe>
+      <!-- Embed Player Stage (Supports 16:9 & 9:16 Shorts) -->
+      <div class="player-stage-outer">
+        <div class="player-wrapper" id="playerWrapper">
+          <iframe
+            id="nocookieFrame"
+            src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?enablejsapi=1&rel=0&modestbranding=1&playsinline=1"
+            title="Viewer Embedded Player"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
       </div>
 
       <!-- Title & Channel Actions -->
@@ -1063,6 +1130,13 @@
         </div>
 
         <div class="pill-actions">
+          <button type="button" class="yt-pill" id="shortsViewBtn" title="Toggle Shorts 9:16 framing">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17.77,10.32l-1.2-0.5L18,9.06c1.84-0.96,2.53-3.23,1.56-5.06s-3.24-2.53-5.07-1.56L6,6.94 c-1.29,0.68-2.07,2.04-2,3.49c0.07,1.42,0.93,2.67,2.22,3.25l1.2,0.5L6,14.94c-1.84,0.96-2.53,3.23-1.56,5.06 c0.97,1.83,3.24,2.53,5.07,1.56l8.5-4.5c1.29-0.68,2.06-2.04,1.99-3.49C19.92,12.15,19.06,10.9,17.77,10.32z M10,14.65v-5.3L15,12 L10,14.65z"/>
+            </svg>
+            <span data-i18n="shortsBtn">Shorts</span>
+          </button>
+
           <button type="button" class="yt-pill" id="favCurrentBtn">
             <span class="pill-icon" id="favIconSlot"></span>
             <span id="favLabelSlot" data-i18n="saveBtn">Save</span>
@@ -1152,19 +1226,20 @@
         <button type="button" class="filter-chip active" data-tab="search" data-i18n="tabResults">Results</button>
         <button type="button" class="filter-chip" data-tab="saved" data-i18n="tabSaved">Saved</button>
         <button type="button" class="filter-chip" data-tab="history" data-i18n="tabHistory">History</button>
+        <button type="button" class="filter-chip" data-quick="#shorts">Shorts</button>
         <button type="button" class="filter-chip" data-quick="@Kurzgesagt">@Kurzgesagt</button>
-        <button type="button" class="filter-chip" data-quick="@MrBeast">@MrBeast</button>
         <button type="button" class="filter-chip" data-quick="lofi hip hop radio">Lofi</button>
       </div>
 
       <div class="search-type-bar" id="searchTypeBar" role="group" aria-label="Filter search results">
         <button type="button" class="filter-chip active" data-search-type="all" data-i18n="filterAll">All</button>
         <button type="button" class="filter-chip" data-search-type="video" data-i18n="filterVideos">Videos</button>
+        <button type="button" class="filter-chip" data-search-type="shorts" data-i18n="filterShorts">Shorts</button>
         <button type="button" class="filter-chip" data-search-type="channel" data-i18n="filterChannels">Channels</button>
       </div>
 
       <div class="feed-status" id="statusText" data-i18n="readyStatus">
-        Search videos or @channels above, or pick a filter chip.
+        Search videos, Shorts, or @channels above, or pick a chip.
       </div>
 
       <div class="video-feed" id="resultsGrid"></div>
@@ -1183,9 +1258,10 @@
   <script>
     const I18N = {
       en: {
-        pageTitle: 'Viewer — Watch, @Channels & Comments',
-        searchPlaceholder: 'Search, @handle, or paste URL / ID',
+        pageTitle: 'Viewer — Watch, Shorts, @Channels & Comments',
+        searchPlaceholder: 'Search, @handle, Shorts URL, or ID',
         privacySub: 'Privacy-Enhanced Embed',
+        shortsBtn: 'Shorts',
         saveBtn: 'Save',
         savedBtn: 'Saved',
         loopBtn: 'Loop',
@@ -1205,9 +1281,10 @@
         tabHistory: 'History',
         filterAll: 'All',
         filterVideos: 'Videos',
+        filterShorts: 'Shorts',
         filterChannels: 'Channels',
         loadMore: 'Show more',
-        readyStatus: 'Search videos or @channels above, or pick a filter chip.',
+        readyStatus: 'Search videos, Shorts, or @channels above, or pick a chip.',
         searching: (q) => `Searching for “${q}”...`,
         searchingHandle: (h) => `Loading channel ${h}...`,
         channelLoaded: (name, count) => `${count} videos from ${name}`,
@@ -1219,12 +1296,15 @@
         copiedMsg: 'Copied embed link!',
         loopOn: 'Loop enabled',
         loopOff: 'Loop disabled',
-        searchFallback: 'Public search/channel servers are busy. Paste any video URL or 11-char ID above.'
+        shortsOn: 'Shorts 9:16 vertical mode ON',
+        shortsOff: 'Standard 16:9 mode ON',
+        searchFallback: 'Public search/channel servers are busy. Paste any video or Shorts URL / ID above.'
       },
       de: {
-        pageTitle: 'Viewer — Videos, @Kanäle & Kommentare',
-        searchPlaceholder: 'Suchen, @Kanal oder URL / ID einfügen',
+        pageTitle: 'Viewer — Videos, Shorts, @Kanäle & Kommentare',
+        searchPlaceholder: 'Suchen, @Kanal, Shorts-URL oder ID',
         privacySub: 'Datenschutz-Embed',
+        shortsBtn: 'Shorts',
         saveBtn: 'Speichern',
         savedBtn: 'Gespeichert',
         loopBtn: 'Schleife',
@@ -1244,9 +1324,10 @@
         tabHistory: 'Verlauf',
         filterAll: 'Alle',
         filterVideos: 'Videos',
+        filterShorts: 'Shorts',
         filterChannels: 'Kanäle',
         loadMore: 'Mehr anzeigen',
-        readyStatus: 'Oben nach Videos oder @Kanälen suchen oder Filter wählen.',
+        readyStatus: 'Oben nach Videos, Shorts oder @Kanälen suchen oder Chip wählen.',
         searching: (q) => `Suche nach „${q}“...`,
         searchingHandle: (h) => `Lade Kanal ${h}...`,
         channelLoaded: (name, count) => `${count} Videos von ${name}`,
@@ -1258,7 +1339,9 @@
         copiedMsg: 'Embed-Link kopiert!',
         loopOn: 'Endlosschleife aktiv',
         loopOff: 'Endlosschleife aus',
-        searchFallback: 'Öffentliche API-Server sind ausgelastet. Füge direkt eine Video-URL oder 11-stellige ID ein.'
+        shortsOn: 'Shorts 9:16 Hochformat AN',
+        shortsOff: 'Standard 16:9 Format AN',
+        searchFallback: 'Öffentliche API-Server sind ausgelastet. Füge direkt eine Video- oder Shorts-URL / ID ein.'
       }
     };
 
@@ -1285,13 +1368,15 @@
     let currentLang = 'en';
     let targetSpeed = 1.0;
     let activeTab = 'search';
-    let searchTypeFilter = 'all'; // 'all' | 'video' | 'channel'
+    let searchTypeFilter = 'all'; // 'all' | 'video' | 'shorts' | 'channel'
     let commentSortOrder = 'top'; // 'top' | 'new'
     let isLooping = false;
+    let isShortsStage = false;
     let currentVideo = {
       id: 'dQw4w9WgXcQ',
       title: 'Embedded Video Player',
-      channel: 'Viewer Studio'
+      channel: 'Viewer Studio',
+      isShort: false
     };
 
     let searchResults = [];
@@ -1321,6 +1406,7 @@
     let lastStatus = { key: 'readyStatus', args: [] };
 
     const watchGrid = document.getElementById('watchGrid');
+    const playerWrapper = document.getElementById('playerWrapper');
     const iframe = document.getElementById('nocookieFrame');
     const currentVideoTitle = document.getElementById('currentVideoTitle');
     const currentVideoChannel = document.getElementById('currentVideoChannel');
@@ -1335,6 +1421,7 @@
     const resultsGrid = document.getElementById('resultsGrid');
     const loadMoreWrap = document.getElementById('loadMoreWrap');
     const loadMoreBtn = document.getElementById('loadMoreBtn');
+    const shortsViewBtn = document.getElementById('shortsViewBtn');
     const favCurrentBtn = document.getElementById('favCurrentBtn');
     const favIconSlot = document.getElementById('favIconSlot');
     const favLabelSlot = document.getElementById('favLabelSlot');
@@ -1391,9 +1478,27 @@
         }
       });
 
+      renderVideoTitle();
       updateFavCurrentBtn();
       updateCommentsHeading();
       setStatus(lastStatus.key, ...lastStatus.args);
+    }
+
+    function renderVideoTitle() {
+      currentVideoTitle.innerHTML = '';
+      if (currentVideo.isShort) {
+        const tag = document.createElement('span');
+        tag.className = 'shorts-pill-tag';
+        tag.textContent = 'Shorts';
+        currentVideoTitle.appendChild(tag);
+      }
+      currentVideoTitle.appendChild(document.createTextNode(currentVideo.title));
+    }
+
+    function applyShortsStage(enabled) {
+      isShortsStage = Boolean(enabled);
+      playerWrapper.classList.toggle('shorts-mode', isShortsStage);
+      shortsViewBtn.classList.toggle('active', isShortsStage);
     }
 
     function postToEmbed(func, args = []) {
@@ -1451,20 +1556,24 @@
     }
 
     function loadNoCookieVideo(videoObj, startSeconds = 0) {
+      const isShort = Boolean(videoObj.isShort);
       currentVideo = {
         id: videoObj.id,
         title: videoObj.title || `Video (${videoObj.id})`,
         channel: videoObj.channel || 'Viewer Studio',
-        duration: videoObj.duration || 0
+        duration: videoObj.duration || 0,
+        isShort
       };
 
-      currentVideoTitle.textContent = currentVideo.title;
+      applyShortsStage(isShort);
+      renderVideoTitle();
       currentVideoChannel.textContent = currentVideo.channel;
       channelAvatar.textContent = (currentVideo.channel.replace(/^@/, '')[0] || 'V').toUpperCase();
       updateFavCurrentBtn();
       recordHistory(currentVideo);
 
-      const loopParams = isLooping ? `&loop=1&playlist=${encodeURIComponent(currentVideo.id)}` : '';
+      const shouldLoop = isLooping || isShort;
+      const loopParams = shouldLoop ? `&loop=1&playlist=${encodeURIComponent(currentVideo.id)}` : '';
       const startParam = startSeconds > 0 ? `&start=${Math.floor(startSeconds)}` : '';
       iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
         currentVideo.id
@@ -1484,13 +1593,25 @@
       });
     }
 
-    function parseVideoId(input) {
-      const match = input.match(
-        /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtube-nocookie\.com\/embed\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+    function parseVideoInput(input) {
+      const trimmed = input.trim();
+      const shortMatch = trimmed.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/i);
+      if (shortMatch) return { id: shortMatch[1], isShort: true };
+
+      const generalMatch = trimmed.match(
+        /(?:youtube\.com\/(?:watch\?v=|embed\/)|youtube-nocookie\.com\/embed\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/
       );
-      if (match) return match[1];
-      if (/^[a-zA-Z0-9_-]{11}$/.test(input.trim())) return input.trim();
+      if (generalMatch) return { id: generalMatch[1], isShort: false };
+
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return { id: trimmed, isShort: false };
       return null;
+    }
+
+    function isShortItem(item, durationSec, titleStr, urlStr) {
+      if (item.isShort) return true;
+      if (urlStr && urlStr.includes('/shorts/')) return true;
+      if (durationSec > 0 && durationSec <= 62 && /#shorts?\b/i.test(titleStr || '')) return true;
+      return false;
     }
 
     function formatTime(sec) {
@@ -1538,7 +1659,7 @@
         const list = Array.isArray(raw) ? raw : raw.items || raw.relatedStreams || [];
         for (const item of list) {
           if (item.type === 'channel') {
-            if (allowedKind === 'video') continue;
+            if (allowedKind && allowedKind !== 'channel') continue;
             const handle = item.url?.startsWith('/@')
               ? item.url.slice(1)
               : item.name || item.uploaderName || '';
@@ -1547,47 +1668,57 @@
               id: item.url || handle,
               handle: handle.startsWith('@') ? handle : `@${handle}`,
               title: item.name || handle,
-              channel: item.subscribers > 0 ? `${formatCount(item.subscribers)} subs` : 'Channel',
-              avatar: item.thumbnail || ''
+              channel: item.subscribers > 0 ? `${formatCount(item.subscribers)} subs` : 'Channel'
             });
           } else if (!item.type || item.type === 'stream') {
+            const vid = item.url?.includes('/watch?v=')
+              ? item.url.split('v=')[1]?.split('&')[0]
+              : item.url?.includes('/shorts/')
+              ? item.url.split('/shorts/')[1]?.split('?')[0]
+              : null;
+            if (!vid) continue;
+            const dur = item.duration || item.lengthSeconds || 0;
+            const shortFlag = isShortItem(item, dur, item.title, item.url);
             if (allowedKind === 'channel') continue;
-            const vid = item.url?.includes('/watch?v=') ? item.url.split('v=')[1]?.split('&')[0] : null;
-            if (vid) {
-              itemsOut.push({
-                kind: 'video',
-                id: vid,
-                title: item.title || '',
-                channel: item.uploaderName || item.author || '',
-                duration: item.duration || item.lengthSeconds || 0
-              });
-            }
+            if (allowedKind === 'shorts' && !shortFlag) continue;
+            if (allowedKind === 'video' && shortFlag) continue;
+
+            itemsOut.push({
+              kind: 'video',
+              isShort: shortFlag,
+              id: vid,
+              title: item.title || '',
+              channel: item.uploaderName || item.author || '',
+              duration: dur
+            });
           }
         }
       } else if (type === 'invidious') {
         const list = Array.isArray(raw) ? raw : raw.videos || raw.latestVideos || [];
         for (const item of list) {
           if (item.type === 'channel' && item.authorId) {
-            if (allowedKind === 'video') continue;
-            const thumb = Array.isArray(item.authorThumbnails)
-              ? item.authorThumbnails[item.authorThumbnails.length - 1]?.url || ''
-              : '';
+            if (allowedKind && allowedKind !== 'channel') continue;
             itemsOut.push({
               kind: 'channel',
               id: item.authorId,
               handle: `@${item.author}`,
               title: item.author,
-              channel: item.subCount > 0 ? `${formatCount(item.subCount)} subs` : 'Channel',
-              avatar: thumb
+              channel: item.subCount > 0 ? `${formatCount(item.subCount)} subs` : 'Channel'
             });
           } else if ((!item.type || item.type === 'video') && item.videoId) {
+            const dur = item.lengthSeconds || 0;
+            const shortFlag = isShortItem(item, dur, item.title, '');
             if (allowedKind === 'channel') continue;
+            if (allowedKind === 'shorts' && !shortFlag) continue;
+            if (allowedKind === 'video' && shortFlag) continue;
+
             itemsOut.push({
               kind: 'video',
+              isShort: shortFlag,
               id: item.videoId,
               title: item.title || '',
               channel: item.author || '',
-              duration: item.lengthSeconds || 0
+              duration: dur
             });
           }
         }
@@ -1685,10 +1816,14 @@
       }
 
       const startIdx = isLoadMore ? feedState.endpointIndex : 0;
+      const effectiveQuery =
+        searchTypeFilter === 'shorts' && !feedState.query.toLowerCase().includes('short')
+          ? `${feedState.query} #shorts`
+          : feedState.query;
+
       const pipedFilter =
-        searchTypeFilter === 'channel' ? 'channels' : searchTypeFilter === 'video' ? 'videos' : 'all';
-      const invType =
-        searchTypeFilter === 'channel' ? 'channel' : searchTypeFilter === 'video' ? 'video' : 'all';
+        searchTypeFilter === 'channel' ? 'channels' : searchTypeFilter === 'channel' ? 'channels' : 'videos';
+      const invType = searchTypeFilter === 'channel' ? 'channel' : 'video';
 
       for (let i = startIdx; i < ENDPOINTS.length; i++) {
         const node = ENDPOINTS[i];
@@ -1713,12 +1848,12 @@
                 isLoadMore && feedState.nextpage
                   ? `${node.base}/nextpage/search?nextpage=${encodeURIComponent(
                       feedState.nextpage
-                    )}&q=${encodeURIComponent(feedState.query)}&filter=${pipedFilter}`
-                  : `${node.base}/search?q=${encodeURIComponent(feedState.query)}&filter=${pipedFilter}`;
+                    )}&q=${encodeURIComponent(effectiveQuery)}&filter=${pipedFilter}`
+                  : `${node.base}/search?q=${encodeURIComponent(effectiveQuery)}&filter=${pipedFilter}`;
             } else {
               const pageNum = isLoadMore ? feedState.page + 1 : 1;
               url = `${node.base}/api/v1/search?type=${invType}&q=${encodeURIComponent(
-                feedState.query
+                effectiveQuery
               )}&page=${pageNum}`;
             }
           }
@@ -1749,7 +1884,7 @@
             } else {
               feedState.continuation = json.continuation || null;
               feedState.page = isLoadMore ? feedState.page + 1 : 1;
-              feedState.hasMore = Boolean(json.continuation) || newItems.length >= 8;
+              feedState.hasMore = Boolean(json.continuation) || newItems.length >= 6;
             }
 
             const existingIds = new Set(searchResults.map((v) => `${v.kind}:${v.id}`));
@@ -1788,13 +1923,14 @@
 
       switchTab('search', false);
 
-      const directId = parseVideoId(q);
-      if (directId) {
-        setStatus('loadedId', directId);
+      const parsedMedia = parseVideoInput(q);
+      if (parsedMedia) {
+        setStatus('loadedId', parsedMedia.id);
         loadNoCookieVideo({
-          id: directId,
-          title: `Video (${directId})`,
-          channel: 'Viewer Studio'
+          id: parsedMedia.id,
+          title: parsedMedia.isShort ? `Short (${parsedMedia.id})` : `Video (${parsedMedia.id})`,
+          channel: 'Viewer Studio',
+          isShort: parsedMedia.isShort
         });
         return;
       }
@@ -1835,9 +1971,11 @@
         }
 
         const saved = isSaved(item.id);
+        const shortClass = item.isShort ? 'short-thumb' : '';
         row.innerHTML = `
-          <div class="thumb-box">
+          <div class="thumb-box ${shortClass}">
             <img src="https://i.ytimg.com/vi/${item.id}/mqdefault.jpg" alt="" loading="lazy" />
+            ${item.isShort ? `<span class="short-badge">SHORTS</span>` : ''}
             <span class="dur-badge">${formatTime(item.duration)}</span>
           </div>
           <div class="row-info">
@@ -2203,6 +2341,11 @@
         document.querySelectorAll('.filter-chip[data-search-type]').forEach((c) => {
           c.classList.toggle('active', c === chip);
         });
+        if (searchTypeFilter === 'shorts' && !feedState.query) {
+          feedState.query = '#shorts';
+          searchInput.value = '#shorts';
+          clearBtn.classList.add('visible');
+        }
         if (feedState.query) {
           feedState.mode = 'search';
           fetchFeedPage(false);
@@ -2223,6 +2366,12 @@
 
     presetButtons.forEach((btn) => {
       btn.addEventListener('click', () => setPlaybackSpeed(btn.dataset.speed));
+    });
+
+    shortsViewBtn.addEventListener('click', () => {
+      const nextShorts = !isShortsStage;
+      applyShortsStage(nextShorts);
+      showToast(nextShorts ? I18N[currentLang].shortsOn : I18N[currentLang].shortsOff);
     });
 
     favCurrentBtn.addEventListener('click', () => toggleSaveVideo(currentVideo));
@@ -2252,7 +2401,9 @@
     });
 
     copyLinkBtn.addEventListener('click', async () => {
-      const url = `https://www.youtube-nocookie.com/embed/${currentVideo.id}`;
+      const url = currentVideo.isShort
+        ? `https://www.youtube-nocookie.com/embed/${currentVideo.id}`
+        : `https://www.youtube-nocookie.com/embed/${currentVideo.id}`;
       try {
         await navigator.clipboard.writeText(url);
         showToast(I18N[currentLang].copiedMsg);
@@ -2270,6 +2421,12 @@
         const q = chip.dataset.quick;
         searchInput.value = q;
         clearBtn.classList.add('visible');
+        if (q === '#shorts') {
+          searchTypeFilter = 'shorts';
+          document.querySelectorAll('.filter-chip[data-search-type]').forEach((c) => {
+            c.classList.toggle('active', c.dataset.searchType === 'shorts');
+          });
+        }
         runSearch(q);
       });
     });
