@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Viewer — Watch, Shorts, @Channels & Comments</title>
+  <title>Viewer — Startpage, Watch, Shorts & Comments</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -227,18 +227,155 @@
       color: #0f0f0f;
     }
 
-    /* Two-Column Watch Grid */
+    /* YouTube-Style Startpage View */
+    .startpage-view {
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    .startpage-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .startpage-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .startpage-brand .yt-play-badge {
+      width: 38px;
+      height: 27px;
+      border-radius: 8px;
+    }
+
+    .startpage-brand .yt-play-badge svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .startpage-brand span {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+    }
+
+    .startpage-search-wrap {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .startpage-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .startpage-status {
+      font-size: 14px;
+      color: var(--yt-text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .startpage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 24px 16px;
+    }
+
+    .home-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      border-radius: 12px;
+      transition: transform 0.14s ease;
+    }
+
+    .home-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .home-thumb {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #181818;
+    }
+
+    .home-card.is-short-card .home-thumb {
+      padding-bottom: 145%;
+      max-width: 240px;
+      margin: 0 auto;
+    }
+
+    .home-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .home-meta {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .home-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .home-title {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--yt-text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .home-channel {
+      font-size: 13px;
+      color: var(--yt-text-secondary);
+    }
+
+    .home-channel:hover {
+      color: var(--yt-blue);
+    }
+
+    /* Watch Grid View */
     .yt-watch-grid {
+      display: none;
       max-width: 1720px;
       margin: 0 auto;
       padding: 20px 24px 64px;
-      display: grid;
       grid-template-columns: minmax(0, 1fr) 416px;
       gap: 24px;
       align-items: start;
     }
 
-    .yt-watch-grid.theater {
+    .yt-watch-grid.active-view {
+      display: grid;
+    }
+
+    .yt-watch-grid.active-view.theater {
       grid-template-columns: 1fr;
     }
 
@@ -1024,7 +1161,7 @@
     }
 
     @media (max-width: 1024px) {
-      .yt-watch-grid {
+      .yt-watch-grid.active-view {
         grid-template-columns: 1fr;
         padding: 14px 16px 48px;
       }
@@ -1100,7 +1237,56 @@
     </div>
   </header>
 
-  <!-- Main Two-Column Watch Grid -->
+  <!-- YouTube-Style Startpage View -->
+  <section class="startpage-view" id="startpageView">
+    <div class="startpage-hero">
+      <div class="startpage-brand">
+        <div class="yt-play-badge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <span>Viewer</span>
+      </div>
+
+      <div class="startpage-search-wrap">
+        <form class="yt-search-form" id="startpageSearchForm">
+          <div class="yt-search-box">
+            <input
+              type="text"
+              id="startpageSearchInput"
+              class="yt-search-input"
+              data-i18n-placeholder="searchPlaceholder"
+              placeholder="Search, @handle, Shorts URL, or ID"
+              autocomplete="off"
+              required
+            />
+            <button type="button" class="yt-clear-btn" id="startpageClearBtn" aria-label="Clear">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.7,12l6.6,6.6l-0.7,0.7L12,12.7l-6.6,6.6l-0.7-0.7l6.6-6.6L4.6,5.4l0.7-0.7l6.6,6.6l6.6-6.6l0.7,0.7L12.7,12z"/>
+              </svg>
+            </button>
+          </div>
+          <button type="submit" class="yt-search-btn" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.87,20.17l-5.59-5.59C16.35,13.35,17,11.75,17,10c0-3.87-3.13-7-7-7s-7,3.13-7,7s3.13,7,7,7c1.75,0,3.35-0.65,4.58-1.71 l5.59,5.59L20.87,20.17z M10,16c-3.31,0-6-2.69-6-6s2.69-6,6-6s6,2.69,6,6S13.31,16,10,16z"/>
+            </svg>
+          </button>
+        </form>
+
+        <div class="startpage-chips" id="startpageChips">
+          <button type="button" class="filter-chip active" data-home-query="trending music" data-i18n="chipTrending">Trending</button>
+          <button type="button" class="filter-chip" data-home-query="#shorts" data-home-short="true" data-i18n="filterShorts">Shorts</button>
+          <button type="button" class="filter-chip" data-home-query="@Kurzgesagt">@Kurzgesagt</button>
+          <button type="button" class="filter-chip" data-home-query="lofi hip hop radio">Lofi</button>
+          <button type="button" class="filter-chip" data-home-query="science documentary" data-i18n="chipScience">Science</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="startpage-status" id="startpageStatus" data-i18n="startpageLoading">Loading videos...</div>
+    <div class="startpage-grid" id="startpageGrid"></div>
+  </section>
+
+  <!-- Main Two-Column Watch Grid View -->
   <div class="yt-watch-grid" id="watchGrid">
     <main class="primary-column">
       <!-- Embed Player Stage (Supports 16:9 & 9:16 Shorts) -->
@@ -1258,7 +1444,7 @@
   <script>
     const I18N = {
       en: {
-        pageTitle: 'Viewer — Watch, Shorts, @Channels & Comments',
+        pageTitle: 'Viewer — Startpage, Watch, Shorts & Comments',
         searchPlaceholder: 'Search, @handle, Shorts URL, or ID',
         privacySub: 'Privacy-Enhanced Embed',
         shortsBtn: 'Shorts',
@@ -1283,6 +1469,11 @@
         filterVideos: 'Videos',
         filterShorts: 'Shorts',
         filterChannels: 'Channels',
+        chipTrending: 'Trending',
+        chipScience: 'Science',
+        startpageLoading: 'Discovering videos...',
+        startpageReady: (n, q) => `${n} picks for “${q}” — click any to watch`,
+        startpageFallback: 'Search anything above or click a topic chip to load videos.',
         loadMore: 'Show more',
         readyStatus: 'Search videos, Shorts, or @channels above, or pick a chip.',
         searching: (q) => `Searching for “${q}”...`,
@@ -1301,7 +1492,7 @@
         searchFallback: 'Public search/channel servers are busy. Paste any video or Shorts URL / ID above.'
       },
       de: {
-        pageTitle: 'Viewer — Videos, Shorts, @Kanäle & Kommentare',
+        pageTitle: 'Viewer — Startseite, Videos, Shorts & Kommentare',
         searchPlaceholder: 'Suchen, @Kanal, Shorts-URL oder ID',
         privacySub: 'Datenschutz-Embed',
         shortsBtn: 'Shorts',
@@ -1326,6 +1517,11 @@
         filterVideos: 'Videos',
         filterShorts: 'Shorts',
         filterChannels: 'Kanäle',
+        chipTrending: 'Trends',
+        chipScience: 'Wissen',
+        startpageLoading: 'Lade Vorschläge...',
+        startpageReady: (n, q) => `${n} Vorschläge für „${q}“ — zum Abspielen klicken`,
+        startpageFallback: 'Suche oben nach einem Thema oder klicke auf einen Chip.',
         loadMore: 'Mehr anzeigen',
         readyStatus: 'Oben nach Videos, Shorts oder @Kanälen suchen oder Chip wählen.',
         searching: (q) => `Suche nach „${q}“...`,
@@ -1366,6 +1562,7 @@
     const SVG_VERIFIED = `<svg class="verified-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2C6.5,2,2,6.5,2,12c0,5.5,4.5,10,10,10s10-4.5,10-10C22,6.5,17.5,2,12,2z M9.8,17.3l-4.2-4.1L7,11.8l2.8,2.7L17,7.4 l1.4,1.4L9.8,17.3z"/></svg>`;
 
     let currentLang = 'en';
+    let viewMode = 'startpage'; // 'startpage' | 'watch'
     let targetSpeed = 1.0;
     let activeTab = 'search';
     let searchTypeFilter = 'all'; // 'all' | 'video' | 'shorts' | 'channel'
@@ -1404,6 +1601,13 @@
     let savedVideos = JSON.parse(localStorage.getItem('viewer_saved') || '[]');
     let historyVideos = JSON.parse(localStorage.getItem('viewer_history') || '[]');
     let lastStatus = { key: 'readyStatus', args: [] };
+
+    const startpageView = document.getElementById('startpageView');
+    const startpageSearchForm = document.getElementById('startpageSearchForm');
+    const startpageSearchInput = document.getElementById('startpageSearchInput');
+    const startpageClearBtn = document.getElementById('startpageClearBtn');
+    const startpageStatus = document.getElementById('startpageStatus');
+    const startpageGrid = document.getElementById('startpageGrid');
 
     const watchGrid = document.getElementById('watchGrid');
     const playerWrapper = document.getElementById('playerWrapper');
@@ -1447,6 +1651,13 @@
       toastEl.classList.add('show');
       clearTimeout(toastEl._timer);
       toastEl._timer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      const isWatch = mode === 'watch';
+      startpageView.style.display = isWatch ? 'none' : 'block';
+      watchGrid.classList.toggle('active-view', isWatch);
     }
 
     function setStatus(key, ...args) {
@@ -1556,6 +1767,8 @@
     }
 
     function loadNoCookieVideo(videoObj, startSeconds = 0) {
+      setViewMode('watch');
+
       const isShort = Boolean(videoObj.isShort);
       currentVideo = {
         id: videoObj.id,
@@ -1727,6 +1940,63 @@
       return itemsOut;
     }
 
+    async function loadStartpageFeed(query = 'trending music', shortsOnly = false) {
+      startpageStatus.textContent = I18N[currentLang].startpageLoading;
+      startpageGrid.innerHTML = '';
+      const q = shortsOnly ? `${query} #shorts` : query;
+
+      for (const node of ENDPOINTS) {
+        try {
+          const url =
+            node.type === 'piped'
+              ? `${node.base}/search?q=${encodeURIComponent(q)}&filter=videos`
+              : `${node.base}/api/v1/search?type=video&q=${encodeURIComponent(q)}&page=1`;
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const json = await res.json();
+          const items = normalizeSearchItems(json.videos || json, node.type, shortsOnly ? 'shorts' : null);
+
+          if (items.length > 0) {
+            startpageStatus.textContent = I18N[currentLang].startpageReady(items.length, query);
+            items.slice(0, 12).forEach((v) => {
+              const card = document.createElement('div');
+              card.className = `home-card ${v.isShort ? 'is-short-card' : ''}`;
+              card.innerHTML = `
+                <div class="home-thumb">
+                  <img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy" />
+                  ${v.isShort ? `<span class="short-badge">SHORTS</span>` : ''}
+                  <span class="dur-badge">${formatTime(v.duration)}</span>
+                </div>
+                <div class="home-meta">
+                  <div class="home-text">
+                    <h3 class="home-title"></h3>
+                    <div class="home-channel"></div>
+                  </div>
+                </div>
+              `;
+              card.querySelector('.home-title').textContent = v.title;
+              const ch = card.querySelector('.home-channel');
+              ch.textContent = v.channel;
+              ch.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (v.channel) {
+                  const handle = v.channel.startsWith('@') ? v.channel : `@${v.channel}`;
+                  searchInput.value = handle;
+                  clearBtn.classList.add('visible');
+                  runSearch(handle);
+                }
+              });
+              card.addEventListener('click', () => loadNoCookieVideo(v));
+              startpageGrid.appendChild(card);
+            });
+            return;
+          }
+        } catch (_) {}
+      }
+
+      startpageStatus.textContent = I18N[currentLang].startpageFallback;
+    }
+
     async function resolveChannelHandle(handleQuery) {
       const cleanHandle = handleQuery.trim();
       for (const node of ENDPOINTS) {
@@ -1821,8 +2091,7 @@
           ? `${feedState.query} #shorts`
           : feedState.query;
 
-      const pipedFilter =
-        searchTypeFilter === 'channel' ? 'channels' : searchTypeFilter === 'channel' ? 'channels' : 'videos';
+      const pipedFilter = searchTypeFilter === 'channel' ? 'channels' : 'videos';
       const invType = searchTypeFilter === 'channel' ? 'channel' : 'video';
 
       for (let i = startIdx; i < ENDPOINTS.length; i++) {
@@ -1921,10 +2190,14 @@
       const q = rawQuery.trim();
       if (!q) return;
 
-      switchTab('search', false);
+      searchInput.value = q;
+      startpageSearchInput.value = q;
+      clearBtn.classList.add('visible');
+      startpageClearBtn.classList.add('visible');
 
       const parsedMedia = parseVideoInput(q);
       if (parsedMedia) {
+        setViewMode('watch');
         setStatus('loadedId', parsedMedia.id);
         loadNoCookieVideo({
           id: parsedMedia.id,
@@ -1935,6 +2208,8 @@
         return;
       }
 
+      setViewMode('watch');
+      switchTab('search', false);
       feedState.mode = q.startsWith('@') ? 'channel' : 'search';
       feedState.query = q;
       fetchFeedPage(false);
@@ -1962,8 +2237,6 @@
           row.querySelector('.row-title').textContent = item.title;
           row.querySelector('.row-channel').textContent = `${item.handle} • ${item.channel}`;
           row.addEventListener('click', () => {
-            searchInput.value = item.handle;
-            clearBtn.classList.add('visible');
             runSearch(item.handle);
           });
           resultsGrid.appendChild(row);
@@ -1995,8 +2268,6 @@
           e.stopPropagation();
           if (item.channel) {
             const handle = item.channel.startsWith('@') ? item.channel : `@${item.channel}`;
-            searchInput.value = handle;
-            clearBtn.classList.add('visible');
             runSearch(handle);
           }
         });
@@ -2140,8 +2411,6 @@
         authorEl.textContent = c.author;
         const searchAuthor = () => {
           const handle = c.author.startsWith('@') ? c.author : `@${c.author}`;
-          searchInput.value = handle;
-          clearBtn.classList.add('visible');
           runSearch(handle);
         };
         authorEl.addEventListener('click', searchAuthor);
@@ -2322,17 +2591,49 @@
 
     searchInput.addEventListener('input', () => {
       clearBtn.classList.toggle('visible', searchInput.value.length > 0);
+      startpageSearchInput.value = searchInput.value;
+      startpageClearBtn.classList.toggle('visible', searchInput.value.length > 0);
+    });
+
+    startpageSearchInput.addEventListener('input', () => {
+      startpageClearBtn.classList.toggle('visible', startpageSearchInput.value.length > 0);
+      searchInput.value = startpageSearchInput.value;
+      clearBtn.classList.toggle('visible', startpageSearchInput.value.length > 0);
     });
 
     clearBtn.addEventListener('click', () => {
       searchInput.value = '';
+      startpageSearchInput.value = '';
       clearBtn.classList.remove('visible');
+      startpageClearBtn.classList.remove('visible');
       searchInput.focus();
+    });
+
+    startpageClearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      startpageSearchInput.value = '';
+      clearBtn.classList.remove('visible');
+      startpageClearBtn.classList.remove('visible');
+      startpageSearchInput.focus();
     });
 
     searchForm.addEventListener('submit', (e) => {
       e.preventDefault();
       runSearch(searchInput.value);
+    });
+
+    startpageSearchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSearch(startpageSearchInput.value);
+    });
+
+    document.querySelectorAll('#startpageChips .filter-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#startpageChips .filter-chip').forEach((c) => {
+          c.classList.toggle('active', c === chip);
+        });
+        loadStartpageFeed(chip.dataset.homeQuery, chip.dataset.homeShort === 'true');
+      });
     });
 
     document.querySelectorAll('.filter-chip[data-search-type]').forEach((chip) => {
@@ -2381,8 +2682,6 @@
         const handle = currentVideo.channel.startsWith('@')
           ? currentVideo.channel
           : `@${currentVideo.channel}`;
-        searchInput.value = handle;
-        clearBtn.classList.add('visible');
         runSearch(handle);
       }
     });
@@ -2401,9 +2700,7 @@
     });
 
     copyLinkBtn.addEventListener('click', async () => {
-      const url = currentVideo.isShort
-        ? `https://www.youtube-nocookie.com/embed/${currentVideo.id}`
-        : `https://www.youtube-nocookie.com/embed/${currentVideo.id}`;
+      const url = `https://www.youtube-nocookie.com/embed/${currentVideo.id}`;
       try {
         await navigator.clipboard.writeText(url);
         showToast(I18N[currentLang].copiedMsg);
@@ -2419,8 +2716,6 @@
     document.querySelectorAll('.filter-chip[data-quick]').forEach((chip) => {
       chip.addEventListener('click', () => {
         const q = chip.dataset.quick;
-        searchInput.value = q;
-        clearBtn.classList.add('visible');
         if (q === '#shorts') {
           searchTypeFilter = 'shorts';
           document.querySelectorAll('.filter-chip[data-search-type]').forEach((c) => {
@@ -2432,9 +2727,9 @@
     });
 
     document.getElementById('homeBtn').addEventListener('click', () => {
-      searchInput.value = '';
-      clearBtn.classList.remove('visible');
-      switchTab('search', true);
+      iframe.src = 'about:blank';
+      setViewMode('startpage');
+      loadStartpageFeed('trending music', false);
     });
 
     iframe.addEventListener('load', () => {
@@ -2455,7 +2750,7 @@
       }
     });
 
-    loadCommentsForVideo(currentVideo.id, false);
+    loadStartpageFeed('trending music', false);
   </script>
 </body>
 </html>
